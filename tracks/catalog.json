@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "default": "akina",
+  "tracks": [
+    {
+      "id": "akina",
+      "file": "akina.json",
+      "name": "秋名山",
+      "venue": "AKINA"
+    },
+    {
+      "id": "macau-guia",
+      "file": "macau-guia.json",
+      "name": "澳門・東望洋跑道",
+      "venue": "MACAU"
+    }
+  ]
+}

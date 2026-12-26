@@ -1,0 +1,40 @@
+{
+  "id": "foothill",
+  "drive": "clockwise",
+  "radius": 40,
+  "approach": 150,
+  "ports": [
+    {
+      "key": "1",
+      "id": "return",
+      "angle": 74,
+      "label": "秋名山 · 返程山路",
+      "to": "akina",
+      "action": "uphill"
+    },
+    {
+      "key": "2",
+      "id": "guia",
+      "angle": 203,
+      "label": "澳门 · 東望洋跑道",
+      "to": "macau-guia",
+      "action": "portal"
+    },
+    {
+      "key": "3",
+      "id": "ai-west",
+      "angle": 137,
+      "label": "AI 03 · 预留",
+      "to": null,
+      "action": "reserved"
+    },
+    {
+      "key": "4",
+      "id": "ai-east",
+      "angle": 285,
+      "label": "AI 04 · 预留",
+      "to": null,
+      "action": "reserved"
+    }
+  ]
+}
