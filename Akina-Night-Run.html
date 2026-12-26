@@ -59,16 +59,131 @@
 #tuneStart kbd,#tunePause kbd{font:700 11px monospace;color:#ffb2a6;border:1px solid #ffb2a655;border-radius:3px;padding:1px 5px}
 #pauseOverlay .dialog{max-height:92dvh;overflow:auto}
 @media(max-height:560px){#tuning form{padding:15px 20px}#tuning .adjust{padding:7px 0}#tuning p{margin-bottom:8px}}
+/* Road network and in-car music deck */
+.worldRow{display:flex;gap:9px;margin-block:12px 7px;flex-wrap:wrap}
+.worldRow button,.pitDialog button,#routeHUD button{border:1px solid #91a7bf4d;background:#182536;color:#f1f5fb;border-radius:4px;font:700 13px system-ui;padding:10px 12px;cursor:pointer;transition:.16s}
+.worldRow button{flex:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.worldRow button span{font-size:11px;color:#a4b9d1}
+.worldRow button b{font-size:15px}
+.worldRow kbd{color:#99b1d2;font:11px monospace}
+.pitDialog{margin:auto;width:min(490px,95vw);max-height:93dvh;overflow:auto;background:linear-gradient(157deg,#172737,#0d1724 46%,#090f19);color:white;border:1px solid #68809755;border-top:3px solid #f2594b;border-radius:6px;box-shadow:0 24px 110px #000c;padding:0}
+.pitDialog::backdrop{background:#020711b0;backdrop-filter:blur(5px)}
+.pitDialog form{padding:clamp(17px,3vw,29px)}
+.pitDialog header,.musicLabel,.musicActions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pitDialog header{font:700 11px Consolas,monospace;letter-spacing:.13em;color:#ff9a88}
+.pitDialog header button{border:0;background:transparent;padding:0 6px;font-size:23px}
+.pitDialog h2{margin:0 0 6px;font:900 27px system-ui;letter-spacing:.04em}
+.pitDialog p,.pitDialog small,.pitDialog output{font-size:12px;line-height:1.6;color:#aabfd6}
+.pitDialog p{margin:4px 0 18px}
+.pitDialog output{display:block;margin-top:12px}
+.pitDialog button:hover,.worldRow button:hover,#routeHUD button:hover{border-color:#ffc09a;background:#294259}
+#worldCards button{display:block;width:100%;margin-top:9px;padding:14px 16px;text-align:left;background:linear-gradient(110deg,#202d3f,#111d2d)}
+#worldCards b,#worldCards strong{font:850 18px system-ui}
+#worldCards b{float:right;color:#a5d9ff;font:700 14px monospace}
+#worldCards small{display:block;letter-spacing:.03em;margin-top:6px}
+#worldCards button.active{border-color:#ff7468;background:linear-gradient(105deg,#77293266,#1e2635)}
+#worldCards button:hover{border-color:white}
+#wayfinder{margin-top:19px}#portChoices,#routeHUD .ports{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#routeHUD{position:fixed;z-index:4;left:50%;bottom:16%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;border:1px solid #9abae350;border-top:3px solid #7edef0;background:#091522ee;padding:10px 14px;pointer-events:auto;box-shadow:0 7px 33px #0006;border-radius:5px;color:#fff}
+#routeHUD strong{font-size:14px}#routeHUD small{color:#b7d0ea;font-size:11px;display:block;margin:4px 0}
+#routeHUD button,#portChoices button{font-size:12px;padding:8px 9px;flex:auto}
+#routeHUD button.active,#portChoices button.active,.pitDialog button.redUI{background:#d44338;border-color:#ff8d72}
+#routeHUD[hidden],#travelCurtain[hidden],#wayfinder[hidden],.clean-view #routeHUD{display:none}
+#travelCurtain{position:fixed;inset:0;z-index:44;background:#060c14;display:grid;align-content:center;justify-items:center;gap:12px}
+#travelCurtain strong{font:900 italic clamp(23px,5vw,53px) system-ui;color:#fff}
+#travelCurtain small{color:#b4c6da}
+.nowPlaying,.fileDrop{display:flex;align-items:center;gap:14px;margin:12px 0;background:#192739;border-radius:5px;padding:15px}
+.nowPlaying i{font-size:24px;color:#ff936e}.nowPlaying div{min-width:0}.nowPlaying strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fileDrop{border:1px dashed #7393b5;padding:20px 12px;cursor:pointer;flex-direction:column;gap:5px;font-weight:700;font-size:15px}
+.fileDrop:focus-within,.fileDrop:hover{border-color:#9ed7ff;background:#1b3549}
+#fileSound{position:absolute;height:1px;width:1px;opacity:0}
+#volumeSound{width:100%;accent-color:#fd6654;margin:10px 0 22px}
+.musicLabel{font-size:13px;margin-top:16px}#volumeValue{color:#ffae78;font:700 16px monospace;margin:0}
+.musicActions button{flex:1;padding:11px 5px}#soundSave{min-height:20px}
+@media(max-width:820px){#routeHUD{bottom:31%;padding:6px 8px}#routeHUD .ports{gap:3px}#routeHUD button{padding:7px;font-size:11px}.worldRow{gap:5px}.worldRow button{font-size:12px;padding:8px}#startOverlay .intro-secondary button{font-size:12px}.nav #routeBtn{display:block}}
+@media(max-height:660px){#pauseOverlay .dialog{max-height:93vh;overflow:auto}#routeHUD{bottom:19%}}
+
+
+/* Keep navigation off the rear view and the touch pedals. */
+#routeHUD{bottom:calc(2.3vw + 60px);max-width:min(94vw,calc(100vw - 705px))}
+#routeHUD .ports[hidden]{display:none}
+body:has(#routeHUD:not([hidden])) .centerstatus .control-line{visibility:hidden}
+@media(max-width:980px){
+ #routeHUD{max-width:340px;bottom:14px}
+ body:has(#routeHUD:not([hidden])) .centerstatus{visibility:hidden}
+}
+@media(max-width:850px){
+ #routeHUD{max-width:calc(100vw - 486px);bottom:14px}
+ #routeHUD strong{font-size:12px}
+}
+@media(max-width:740px){
+ #routeHUD{top:154px;bottom:auto;max-width:94vw;padding:7px 10px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .ui{margin:7px}
+ .identity,.stagebar,.pacenote,.mapbox,.centerstatus,.free-world:not(.hidden),.raceboard,.dash .dash-data,.dash .damage-strip,.dash .rpmbar{display:none!important}
+ .top,.nav{width:100%;justify-content:center;gap:4px}
+ .nav button{font-size:10px;padding:6px 5px}
+ .bottom{position:absolute;right:0;bottom:55px;display:block}
+ .dash{padding:4px 8px;width:100px}.dash-row{align-items:center}
+ .dash .speed,.dash #speed{font-size:23px}.dash .gear{font-size:24px}.dash .speed small{display:none}
+ .dash>*:not(.dash-row){display:none}
+ .mobile{bottom:0}
+ .mobile button{width:clamp(38px,10vw,61px);height:43px}
+ #routeHUD{top:40px;bottom:auto;max-width:94vw;min-width:0;padding:4px 7px}
+ #routeHUD strong,#routeHUD small{font-size:10px;display:inline;margin-right:6px}
+ #routeHUD .ports{margin-top:3px}
+ #routeHUD button{padding:4px 7px;font-size:11px}
+}
+
+#pursuit{pointer-events:auto;background:linear-gradient(110deg,#07101cf5,#121e2ae8);border:1px solid #b4cede42;border-left:3px solid #7dceea;padding:9px 11px;max-width:242px;font-family:system-ui,sans-serif;display:grid;gap:5px;z-index:6;position:fixed;top:clamp(165px,23vh,236px);left:clamp(12px,2.3vw,30px);font-weight:700;font-size:12px;box-shadow:0 4px 22px #0004;border-radius:4px;min-width:206px}
+#pursuit[hidden],#pursuitBtn[hidden],.clean-view #pursuit{display:none}
+#pursuit header{display:flex;gap:14px;justify-content:space-between;align-items:center}
+#pursuitGap{color:#b2e1f1;white-space:nowrap;font:700 12px Consolas,monospace}
+#pursuitDetail{font-size:11px;color:#d2deea}
+#pursuit .distance{height:3px;background:#7794ad30;display:none}
+#pursuitBar{display:block;background:#ffc05c;height:100%}
+#pursuitBtn{background:#c7312e;border:1px solid #ff8268;border-radius:3px;font-weight:bold;padding:6px 10px;letter-spacing:.05em;cursor:pointer;color:#fff}
+#pursuitBtn:hover{background:#e23b33}
+#pursuit.racing{border-left-color:#ffd077}
+#pursuit.racing #pursuitGap{color:#ffd077}
+#pursuit.racing .distance{display:block}
+#pursuit.racing #pursuitBtn{background:transparent;color:#ffdbba;border-color:#af765d88;font-size:11px;padding:4px}
+@media(max-height:620px){#pursuit{top:119px;padding:6px 9px;max-width:202px;font-size:11px;gap:3px}}
+@media(max-height:460px),(max-width:695px){#pursuit{top:auto;bottom:17px;left:50%;transform:translateX(-50%);padding:6px 9px;min-width:179px;max-width:236px;font-size:11px;gap:3px}#pursuitBtn{padding:4px 7px}}
+@media(max-height:466px) and (orientation:landscape){#pursuit{bottom:5px;min-width:121px;width:33%;font-size:10px}#pursuit header{gap:4px}#pursuitDetail{font-size:9.5px}#pursuitGap{font-size:10px}}
+#raceBoard #pursuit{position:static;transform:none;min-width:0;max-width:none;width:100%;margin-top:7px;box-sizing:border-box;text-align:left}
+#raceBoard:has(#pursuit:not([hidden])){pointer-events:auto;display:block}
+#pursuitWho{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#raceBoard:has(#pursuit:not([hidden])){display:block!important}
+#raceBoard #pursuit header{gap:5px}
+#pursuitDetail{line-height:1.52;overflow-wrap:anywhere}
+@media(max-width:680px),(max-height:525px){
+ #raceBoard:has(#pursuit:not([hidden])){width:174px;left:0;top:100px;padding:6px 7px}
+ #raceBoard:has(#pursuit:not([hidden])) .race-head{display:none}
+ #raceBoard #pursuit{margin:0;padding:6px;gap:4px}
+ #pursuitWho{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #pursuitBtn{padding:5px}
+}
+#raceBoard:has(#pursuit:not([hidden])) :is(#raceRows,#raceSplit){display:none!important}
+#raceBoard #pursuit{margin-top:5px;border-radius:5px}
+#raceBoard #pursuitDetail{white-space:pre-line;font-size:11px;line-height:1.48}
+#raceBoard #pursuitBtn{pointer-events:auto;touch-action:manipulation}
+#raceBoard #pursuitWho{font-size:13px;font-weight:800;line-height:1.4}
+#raceBoard #pursuitGap{letter-spacing:0}
+#raceBoard #pursuitDetail{white-space:pre-line}
+#raceBoard #pursuit header{gap:6px}
+#raceBoard #pursuitWho{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
 <canvas id="game" aria-label="秋名山 3D 赛车游戏"></canvas><div id="vignette"></div><canvas id="speedfx"></canvas>
 <div class="ui">
 <div class="top"><div class="identity"><i class="redmark"></i><div><strong>秋名山 <span style="color:#ef6257">夜間走行</span></strong><small>AKINA DOWNHILL · NIGHT RUN</small></div></div>
-<div class="nav"><button id="autoBtn" class="active" title="自动领航或键盘驾驶">自动驾驶</button><button id="assistBtn" class="active" title="T 路线、刹车和漂移辅助">辅助 开</button><button id="cameraBtn" title="C 切换视角">镜头 · 自动</button><button id="pauseBtn" title="Esc / P 暂停">暂停</button><button id="difficultyBtn" class="hidden" title="选择下一场竞赛难度">难度 · 标准</button><button id="restartBtn">重跑</button><button id="soundBtn" title="M 静音">音频 ▾</button><div id="audioMenu"><button id="muteBtn">声音 开</button><button id="bgmBtn">BGM 开</button><button id="sfxBtn">音效 开</button><button id="chimeBtn">叮咚 开</button><button id="voiceBtn" title="V 切换副驾播报">副驾 开</button></div></div>
+<div class="nav"><button id="routeBtn" title="N">路网</button><button id="autoBtn" class="active" title="自动领航或键盘驾驶">自动驾驶</button><button id="assistBtn" class="active" title="T 路线、刹车和漂移辅助">辅助 开</button><button id="cameraBtn" title="C 切换视角">镜头 · 自动</button><button id="pauseBtn" title="Esc / P 暂停">暂停</button><button id="difficultyBtn" class="hidden" title="选择下一场竞赛难度">难度 · 标准</button><button id="restartBtn">重跑</button><button id="soundBtn" title="M 静音">音频 ▾</button><div id="audioMenu"><button id="muteBtn">声音 开</button><button id="pickMusic">自选音乐 · B</button><button id="bgmBtn">BGM 开</button><button id="sfxBtn">音效 开</button><button id="chimeBtn">叮咚 开</button><button id="voiceBtn" title="V 切换副驾播报">副驾 开</button></div></div>
 </div>
 <div class="stagebar"><div class="stage-no" id="stageNo">01 / 06</div><div><div class="stagename" id="stageName">山顶起跑</div><div class="stagehint" id="stageHint">TAKUMI'S NIGHT RUN</div><div class="phase"><i id="stageProgress"></i></div></div></div>
-<div id="raceBoard" class="raceboard hidden"><div class="race-head"><span>竞赛排名 / POS</span><b id="raceRank">2<small>/4</small></b></div><div id="raceRows"></div><div class="race-split" id="raceSplit">等待 S1 检查点</div></div>
+<div id="raceBoard" class="raceboard hidden"><div class="race-head"><span>竞赛排名 / POS</span><b id="raceRank">2<small>/4</small></b></div><div id="raceRows"></div><div class="race-split" id="raceSplit">等待 S1 检查点</div><aside id="pursuit" hidden><header><strong id="pursuitWho"></strong><span id="pursuitGap"></span></header><div id="pursuitDetail"></div><div class="distance"><i id="pursuitBar"></i></div><button id="pursuitBtn" type="button" title="F · 发起或结束追走">发起追走　F</button></aside></div>
 <div id="raceNotice" class="race-toast hidden" role="status"></div><div id="freeWorldPanel" class="free-world hidden"><div class="free-clock"><span id="worldPeriod">凌晨</span><b id="worldClock">04:20</b></div><div class="fuel-strip"><span>油量</span><i><b id="fuelBar"></b></i><strong id="fuelPercent">100%</strong></div><button id="freeRaceBtn">开启竞赛 <span>R</span></button><div id="weatherPanel" class="weather-panel hidden"><span id="weatherState">晴天</span><span id="wetRoad">干燥路面</span><button id="wiperBtn" title="J 切换雨刷档位">雨刷 关</button><button id="weatherCamBtn" title="查看挡风玻璃和雨刷">车内</button></div></div>
 <div id="stationPanel" class="station-panel hidden"><div class="station-head"><span>⛽ SERVICE AREA</span><b id="stationDistance">-- m</b></div><strong id="stationName">山脚加油站</strong><div id="stationStatus">前方服务区</div><div class="station-buttons"><button id="stationEnterBtn">驶入休息区 · E</button><button id="stationFuelBtn" class="hidden">加满油</button><button id="stationRestBtn" class="hidden">休息 2 小时</button><button id="stationRepairBtn" class="hidden" title="修复保险杠、漆面和灯具">维修车辆</button><button id="stationExitBtn" class="hidden">继续驾驶</button></div></div><div id="startLights" class="start-lights hidden" aria-label="起跑信号灯"><i></i><i></i><i></i></div>
 <div class="pacenote hidden" id="paceNote">
@@ -84,9 +199,33 @@
 </div>
 <div class="mobile"><div class="drive-right"><button data-key="KeyA">左</button><button data-key="KeyD">右</button></div><div class="drive-right"><button data-key="Space">漂移</button><button data-key="KeyS">刹车</button><button data-key="KeyW">油门</button></div></div>
 </div>
+<div id="routeHUD" hidden></div><div id="travelCurtain" hidden><strong></strong><small></small></div>
+<dialog id="travel" class="pitDialog" aria-labelledby="travelTitle">
+ <form method="dialog">
+  <header><span>01 / 02　・　ROAD NETWORK</span><button aria-label="关闭">×</button></header>
+  <h2 id="travelTitle">选择赛道</h2><p id="travelHint"></p>
+  <div id="worldCards"></div>
+  <div id="wayfinder"><small>山脚交通圈　↻　导航偏好（可选）</small><div id="portChoices"></div></div>
+  <output id="dataMode"></output>
+ </form>
+</dialog>
+<dialog id="jukebox" class="pitDialog" aria-labelledby="soundTitle">
+ <form method="dialog">
+  <header><span>AUDIO　/　LOCAL PLAYER</span><button aria-label="关闭">×</button></header>
+  <h2 id="soundTitle">背景音乐</h2>
+  <p>音乐跟随比赛自动播放、暂停及循环。音量独立于引擎和副驾。</p>
+  <div class="nowPlaying"><i>♫</i><div><small id="musicKind"></small><strong id="musicName"></strong></div></div>
+  <label class="fileDrop" id="dropSound">＋　选择本地音乐<input id="fileSound" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac"><small>或将 MP3、WAV、OGG 等拖到这里</small></label>
+  <div class="musicLabel"><label for="volumeSound">音乐音量</label><output id="volumeValue"></output></div>
+  <input id="volumeSound" type="range" min="0" max="100" step="1" aria-label="背景音乐音量">
+  <div class="musicActions"><button type="button" id="listenBtn">试听</button><button type="button" id="defaultSound">恢复内置音乐</button><button class="redUI" id="musicDone">完成</button></div>
+  <output id="soundSave" aria-live="polite">音乐仅在本机解码，浏览器允许时自动保存。</output>
+ </form>
+</dialog>
 <div id="startOverlay" class="overlay"><div class="intro">
 <div class="eyebrow">GUNMA · 00:17 · 4A-GE 16V</div><h1>AKINA<br><em>NIGHT RUN.</em></h1><h2>藤原豆腐店 · 秋名山夜跑挑战</h2><p>四辆 AE86 同时起跑，在深夜秋名山展开下坡竞速。全长 7.552 km，四个计时赛段、三个检查点。争夺名次，越过连续发卡弯与排水渠，把豆腐完整送到山脚。</p>
 <div class="intro-stats"><div><small>车辆</small><b>AE86 GT-APEX</b></div><div><small>完整地图</small><b id="introDist">-- KM</b></div><div><small>路面</small><b>DRY / NIGHT</b></div></div>
+<div class="worldRow"><button id="worldPick" type="button"><span>选赛道</span><b id="worldName"></b> <kbd>N</kbd></button><button id="openSound" type="button">♫　背景音乐 <kbd>B</kbd></button></div>
 <label class="difficulty-picker"><span>对手难度</span><select id="difficultySelect"><option value="0">休闲 · CLUB</option><option value="1" selected>标准 · SPORT</option><option value="2">专家 · EXPERT</option></select></label>
 <button class="primary" id="startBtn">开始竞赛 · START <span>→</span></button>
 <div class="intro-secondary"><button class="secondary" id="manualStartBtn">手动驾驶挑战</button><button class="secondary" id="freeStartBtn">直接自由驾驶</button><button class="secondary" id="tuneStart" aria-haspopup="dialog">驾驶手感 <kbd>G</kbd></button></div>
@@ -115,7 +254,7 @@
   <footer><button type="button" class="secondary" id="tuneReset">恢复默认</button><button class="primary" value="done" id="tuneDone">完成</button></footer>
  </form>
 </dialog>
-<div id="pauseOverlay" class="overlay hidden"><div class="intro dialog"><div class="eyebrow">AKINA NIGHT RUN</div><h1>暂停中</h1><p>夜色依旧，赛道在等你。</p><button id="resumeBtn" class="primary">继续挑战</button><button class="secondary" id="tunePause" aria-haspopup="dialog">驾驶手感 <kbd>G</kbd></button><button id="pauseRestart" class="secondary">重新起跑</button></div></div>
+<div id="pauseOverlay" class="overlay hidden"><div class="intro dialog"><div class="eyebrow">AKINA NIGHT RUN</div><h1>暂停中</h1><p>夜色依旧，赛道在等你。</p><button id="resumeBtn" class="primary">继续挑战</button><button class="secondary" id="tunePause" aria-haspopup="dialog">驾驶手感 <kbd>G</kbd></button><button class="secondary" id="routePause">切换赛道 · N</button><button class="secondary" id="musicPause">背景音乐 · B</button><button id="pauseRestart" class="secondary">重新起跑</button></div></div>
 <div id="finishOverlay" class="overlay hidden"><div class="intro dialog"><div class="finish-main"><div class="eyebrow">DOWNHILL · FINISH</div><h1>挑战完成</h1><div class="badge" id="finishBadge">豆腐安全送达</div><div class="results"><div class="resultcell"><small>最终时间</small><b id="finalTime">--</b></div><div class="resultcell"><small>最高速度</small><b id="topSpeed">--</b></div><div class="resultcell"><small>豆腐完整度</small><b id="finalIntegrity">--</b></div><div class="resultcell"><small>漂移距离</small><b id="driftDistance">--</b></div></div><div class="finish-comparison"><div id="splitResults" class="split-results"></div><div id="finishStandings" class="finish-standings"></div></div></div><div class="finish-controls"><div class="finish-options"><a id="savePhoto" class="photo-download hidden" download="Akina-Finish-Photo.jpg">保存冲线照片 ↓</a><label class="difficulty-picker finish-difficulty"><span>下一场难度</span><select id="finishDifficulty"><option value="0">休闲 · CLUB</option><option value="1" selected>标准 · SPORT</option><option value="2">专家 · EXPERT</option></select></label></div><div class="finish-buttons"><button class="primary" id="freeContinue">继续自由驾驶 <span>→</span></button><button class="secondary" id="finishRestart">再次竞赛</button></div></div></div></div>
 <div id="photoOverlay" class="finish-photo hidden" aria-hidden="true"><div class="photo-flash"></div><div class="photo-frame"><div class="photo-header"><span>AKINA / FINISH PHOTO</span><span>● REC</span></div><div class="photo-image"><img id="finishPhoto" alt="AE86 冲线瞬间"><span class="photo-corner tl"></span><span class="photo-corner tr"></span><span class="photo-corner bl"></span><span class="photo-corner br"></span></div><div class="photo-caption"><div><b>FINISH</b><span>秋名山・下坡计时</span></div><strong id="photoTime">00:00.00</strong><div id="photoMeta">P— / 4</div></div></div></div>
 <div class="load" id="loading"><div>BUILDING AKINA<i></i><div id="loadText" style="font-size:10px;letter-spacing:.07em;color:#8299af;margin-top:10px">生成山道与车辆…</div></div></div>
@@ -126,6 +265,65 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const $=id=>document.getElementById(id), clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp;
+const bundledTracks={"catalog":{"version":1,"default":"akina","tracks":[{"id":"akina","file":"akina.json","name":"秋名山","venue":"AKINA"},{"id":"macau-guia","file":"macau-guia.json","name":"澳門・東望洋跑道","venue":"MACAU"}]},"network":{"id":"foothill","drive":"clockwise","radius":40,"approach":150,"ports":[{"key":"1","id":"return","angle":74,"label":"秋名山 · 返程山路","to":"akina","action":"uphill"},{"key":"2","id":"guia","angle":203,"label":"澳门 · 東望洋跑道","to":"macau-guia","action":"portal"},{"key":"3","id":"ai-west","angle":137,"label":"AI 03 · 预留","to":null,"action":"reserved"},{"key":"4","id":"ai-east","angle":285,"label":"AI 04 · 预留","to":null,"action":"reserved"}]},"tracks":{"akina":{"version":1,"id":"akina","name":"秋名山","type":"downhill","sectionLengths":[145,1680,1692,1884,2026,125],"segments":[[[100,655],[106,641],[111,622],[114,605]],[[118,581],[125,559],[135,538],[145,524],[146,517],[140,507],[126,497],[114,485],[103,472],[97,461],[99,449],[104,437],[110,425],[115,424],[117,429],[112,443],[110,451],[115,459],[126,471],[137,481],[150,489],[161,495],[165,502],[166,512],[172,519],[176,515],[177,504],[173,493],[168,484],[165,470],[163,453],[158,437],[158,427],[165,418],[176,408]],[[185,398],[191,386],[196,376],[201,375],[204,380],[200,392],[195,404],[196,411],[201,414],[206,409],[211,397],[220,388],[233,381],[248,372],[262,361],[274,349],[286,341],[303,337],[320,334],[335,330],[344,323],[346,315],[342,309],[333,304],[327,298],[326,291],[320,285],[310,286],[299,291],[289,294],[279,291],[270,287],[259,288],[248,291],[238,291],[228,287],[219,282],[211,281],[204,285],[199,292],[196,302],[193,310],[189,308],[187,301],[190,289],[196,279],[206,271],[217,267],[229,263]],[[246,259],[259,257],[278,259],[293,262],[306,263],[321,260],[335,257],[345,258],[357,264],[369,269],[383,275],[392,279],[399,278],[402,272],[398,265],[388,258],[375,253],[362,250],[355,246],[352,237],[352,225],[351,215],[345,209],[334,206],[322,205],[310,200],[302,194],[297,185],[296,171],[296,153],[296,139],[298,133],[302,131],[305,135],[306,143],[306,150],[310,154],[314,152],[316,147],[314,138],[313,130],[315,124],[319,125],[322,134],[326,144],[330,148],[334,145],[332,137],[328,127],[327,116],[328,107],[332,97]],[[335,88],[340,85],[344,88],[346,96],[346,103],[350,108],[355,104],[359,96],[365,85],[373,76],[382,69],[387,63],[385,57],[378,54],[365,52],[351,50],[341,47],[335,43],[334,38],[341,34],[354,33],[372,35],[391,38],[411,43],[430,46],[444,51],[452,59],[452,67],[447,76],[443,84],[442,95],[444,106],[449,114],[456,118],[464,116],[473,111],[481,108],[490,109],[498,116],[506,128],[513,138],[521,142],[529,137],[533,124],[536,110],[541,100],[546,94],[552,93],[557,100],[561,111],[566,124],[570,129],[574,131]],[[580,130],[585,123],[589,112],[595,105],[602,100]]],"returnVia":[[1150,-730],[1170,-450],[1090,-130],[940,180],[700,470],[380,730],[50,960],[-300,1160],[-630,1280],[-900,1280],[-980,1190]],"sectorLabels":["山顶起跑","前半山区 · 复合弯","连续发卡弯","排水渠过弯","山脊高速段","终点连续弯"],"height":395,"slope":-0.0432,"stages":[[145,520],[354,33],[445,52]]},"macau-guia":{"version":1,"id":"macau-guia","name":"澳門・東望洋跑道","type":"circuit","direction":"clockwise","lapM":6120,"sectorLabels":["大看台 · 外港直路","文華東方 · 葡京彎","加思欄 · 松山上坡","產房彎 · 孤獨彎","摩囉園 · 髮夾彎","漁翁彎 · 水塘彎"],"stageIndices":[0,9,15,30,50,70],"checkpointIndices":[15,38,64],"controlOrder":"x, z, elevationM, widthM, optional label; plan units normalized by lapM","points":[[597,471,0.0,14.0],[568,450,0.0,14.0],[542,431,0.0,14.0],[533,425,0.0,14.0],[522,424,0.0,14.0],[470,424,0.0,14.0],[416,424,0.0,14.0],[360,424,0.0,14.0],[296,424,0.0,14.0],[284,423,0.0,14.0],[273,417,0.0,14.0],[209,372,0.075,14.0],[144,326,0.15,14.0],[84.50464,283.61292,0.3,13.5],[82.18079,281.1784,0.4,11.5],[80.92712,278.05503,0.58,9.6],[80.9229,274.68945,0.84,8.6],[82.16873,271.56294,1.92,8.525],[106.4,235.5,3.0,8.45],[110.9,231.2,4.85,8.575],[138,230.8,6.7,8.7],[154,231,8.8,8.6],[170,235,10.75,8.5],[192,241,12.7,8.4],[232,241,15.35,8.35],[251,241,18.0,8.3],[261,247.8,18.85,8.15],[270,253.1,19.7,8.0],[280,253.5,20.467,8.05],[293,246.7,21.233,8.1],[300,245.7,22.0,8.15],[305.2,249.5,23.05,8.325],[311.5,269,24.1,8.5],[322,303,25.4,8.4],[331,316.8,26.7,8.3],[342.2,320.5,28.0,8.2],[354,316.6,28.667,8.05],[372.6,299,29.333,7.9],[380.8,296.5,30.0,7.75],[391.4,304.7,29.2,7.775],[403.5,314.9,28.4,7.8],[431,317.7,27.6,8.2],[453.4,322.3,26.8,8.6],[476.8,330.5,26.5,8.5],[487,329.5,26.2,8.4],[496,321.6,25.9,8.3],[507,305.3,26.7,8.233],[523,298.4,27.5,8.167],[536,288.6,28.3,8.1],[556,255.4,28.85,8.05],[564.3,247.3,29.4,8.0],[597,240,29.7,8.0],[603.3,242.3,30.0,8.0],[614,268,27.85,8.3],[625,286,25.7,8.6],[637,296.7,24.2,8.383],[647.6,300.2,22.7,8.167],[657.8,298.1,21.2,7.95],[664,290.6,20.1,7.85],[664,280.5,19.0,7.75],[657.4,271.8,17.5,7.465],[631.6108,239.3305,16.0,7.18],[630.8728,237.4237,15.8,7.0],[631.1871,235.4033,15.575,7.0],[632.4695,233.8108,15.35,7.0],[634.3763,233.0728,15.225,7.0],[636.3967,233.3871,15.1,7.0],[637.9892,234.6695,14.9,7.18],[695,312.6,6.4,9.2],[750,387.8,1.0,11.0],[754,394,0.76,11.0],[753,401,0.6,11.7],[716,455,0.3,12.0],[673,511,0.15,12.0],[668,517,0.0,12.0],[660,516,0.0,13.0],[624,491,0.0,14.0]],"references":["https://www.macau.grandprix.gov.mo/uploads/media/official_magazine/72mgp_magazine.pdf#page=10","https://www.fiatcrworldtour.com/images/2025/Circuit_maps/FIA-TCR-WT_2025_Circuit_MACAU.pdf","https://www.macau.grandprix.gov.mo/zh-hant/about-us/fact-sheet","https://www.fia.com/news/wtcc-wtcc-street-fighters-aim-master-macau","https://www.fia.com/system/files/documents/2026_fia_tcr_world_tour_-_sporting_regulations_-_approved_by_wmsc_26.03.2026.pdf#page=71","https://www.autosport.com/general/news/what-is-the-macau-grand-prix-and-which-f1-stars-have-won-there-/10546776/","https://51gt3.com/en/article/101139/street-sprint-challenge-deep-dive-into-the-guia-circuit-for-the-2025-macau-grand-prix"],"notes":"游戏拟合。以外港起终点和公开赛道图为平面参照，按顺时针 6120 米归一。葡京约直角，松山多弯有起伏，髮夹弯最窄 7 米。落差约 30 米，局部坡度、过弯半径、建筑和联络路为估计。","landmarks":[{"at":0,"name":"起點及終點","en":"START / FINISH"},{"at":3,"name":"大賽車彎","en":"GRAND PRIX"},{"at":6,"name":"外港直路","en":"OUTER HARBOUR"},{"at":9,"name":"文華東方彎","en":"MANDARIN"},{"at":15,"name":"葡京彎","en":"LISBOA"},{"at":20,"name":"加思欄馬路","en":"S. FRANCISCO"},{"at":30,"name":"產房彎","en":"MATERNITY"},{"at":38,"name":"孤獨彎","en":"SOLITUDE ESSES"},{"at":50,"name":"摩囉園路","en":"MOORISH HILL"},{"at":57,"name":"瑪利亞彎","en":"D. MARIA"},{"at":64,"name":"髮夾彎","en":"MELCO"},{"at":70,"name":"漁翁彎","en":"FISHERMEN"},{"at":74,"name":"水塘彎","en":"RESERVOIR"}],"exits":{"return":"akina","pitAfterLineM":126}}}};
+// The same track packs ship inline for double-click and under tracks/ for HTTP.
+const params=new URLSearchParams(location.search), launchAt=params.get('drive');
+const hubKey=params.get('track');
+const tracksRoot=new URL('./tracks/',location.href);
+async function readPack(path){
+ if(!/^[a-z0-9-]+\.json$/.test(path))throw new Error('Invalid track path');
+ const res=await fetch(new URL(path,tracksRoot),{cache:'no-cache'});
+ if(!res.ok)throw Error('Unavailable: '+path);
+ return res.json()
+}
+function validateTrack(t,id){
+ const circuit=t.type==='circuit';
+ if(t.version!==1||t.id!==id||!Array.isArray(t.sectorLabels)||t.sectorLabels.length!==6)throw Error('Track version: '+id);
+ if(circuit){
+  if(t.exits?.return!=='akina'||!(t.exits.pitAfterLineM>=80&&t.exits.pitAfterLineM<=180)||!t.landmarks?.length||
+     t.landmarks.some(n=>!Number.isInteger(n.at)||!t.points[n.at]||!n.name||!n.en)||t.stageIndices?.[0]!==0||
+     !t.checkpointIndices?.[0]||id==='macau-guia'&&t.points.length<76)throw Error('Circuit junction / markers');
+  if(!(t.lapM>=500&&t.lapM<=25000)||t.points.length<12||t.points.length>1500||
+    t.points.some((p,i)=>p.length<4||!p.every(Number.isFinite)||p[3]<6||p[3]>24||Math.hypot(p[0]-t.points[(i+1)%t.points.length][0],p[1]-t.points[(i+1)%t.points.length][1])<.001))throw Error('Invalid control points');
+  for(const [a,n] of [[t.stageIndices,6],[t.checkpointIndices,3]])if(!Array.isArray(a)||a.length!==n||a.some((v,i)=>!Number.isInteger(v)||v<0||v>=t.points.length||i&&a[i-1]>=v))throw Error('Invalid sectors');
+ }else if(t.type!=='downhill'||t.segments?.length!==6||t.sectionLengths?.length!==6||!t.returnVia?.length)throw Error('Invalid hill');
+ return t
+}
+async function getPack(){
+ if(/^https?:$/.test(location.protocol)){
+  try{
+   const [catalog,network]=await Promise.all([readPack('catalog.json'),readPack('network.json')]);
+   const tracks={};
+   if(catalog.version!==1||network.ports?.filter(p=>p.action==='uphill').length!==1||
+      !Number.isFinite(network.approach)||network.approach<80||network.approach>500||
+      network.ports.some((p,i)=>!/^([1-9])$/.test(p.key)||!Number.isFinite(p.angle)||p.angle<12||p.angle>=348||
+       !['reserved','portal','uphill'].includes(p.action)||!p.label||p.action==='uphill'&&(p.to!=='akina'||p.key!=='1')||
+       p.action==='reserved'&&p.to!=null||network.ports.slice(0,i).some(q=>q.key===p.key||q.id===p.id||Math.abs(p.angle-q.angle)<38)))throw Error('Hub config');
+   for(const item of catalog.tracks){
+    if(!/^[a-z][a-z0-9-]{0,47}$/.test(item.id)||tracks[item.id])throw Error('Track id');
+    try{tracks[item.id]=validateTrack(await readPack(item.file),item.id)}
+    catch(e){throw Error(item.id+' / '+e.message)}
+   }
+   if(tracks.akina?.type!=='downhill'||Object.values(tracks).some(t=>t.id!=='akina'&&t.type!=='circuit')||network.ports.some(p=>p.action!=='reserved'&&!tracks[p.to])||!tracks.akina||!tracks['macau-guia']||!network.ports?.some(x=>x.action==='uphill')||!(network.radius>=30&&network.radius<=53))throw Error('Network not ready');
+   return {catalog,network,tracks,source:'tracks/'}
+  }catch(err){console.warn('Track files unavailable. Using the built-in snapshot.',err.message)}
+ }
+ return {...bundledTracks,source:'内置快照'}
+}
+const packs=await getPack(),network=packs.network,mountain=packs.tracks.akina;
+let track=Object.hasOwn(packs.tracks,hubKey)?packs.tracks[hubKey]:packs.tracks[packs.catalog.default]||mountain;
+let city=track.type==='circuit',guia=track.id==='macau-guia';
+let layoutTitle=city?track.name:mountain.name;
+let circuitID=track.id;
+let linkRoad=null,hubChoice='1',extraOrbits=0,travelling=false,justArrived=false;
+let onRamp=false,reverseLink=null;
+
+
+
+
+
+let driveCityTag=city?guia?'MACAU GUIA':track.name:'AKINA HILL';
+
 const TAU=Math.PI*2, RAD=Math.PI/180, damp=(a,b,s,dt)=>lerp(a,b,1-Math.exp(-s*dt));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 let seed=862017;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -277,11 +475,17 @@ function tubeBetween(a,b,r,material,parent=scene,segments=8){const v=b.clone().s
 function meshData(positions,indices,material,parent=scene,uv=null,colors=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);if(uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));if(colors)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();g.computeBoundingSphere();return makeMesh(g,material,parent)}
 function sprite(texture,color,scale,parent=scene,x=0,y=0,z=0,opacity=1){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity}));s.scale.set(scale,scale,1);s.position.set(x,y,z);parent.add(s);return s}
 
+const districts=new Map();
+function assembleDistrict(track){
+ const city=track.type==='circuit',guia=track.id==='macau-guia';
+ const startChild=scene.children.length;
+ const accentLights=[];
 // Digitized from the supplied 680 x 680 route reference. The marked start,
 // three checkpoints and finish retain their positions and ordered road bends.
 // The four measured sections total 7,282 m; approach/runout add 270 m.
-const mapRoute=[[[100,655],[106,641],[111,622],[114,605]],[[118,581],[125,559],[135,538],[145,524],[146,517],[140,507],[126,497],[114,485],[103,472],[97,461],[99,449],[104,437],[110,425],[115,424],[117,429],[112,443],[110,451],[115,459],[126,471],[137,481],[150,489],[161,495],[165,502],[166,512],[172,519],[176,515],[177,504],[173,493],[168,484],[165,470],[163,453],[158,437],[158,427],[165,418],[176,408]],[[185,398],[191,386],[196,376],[201,375],[204,380],[200,392],[195,404],[196,411],[201,414],[206,409],[211,397],[220,388],[233,381],[248,372],[262,361],[274,349],[286,341],[303,337],[320,334],[335,330],[344,323],[346,315],[342,309],[333,304],[327,298],[326,291],[320,285],[310,286],[299,291],[289,294],[279,291],[270,287],[259,288],[248,291],[238,291],[228,287],[219,282],[211,281],[204,285],[199,292],[196,302],[193,310],[189,308],[187,301],[190,289],[196,279],[206,271],[217,267],[229,263]],[[246,259],[259,257],[278,259],[293,262],[306,263],[321,260],[335,257],[345,258],[357,264],[369,269],[383,275],[392,279],[399,278],[402,272],[398,265],[388,258],[375,253],[362,250],[355,246],[352,237],[352,225],[351,215],[345,209],[334,206],[322,205],[310,200],[302,194],[297,185],[296,171],[296,153],[296,139],[298,133],[302,131],[305,135],[306,143],[306,150],[310,154],[314,152],[316,147],[314,138],[313,130],[315,124],[319,125],[322,134],[326,144],[330,148],[334,145],[332,137],[328,127],[327,116],[328,107],[332,97]],[[335,88],[340,85],[344,88],[346,96],[346,103],[350,108],[355,104],[359,96],[365,85],[373,76],[382,69],[387,63],[385,57],[378,54],[365,52],[351,50],[341,47],[335,43],[334,38],[341,34],[354,33],[372,35],[391,38],[411,43],[430,46],[444,51],[452,59],[452,67],[447,76],[443,84],[442,95],[444,106],[449,114],[456,118],[464,116],[473,111],[481,108],[490,109],[498,116],[506,128],[513,138],[521,142],[529,137],[533,124],[536,110],[541,100],[546,94],[552,93],[557,100],[561,111],[566,124],[570,129],[574,131]],[[580,130],[585,123],[589,112],[595,105],[602,100]]];
-const mapSectionLengths=[145,1680,1692,1884,2026,125];
+const mapRoute=mountain.segments;
+const mac=city?makeCircuit(track):null;
+const mapSectionLengths=city?[0,...mac.splits,0]:mountain.sectionLengths;
 const mapScales=mapRoute.map((segment,i)=>{
  const pts=i?[mapRoute[i-1].at(-1),...segment]:segment;
  let distance=0;for(let j=1;j<pts.length;j++)distance+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);
@@ -294,6 +498,7 @@ function constructMapCurve(scales){
    if(coords.length){x+=(nx-px)*scales[i];z+=(nz-pz)*scales[i]}
    coords.push(V(x,0,z));markers.push({px:nx,pz:nz,index:coords.length-1});px=nx;pz=nz
   }
+
   indices.push(coords.length-1)
  }
  const minX=Math.min(...coords.map(p=>p.x)),maxX=Math.max(...coords.map(p=>p.x)),minZ=Math.min(...coords.map(p=>p.z)),maxZ=Math.max(...coords.map(p=>p.z));
@@ -320,31 +525,149 @@ for(let i=0;i<5;i++){
  for(let j=0;j<mapScales.length;j++){const measured=mapped.split[j]-(j?mapped.split[j-1]:0);mapScales[j]*=mapSectionLengths[j]/measured}
 }
 mapped=constructMapCurve(mapScales);
-const curve=mapped.curve,raceMapLength=curve.getLength(),START=mapped.split[0],CHECKPOINTS=mapped.split.slice(1,4),FINISH=mapped.split[4],START_POSITION=START-9;
-// Build a separate uphill return road around the outside of the original map.
-// Its end tangents and grade match the supplied route, creating a closed loop.
+// Curves share an arc-length parameter (metres). The circuit's grid wraps
+// behind the start stripe; its finish is the same physical stripe one lap later.
+function makeCircuit(data){
+ const pts=data.points, n=pts.length;
+ const controls=pts.map(([x,z])=>V(x-417,0,z-365));
+ let loop=new THREE.CatmullRomCurve3(controls,true,'centripetal');
+ loop.arcLengthDivisions=24000;loop.updateArcLengths();
+ const factor=data.lapM/loop.getLength();
+ controls.forEach(p=>p.multiplyScalar(factor));loop.updateArcLengths();
+ const axis=loop.getLengths(loop.arcLengthDivisions);
+ const at=Array.from({length:n+1},(_,i)=>{
+  const t=i/n*loop.arcLengthDivisions,j=Math.floor(t);
+  return lerp(axis[j],axis[Math.min(j+1,axis.length-1)],t-j)
+ });
+ if(guia){
+  const pointAt=d=>loop.getPointAt(((d%data.lapM+data.lapM)%data.lapM)/data.lapM);
+  const dense=[],stations=[],radiusAt=d=>{
+   const near=Math.abs(d-at[15]),hair=Math.abs(d-at[64]);
+   return Math.min(16+8*(1-THREE.MathUtils.smoothstep(d,at[13],at[14])),10+.4*near,3+.34*hair)
+  };
+  for(let i=0;i<n;i++){
+   stations.push(dense.length);
+   const count=Math.max(3,Math.ceil((at[i+1]-at[i])/2.2));
+   for(let j=0;j<count;j++){
+    const d=lerp(at[i],at[i+1],j/count),v=V(),w=radiusAt(d);
+    for(let u=-5;u<=5;u++)v.addScaledVector(pointAt(d+u*w/5),(6-Math.abs(u))/36);
+    dense.push(v)
+   }
+  }
+  stations.push(dense.length);
+  const fair=new THREE.CatmullRomCurve3(dense,true,'centripetal');
+  fair.arcLengthDivisions=dense.length*10;fair.updateArcLengths();
+  const ratio=data.lapM/fair.getLength();
+  dense.forEach(v=>v.multiplyScalar(ratio));fair.updateArcLengths();
+  const arcs=fair.getLengths(fair.arcLengthDivisions);
+  stations.forEach((j,i)=>at[i]=arcs[j*10]);
+  loop=fair
+ }
+ const start=55;
+  // Monotone cubic sections ease the grade changes at crests without overshoot.
+ function profile(d,col){
+  let lo=0,hi=n;
+  while(hi-lo>1){const m=(lo+hi)>>1;if(at[m]<=d)lo=m;else hi=m}
+  const span=at[hi]-at[lo],q=(d-at[lo])/span;
+  const slope=i=>(pts[(i+1)%n][col]-pts[i][col])/(at[i+1]-at[i]);
+  const tangent=i=>{const a=slope((i+n-1)%n),b=slope(i%n);return a*b<=0?0:2*a*b/(a+b)};
+  return lerp(pts[lo][col],pts[hi%n][col],q*q*(3-2*q))+span*q*(1-q)*((1-q)*tangent(lo)-q*tangent(hi))
+ }
+
+
+
+
+ const sector=i=>at[i]+start,checks=data.checkpointIndices.map(sector);
+ const gates=[start,...checks,start+data.lapM];
+ const splits=gates.slice(1).map((v,i)=>Math.round(v)-Math.round(gates[i]));
+ return {loop,at:at.map(x=>x+start),start,profile,checks,stages:data.stageIndices.map(sector),splits};
+}
+
+const curve=city?mac.loop:mapped.curve;
+const START=city?mac.start:mapped.split[0],START_POSITION=START-9;
+const FINISH=city?START+track.lapM:mapped.split[4],CHECKPOINTS=city?mac.checks:mapped.split.slice(1,4);
+const raceMapLength=city?FINISH+155:curve.getLength();
 const routeEnd=curve.getPointAt(1),routeStart=curve.getPointAt(0),endTangent=curve.getTangentAt(1).normalize(),startTangent=curve.getTangentAt(0).normalize();
-const returnPoints=[routeEnd,routeEnd.clone().addScaledVector(endTangent,110),V(1060,0,-850),V(1150,0,-730),V(1170,0,-450),V(1090,0,-130),V(940,0,180),V(700,0,470),V(380,0,730),V(50,0,960),V(-300,0,1160),V(-630,0,1280),V(-900,0,1280),V(-980,0,1190),routeStart.clone().addScaledVector(startTangent,-100),routeStart];
-const returnCurve=new THREE.CatmullRomCurve3(returnPoints,false,'centripetal',.5);returnCurve.arcLengthDivisions=18000;returnCurve.updateArcLengths();
-const returnLength=returnCurve.getLength(),length=raceMapLength+returnLength,N=Math.ceil(length/2),STEP=length/N;
+// An unwrapped revolution keeps the regular road physics continuous around the hub.
+// The first 74 degrees are shared by the entry and the final exit approach.
+const RING=network.radius,lapAround=TAU*RING,portalList=network.ports;
+const entryDir=Math.atan2(endTangent.x,endTangent.z),joinP=routeEnd.clone().addScaledVector(endTangent,network.approach);
+const cxHub=joinP.x-RING*Math.cos(entryDir),czHub=joinP.z+RING*Math.sin(entryDir);
+const exitRad=portalList.find(q=>q.action==='uphill').angle*RAD;
+const hubStart=city?Infinity:raceMapLength+network.approach, hubLeave=hubStart+lapAround+exitRad*RING;
+const hubY=mountain.height+mountain.slope*(mountain.sectionLengths.reduce((a,b)=>a+b,0)+network.approach/2);
+function ringPoint(t){
+ const yaw=entryDir-t;
+ return {x:cxHub+RING*Math.cos(yaw),y:hubY,z:czHub-RING*Math.sin(yaw),yaw,k:-1/RING,localK:-1/RING,s:hubStart+t*RING}
+}
+function linkPoint(p,d){
+ if(city){
+  const R=78,turn=Math.min(0.71,d/R),extra=Math.max(0,d-R*turn);
+  const along=R*Math.sin(turn)+extra*Math.cos(turn),side=R*(1-Math.cos(turn))+extra*Math.sin(turn);
+  const v=offset(p,side);v.x+=Math.sin(p.yaw)*along;v.z+=Math.cos(p.yaw)*along;
+  const bend=extra>0?0:1/R;
+  return {x:v.x,y:p.y,z:v.z,yaw:p.yaw+turn,s:p.s+d,k:bend,localK:bend}
+ }
+ return {...p,x:p.x+Math.sin(p.yaw)*d,z:p.z+Math.cos(p.yaw)*d,s:p.s+d,k:0,localK:0}
+}
+const merge=ringPoint(exitRad),joinUphill=V(merge.x,0,merge.z);
+const returnPoints=[joinUphill,joinUphill.clone().addScaledVector(V(Math.sin(merge.yaw),0,Math.cos(merge.yaw)),53),...mountain.returnVia.map(([x,z])=>V(x,0,z)),routeStart.clone().addScaledVector(startTangent,-100),routeStart];
+const returnCurve=new THREE.CatmullRomCurve3(returnPoints,false,'centripetal',.5);
+returnCurve.arcLengthDivisions=18000;returnCurve.updateArcLengths();
+const returnLength=returnCurve.getLength(),length=city?track.lapM:hubLeave+returnLength,N=Math.ceil(length/(city ? .84 : 2)),STEP=length/N;
+function roadHalf(s){
+ if(!city)return 4.85;
+ return mac.profile(((s-START)%length+length)%length,3)*.5
+}
+function inCircle(s){return !city&&s>=hubStart-18&&s<=hubLeave+15}
+function inHub(x,z){return !city&&Math.hypot(x-cxHub,z-czHub)<RING+65}
+function skipOverlap(s){return !city&&s>=hubStart+lapAround&&s<hubLeave-1}
+const ports=city?[]:portalList.map(q=>({...q,...ringPoint(q.angle*RAD)}));
+function junctionGapBase(s,side){
+ if(city)return false;
+ if(s>hubStart-34&&s<hubStart&&side<0||s>hubLeave&&s<hubLeave+34&&side<0)return true;
+ if(s<hubStart-3||s>hubLeave+3||side<0)return false;
+ const dist=t=>Math.abs(wrap((s-hubStart)/RING-t))*RING;
+ return dist(0)<34||ports.some(p=>dist(p.angle*RAD)<32);
+}
+
 const wrapCourse=s=>((s%length)+length)%length;
 const relativeCourse=(s,reference)=>{let delta=s-reference;if(delta>length*.5)delta-=length;else if(delta< -length*.5)delta+=length;return delta};
 const mapSplit=[START,...CHECKPOINTS,FINISH];
 function mapAnchor(x,z){let best=mapped.markers[0],distance=Infinity;for(const p of mapped.markers){const d=(p.px-x)**2+(p.pz-z)**2;if(d<distance){distance=d;best=p}}return mapped.arcAt(best.index)}
-const names=['山顶起跑','前半山区 · 复合弯','连续发卡弯','排水渠过弯','山脊高速段','终点连续弯'];
-const enNames=['SUMMIT · LAUNCH','TECHNICAL · SECTORS 1–2','FIVE HAIRPINS · SECTOR 3','INSIDE LINE · GUTTER RUN','RIDGE · SPRINT','FINAL SECTOR · GOAL'];
-const sectorStarts=[START,mapAnchor(145,520),CHECKPOINTS[1],CHECKPOINTS[2],mapAnchor(354,33),mapAnchor(445,52),FINISH];
+const names=track.sectorLabels;
+const enNames=city?['GRAND PRIX · OUTER HARBOUR','MANDARIN · LISBOA','S. FRANCISCO · ASCENT','SOLITUDE ESSES','MOORISH · MELCO','FISHERMEN · RESERVOIR']:['SUMMIT · LAUNCH','TECHNICAL · SECTORS 1–2','FIVE HAIRPINS · SECTOR 3','INSIDE LINE · GUTTER RUN','RIDGE · SPRINT','FINAL SECTOR · GOAL'];
+const sectorStarts=city?[...mac.stages,FINISH]:[START,mapAnchor(...mountain.stages[0]),CHECKPOINTS[1],CHECKPOINTS[2],mapAnchor(...mountain.stages[1]),mapAnchor(...mountain.stages[2]),FINISH];
 const samples=[],point=V(),tan=V();
-const hAtS=s=>395-.0432*s+1.55*Math.sin(s*.006)+.56*Math.sin(s*.019);
-const mainGrade=s=>-.0432+1.55*.006*Math.cos(s*.006)+.56*.019*Math.cos(s*.019);
+const hAtS=s=>mountain.height+mountain.slope*s+1.55*Math.sin(s*.006)+.56*Math.sin(s*.019);
+const mainGrade=s=>mountain.slope+1.55*.006*Math.cos(s*.006)+.56*.019*Math.cos(s*.019);
 function returnHeight(t){
  const t2=t*t,t3=t2*t,start=hAtS(raceMapLength),end=hAtS(0);
  return (2*t3-3*t2+1)*start+(t3-2*t2+t)*returnLength*mainGrade(raceMapLength)+(-2*t3+3*t2)*end+(t3-t2)*returnLength*mainGrade(0)
 }
-for(let i=0;i<=N;i++){
- const s=i*STEP,main=s<=raceMapLength,active=main?curve:returnCurve,u=main?s/raceMapLength:clamp((s-raceMapLength)/returnLength,0,1);
- active.getPointAt(u,point);active.getTangentAt(u,tan).normalize();samples.push({x:point.x,z:point.z,y:main?hAtS(s):returnHeight(u),yaw:Math.atan2(tan.x,tan.z),k:0,s})
+function worldOnPath(s){
+ let h=0;
+ if(city){
+  const d=wrapCourse(s-START);
+  curve.getPointAt(d/length,point);curve.getTangentAt(d/length,tan);
+  h=mac.profile(d,2);
+ }else if(s<=raceMapLength){
+  curve.getPointAt(s/raceMapLength,point);curve.getTangentAt(s/raceMapLength,tan);h=hAtS(s)
+ }else if(s<hubStart){
+  const l=s-raceMapLength;
+  point.copy(routeEnd).addScaledVector(endTangent,l);tan.copy(endTangent);
+  h=lerp(hAtS(raceMapLength),hubY,1-(1-l/network.approach)**2);
+ }else if(s<hubLeave){
+  return {...ringPoint((s-hubStart)/RING),s}
+ }else{
+  const u=clamp((s-hubLeave)/returnLength,0,1);
+  returnCurve.getPointAt(u,point);returnCurve.getTangentAt(u,tan);
+  const u2=u*u,u3=u2*u;
+  h=lerp(hubY,hAtS(0),3*u2-2*u3)+(u3-u2)*returnLength*mainGrade(0)
+ }
+ return {x:point.x,z:point.z,y:h,yaw:Math.atan2(tan.x,tan.z),k:0,localK:0,s}
 }
+for(let i=0;i<=N;i++)samples.push(worldOnPath(i*STEP));
 function sampleWrapped(i){return samples[(i%N+N)%N]}
 for(let i=0;i<=N;i++){const a=sampleWrapped(i-3),b=sampleWrapped(i+3);samples[i].k=wrap(b.yaw-a.yaw)/(6*STEP)}
 for(let i=0;i<=N;i++){const a=sampleWrapped(i-1),b=sampleWrapped(i+1);samples[i].localK=wrap(b.yaw-a.yaw)/(2*STEP)}
@@ -353,24 +676,26 @@ for(const p of samples){trackBounds.minX=Math.min(trackBounds.minX,p.x);trackBou
 const trackCenter=V((trackBounds.minX+trackBounds.maxX)*.5,0,(trackBounds.minZ+trackBounds.maxZ)*.5);
 const worldRadius=Math.hypot(trackBounds.maxX-trackBounds.minX,trackBounds.maxZ-trackBounds.minZ)*.55+250;
 let gutterPeak=sectorStarts[3]+55,gutterCurvature=0;
-for(const p of samples)if(p.s>sectorStarts[3]+26&&p.s<sectorStarts[4]-20&&p.k<-.012&&p.k>-.045&&p.k<gutterCurvature){gutterPeak=p.s;gutterCurvature=p.k}
-if(gutterCurvature===0)for(const p of samples)if(p.s>sectorStarts[3]&&p.s<sectorStarts[4]&&p.k<gutterCurvature){gutterPeak=p.s;gutterCurvature=p.k}
-function roadAt(s){const f=clamp((s<0||s>length?wrapCourse(s):s)/STEP,0,N),a=samples[Math.floor(f)],b=samples[Math.min(N,Math.floor(f)+1)],t=f-Math.floor(f);return {s,x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),z:lerp(a.z,b.z,t),yaw:a.yaw+wrap(b.yaw-a.yaw)*t,k:lerp(a.k,b.k,t),localK:lerp(a.localK,b.localK,t)}}
+for(const p of samples)if(!city&&p.s>sectorStarts[3]+26&&p.s<sectorStarts[4]-20&&p.k<-.012&&p.k>-.045&&p.k<gutterCurvature){gutterPeak=p.s;gutterCurvature=p.k}
+if(!city&&gutterCurvature===0)for(const p of samples)if(p.s>sectorStarts[3]&&p.s<sectorStarts[4]&&p.k<gutterCurvature){gutterPeak=p.s;gutterCurvature=p.k}
+function roadAt(s){if(linkRoad&&s>=linkRoad.s&&s<=linkRoad.s+146)return linkPoint(linkRoad,s-linkRoad.s);if(onRamp&&s>=joinAt-135&&s<joinAt)return arriveAt(s-joinAt);return mainRoad(s)}
+function mainRoad(s){const f=clamp((s<0||s>length?wrapCourse(s):s)/STEP,0,N),a=samples[Math.floor(f)],b=samples[Math.min(N,Math.floor(f)+1)],t=f-Math.floor(f);return {s,x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),z:lerp(a.z,b.z,t),yaw:a.yaw+wrap(b.yaw-a.yaw)*t,k:lerp(a.k,b.k,t),localK:lerp(a.localK,b.localK,t)}}
 function offset(p,d,height=0){return V(p.x+Math.cos(p.yaw)*d,p.y+height,p.z-Math.sin(p.yaw)*d)}
-function stageAt(s){s=s<0||s>length?wrapCourse(s):s;let i=0;while(i<5&&s>=sectorStarts[i+1])i++;return i}
+function stageAt(s){s=city&&s<=FINISH?Math.max(0,s):s<0||s>length?wrapCourse(s):s;let i=0;while(i<5&&s>=sectorStarts[i+1])i++;return i}
 function mapSectionAt(s){let i=0;while(i<3&&s>=CHECKPOINTS[i])i++;return i}
 
 
 const ROAD=4.85;
-const restZones=[{id:0,s:START+200,name:'山顶服务站'},{id:1,s:raceMapLength+350,name:'山脚加油站'}];
+const restZones=city?[{id:0,s:START+460,name:'外港服务站'}]:[{id:0,s:START+200,name:'山顶服务站'},{id:1,s:hubLeave+268,name:'山脚加油站'}];
 function restZoneAt(s,range=61){return restZones.find(z=>Math.abs(relativeCourse(s,z.s))<range)||null}
 function restBayWidth(s){const z=restZoneAt(s);if(!z)return 5.06;const delta=Math.abs(relativeCourse(s,z.s));return lerp(5.06,17.0,1-THREE.MathUtils.smoothstep(delta,37,61))}
-function restShoulder(s,side){return side>0&&!!restZoneAt(s)}
+function restShoulder(s,side){return junctionGap(s,side)||side>0&&!!restZoneAt(s)}
 function stationPavement(s){const z=restZoneAt(s);if(!z)return 6.6;return lerp(6.6,27.5,1-THREE.MathUtils.smoothstep(Math.abs(relativeCourse(s,z.s)),37,61))}
 
 // Hairpin interiors contract the shoulder/guardrail offset before a parallel
 // curve would fold back on itself. The drivable asphalt remains full width.
 function edgeOffset(p,d,height=0){
+ if(city&&Math.abs(d)>2.4)d+=Math.sign(d)*(roadHalf(p.s)-4.85)*Math.min(1,(Math.abs(d)-2.4)/2.45);
  const k=p.localK||p.k||0;
  if(Math.abs(d)>ROAD&&d*k>0&&Math.abs(k)>.053){
   const limit=Math.max(ROAD+.29,.91/Math.abs(k));
@@ -378,7 +703,70 @@ function edgeOffset(p,d,height=0){
  }
  return offset(p,d,height)
 }
-function ribbon(a,b,material,y=.0,predicate=null,textureScale=8){const pos=[],uv=[],ind=[];let n=0;for(let i=0;i<N;i++){const p=samples[i],q=samples[i+1];if(predicate&&!predicate(p,q,i))continue;const corners=[edgeOffset(p,a,y),edgeOffset(p,b,y),edgeOffset(q,a,y),edgeOffset(q,b,y)];for(const v of corners)pos.push(v.x,v.y,v.z);uv.push(0,p.s/textureScale,1,p.s/textureScale,0,q.s/textureScale,1,q.s/textureScale);ind.push(n,n+2,n+1,n+1,n+2,n+3);n+=4}const m=meshData(pos,ind,material,scene,uv);m.receiveShadow=true;return m}
+function ribbon(a,b,material,y=.0,predicate=null,textureScale=8){const pos=[],uv=[],ind=[];let n=0;for(let i=0;i<N;i++){const p=samples[i],q=samples[i+1];if(skipOverlap(p.s)||predicate&&!predicate(p,q,i))continue;const corners=[edgeOffset(p,a,y),edgeOffset(p,b,y),edgeOffset(q,a,y),edgeOffset(q,b,y)];for(const v of corners)pos.push(v.x,v.y,v.z);uv.push(0,p.s/textureScale,1,p.s/textureScale,0,q.s/textureScale,1,q.s/textureScale);ind.push(n,n+2,n+1,n+1,n+2,n+3);n+=4}const m=meshData(pos,ind,material,scene,uv);m.receiveShadow=true;return m}
+function inMelco(s){return guia&&s>mac.at[61]-44&&s<mac.at[67]+18}
+function junctionGap(s,side){if(side>0&&s>joinAt-68&&s<joinAt+12)return true;return city?side>0&&s>cityExit.s-11&&s<cityExit.s+63:junctionGapBase(s,side)}
+const joinAt=city?START+311:hubStart-27;
+const cityExit=city?{...roadAt(START+track.exits.pitAfterLineM),action:'portal',label:'秋名山 · 交通圈',to:track.exits.return}:null;
+// The last straight section of both tunnels is the same road in two local frames.
+// The car keeps its longitudinal coordinate within that section, including when backing up.
+function arriveAt(d){
+ const end=mainRoad(joinAt),t=clamp(-d/74,0,1);
+ if(d<-74){
+  const anchor=arriveAt(-74);
+  return {...anchor,s:joinAt+d,x:anchor.x+Math.sin(anchor.yaw)*(d+74),z:anchor.z+Math.cos(anchor.yaw)*(d+74)}
+ }
+ const q=mainRoad(joinAt+d);
+ const y=lerp(q.y,end.y,THREE.MathUtils.smootherstep(t,0,.65));
+ const side=23*t*t*t*(10-15*t+6*t*t),a=offset(q,side),slope=-690*t*t*(1-t)*(1-t)/74;
+ const yaw=q.yaw+Math.atan2(slope,1-side*q.k);
+ const turn=t>=1?0:q.k+1380*t*(1-t)*(1-2*t)/(74*74*(1+slope*slope));
+ return {s:joinAt+d,x:a.x,z:a.z,y,yaw,k:turn,localK:turn}
+}
+function tubeRoad(p,lo,hi){
+ const tunnel=new THREE.Group();scene.add(tunnel);tunnel.position.set(p.x,p.y,p.z);tunnel.rotation.y=p.yaw;
+ const lining=standard(0x252c36,.89,.09,{emissive:0x0b121a,emissiveIntensity:.72});
+ const paint=standard(0x137b75,.36,.17,{emissive:0x044e56,emissiveIntensity:.6});
+ const dist=hi-lo,mid=(lo+hi)/2;
+ box(11.6,.2,dist,mats.road,tunnel,0,-.1,mid);
+ box(13,.82,dist,lining,tunnel,0,6.9,mid);
+ for(const side of [-1,1]){
+  box(.6,7.6,dist,lining,tunnel,side*5.98,2.9,mid);
+  box(.75,.97,dist,mats.rock,tunnel,side*5.86,.46,mid);
+  box(.12,.64,dist,paint,tunnel,side*5.66,1.41,mid);
+  box(.14,.03,dist,mats.white,tunnel,side*4.95,.022,mid);
+ }
+ for(let d=lo+1;d<hi-1;d++){
+  if(d%6===0)box(.13,.025,2.36,mats.white,tunnel,0,.026,d);
+  if(d%8)continue;
+  for(const side of [-1,1]){
+   box(.24,.14,5.6,mats.lamp,tunnel,side*3.76,6.36,d);
+   box(.14,.19,.6,mats.yellow,tunnel,side*5.56,1.4,d);
+   box(.23,5.5,.26,mats.post,tunnel,side*5.68,3.76,d+1)
+  }
+ }
+}
+function buildMerge(){
+ const pos=[],ix=[],uv=[];
+ for(let i=0;i<=74;i++){
+  const p=arriveAt(i-74);
+  for(const side of [-1,1]){
+   const v=offset(p,side*5.6,.014);pos.push(v.x,v.y,v.z);uv.push(side,i/6);
+   if(side<0&&i>35)continue;
+   const m=offset(p,side*5.6,.40);
+   box(.35,.78,1.26,i%8<4?mats.white:mats.yellow,scene,m.x,m.y,m.z).rotation.y=p.yaw;
+   const edge=offset(p,side*4.93,.045);
+   box(.14,.024,1.23,mats.white,scene,edge.x,edge.y,edge.z).rotation.y=p.yaw
+  }
+  if(i){const j=2*i;ix.push(j-2,j-1,j,j-1,j+1,j)}
+ }
+ const top=mats.road.clone();top.side=THREE.DoubleSide;
+ meshData(pos,ix,top,scene,uv);
+ tubeRoad(arriveAt(-74),-46,3);
+ const tag=city?'外港直路　／　澳門':'山脚交通圈　／　秋名山';
+ roadBoard(arriveAt(-62),tag,city?'OUTER HARBOUR   /   01':'FOOTHILL   /   01','#134d63',0,10.5,1.5)
+}
+
 ribbon(-ROAD,ROAD,mats.road,0,null,5.5);
 const wetFilmUniforms={wet:{value:0},flood:{value:0},day:{value:0},airFog:{value:0},eye:{value:V()},lightPos:{value:[V(),V(),V()]},lightPower:{value:[0,0,0]},tailPos:{value:V()},headPos:{value:V()}};
 const wetFilmMaterial=new THREE.ShaderMaterial({
@@ -437,14 +825,14 @@ for(const side of [-1,1]){
 for(const side of [-1,1]){
  const profile=[[0,.68],[.065,.74],[.018,.82],[.066,.9],[0,.95],[-.035,.87],[-.035,.75]],pos=[],uv=[],ind=[];
  for(let i=0;i<=N;i++){const p=samples[i];for(let j=0;j<profile.length;j++){const [dx,y]=profile[j],v=edgeOffset(p,side*(6.15+dx),y);pos.push(v.x,v.y,v.z);uv.push(p.s*.4,j/(profile.length-1))}}
- const m=profile.length;for(let i=0;i<N;i++)for(let j=0;j<m-1;j++){if(restShoulder(samples[i].s,side)||restShoulder(samples[i+1].s,side))continue;const a=i*m+j,b=a+m;ind.push(a,b,a+1,b,b+1,a+1)}
+ const m=profile.length;for(let i=0;i<N;i++)for(let j=0;j<m-1;j++){if(skipOverlap(samples[i].s)||restShoulder(samples[i].s,side)||restShoulder(samples[i+1].s,side))continue;const a=i*m+j,b=a+m;ind.push(a,b,a+1,b,b+1,a+1)}
  const railMat=mats.rail.clone();railMat.side=THREE.DoubleSide;meshData(pos,ind,railMat,scene,uv).receiveShadow=true;
 }
 const dummy=new THREE.Object3D();
 function instances(geo,mat,transforms,colors=null,shadow=false){const m=new THREE.InstancedMesh(geo,mat,transforms.length);transforms.forEach((t,i)=>{dummy.position.copy(t.p);dummy.rotation.set(t.rx||0,t.yaw||0,t.rz||0);dummy.scale.set(t.sx||1,t.sy||1,t.sz||1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);if(colors)m.setColorAt(i,colors[i])});m.instanceMatrix.needsUpdate=true;m.castShadow=shadow;m.receiveShadow=shadow;m.computeBoundingSphere();scene.add(m);return m}
 const posts=[],reflectors=[],studs=[],seams=[];
-for(let s=7;s<length;s+=6.2){const p=roadAt(s);for(const side of [-1,1]){if(!restShoulder(s,side)){posts.push({p:edgeOffset(p,side*6.19,.38),yaw:p.yaw});reflectors.push({p:edgeOffset(p,side*6.10,.93),yaw:p.yaw})}studs.push({p:offset(p,side*4.37,.022),yaw:p.yaw})}}
-for(let s=38;s<length;s+=48){const p=roadAt(s);seams.push({p:offset(p,0,.017),yaw:p.yaw})}
+for(let s=7;s<length;s+=6.2){const p=roadAt(s);if(inHub(p.x,p.z))continue;for(const side of [-1,1]){if(!restShoulder(s,side)){posts.push({p:edgeOffset(p,side*6.19,.38),yaw:p.yaw});reflectors.push({p:edgeOffset(p,side*6.10,.93),yaw:p.yaw})}if(!restShoulder(s,side))studs.push({p:edgeOffset(p,side*4.37,.022),yaw:p.yaw})}}
+for(let s=38;s<length;s+=48){const p=roadAt(s);if(inHub(p.x,p.z))continue;seams.push({p:offset(p,0,.017),yaw:p.yaw})}
 instances(new THREE.BoxGeometry(.13,1.0,.12),mats.post,posts);
 instances(new THREE.BoxGeometry(.115,.10,.1),mats.reflect,reflectors);
 instances(new THREE.BoxGeometry(.105,.035,.17),mats.reflect,studs);
@@ -470,6 +858,8 @@ function nearestRoad(x,z){
 function terrainHeight(x,z,n=nearestRoad(x,z)){
  const {q,d,side}=n;if(side>0&&restZoneAt(q.s,68)&&d<stationPavement(q.s)+4)return q.y-1.38;if(d<15.2)return q.y-1.38;
  const f=clamp((d-15.2)/37,0,1),und=Math.sin(x*.035+z*.012)*7+Math.sin(z*.023-x*.018)*8+Math.sin(x*.007+z*.011)*21;
+ if(inHub(x,z))return hubY-1.5;
+ if(city)return q.y-1.5+f*(und*.14-2);
  return q.y-1.40+f*(und+Math.sin(q.s*.012)*3+Math.min(d-15.2,95)*(side<0?.34:-.23))
 }
 const terrainPos=[],terrainUV=[],terrainColor=[],terrainInd=[],X0=trackBounds.minX-178,Z0=trackBounds.minZ-178,TW=trackBounds.maxX-trackBounds.minX+356,TD=trackBounds.maxZ-trackBounds.minZ+356,TX=Math.ceil(TW/9.2),TZ=Math.ceil(TD/9.2),DX=TW/TX,DZ=TD/TZ;
@@ -497,12 +887,13 @@ const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:
   vec3 dusk=mix(vec3(.17,.24,.41),vec3(.91,.29,.095),pow(nearSun,5.)*exp(-abs(h)*3.2));
   vec3 color=mix(sky,daySky,daylight);color=mix(color,dusk,twilight*.53);
   color+=vec3(1.0,.68,.36)*pow(nearSun,25.)*twilight*.45;
+
   color+=vec3(2.7,2.35,1.75)*smoothstep(.99945,.99985,nearSun)*smoothstep(-.08,.02,sunDir.y)*(1.-overcast);
   vec3 cloudDeck=mix(vec3(.015,.025,.041),vec3(.30,.36,.43),daylight)*mix(.79,1.13,noise(d.xz*7.+h*2.));
   color=mix(color,cloudDeck,overcast*.83);
   gl_FragColor=vec4(color,1.);
  }`});
-const sky=makeMesh(skyGeo,skyMat);sky.position.set(trackCenter.x,190,trackCenter.z);sky.renderOrder=-10;
+const sky=makeMesh(skyGeo,skyMat,scene);sky.position.set(trackCenter.x,190,trackCenter.z);sky.renderOrder=-10;
 const starPos=[],starCol=[];for(let i=0;i<1650;i++){const theta=rand(0,TAU),h=rand(.11,1),r=Math.sqrt(1-h*h)*5800;starPos.push(Math.cos(theta)*r+trackCenter.x,h*5800+190,Math.sin(theta)*r+trackCenter.z);const c=new THREE.Color().setHSL(rand(.55,.69),rand(.07,.26),rand(.28,.8));starCol.push(c.r,c.g,c.b)}
 const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));starGeo.setAttribute('color',new THREE.Float32BufferAttribute(starCol,3));const starField=new THREE.Points(starGeo,new THREE.PointsMaterial({size:1.35,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.72,fog:false,depthWrite:false}));scene.add(starField);
 const moonPos=V(trackCenter.x-2500,3000,trackCenter.z+2800);
@@ -511,7 +902,7 @@ const moon=makeMesh(new THREE.SphereGeometry(54,32,24),new THREE.MeshBasicMateri
 const moonGlow=sprite(haloTex,0x9fb6cd,310,scene,moonPos.x,moonPos.y,moonPos.z,.27);moonGlow.material.fog=false;
 // Multiple sloping ridges; each band has its own valley shading and atmospheric color.
 const mountainMaterials=[];
-for(let j=0;j<4;j++){
+for(let j=0;j<(city?0:4);j++){
  const radius=worldRadius+170+j*620,pos=[],ix=[],colors=[],n=260,rings=5;
  const cH=new THREE.Color([0x17222b,0x1b2936,0x1f2c3a,0x233143][j]),cL=new THREE.Color([0x081017,0x101922,0x14202b,0x1b2633][j]);
  for(let i=0;i<=n;i++){
@@ -537,9 +928,9 @@ function cedarGeometry(){
  for(let i=0;i<profile.length-1;i++)for(let j=0;j<count;j++){const a=i*count+j,b=i*count+(j+1)%count,d=a+count,e=b+count;indices.push(a,d,b,b,d,e)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(indices);g.computeVertexNormals();return g
 }
-for(let s=8;s<length;s+=5.5){const p=roadAt(s);for(const side of [-1,1])for(let i=0;i<3;i++){if(restShoulder(s,side))continue;const t=offset(p,side*rand(9.2,45),0);t.x+=rand(-2,2);t.z+=rand(-2,2);const n=nearestRoad(t.x,t.z);if(n.d<8.8||(n.side>0&&restZoneAt(n.q.s,68)&&n.d<32))continue;const y=terrainHeight(t.x,t.z,n);addTree(t.x,t.z,y,rand(6.5,14.7));if(i===0&&rng()<.38){const q=offset(p,side*rand(7.6,9),0);q.y=terrainHeight(q.x,q.z)+.5;if(nearestRoad(q.x,q.z).d>6.9)rocks.push({p:q,yaw:rand(0,TAU),sx:rand(.6,2.2),sy:rand(.4,1.4),sz:rand(.65,1.7),rz:rand(-.3,.3)})}}}
-for(let i=0;i<1450;i++){const x=rand(trackBounds.minX-95,trackBounds.maxX+95),z=rand(trackBounds.minZ-95,trackBounds.maxZ+95),n=nearestRoad(x,z);if(n.d>38&&n.d<145)addTree(x,z,terrainHeight(x,z,n),rand(8.1,16.8))}
-for(let s=8;s<length;s+=10.3){const p=roadAt(s);for(const side of [-1,1]){if(restShoulder(s,side))continue;const q=offset(p,side*rand(7.0,8.9));q.y=terrainHeight(q.x,q.z)+.23;bushes.push({p:q,yaw:rand(0,TAU),sx:rand(.65,1.5),sy:rand(.45,.85),sz:rand(.6,1.25)})}}
+for(let s=8;s<length;s+=5.5){const p=roadAt(s);if(city||inHub(p.x,p.z))continue;for(const side of [-1,1])for(let i=0;i<3;i++){if(restShoulder(s,side))continue;const t=offset(p,side*rand(9.2,45),0);t.x+=rand(-2,2);t.z+=rand(-2,2);const n=nearestRoad(t.x,t.z);if(n.d<8.8||(n.side>0&&restZoneAt(n.q.s,68)&&n.d<32))continue;const y=terrainHeight(t.x,t.z,n);addTree(t.x,t.z,y,rand(6.5,14.7));if(i===0&&rng()<.38){const q=offset(p,side*rand(7.6,9),0);q.y=terrainHeight(q.x,q.z)+.5;if(nearestRoad(q.x,q.z).d>6.9)rocks.push({p:q,yaw:rand(0,TAU),sx:rand(.6,2.2),sy:rand(.4,1.4),sz:rand(.65,1.7),rz:rand(-.3,.3)})}}}
+for(let i=0;i<1450;i++){const x=rand(trackBounds.minX-95,trackBounds.maxX+95),z=rand(trackBounds.minZ-95,trackBounds.maxZ+95),n=nearestRoad(x,z);if(!city&&!inHub(x,z)&&n.d>38&&n.d<145)addTree(x,z,terrainHeight(x,z,n),rand(8.1,16.8))}
+for(let s=8;s<length;s+=10.3){const p=roadAt(s);if(city||inHub(p.x,p.z))continue;for(const side of [-1,1]){if(restShoulder(s,side))continue;const q=offset(p,side*rand(7.0,8.9));q.y=terrainHeight(q.x,q.z)+.23;bushes.push({p:q,yaw:rand(0,TAU),sx:rand(.65,1.5),sy:rand(.45,.85),sz:rand(.6,1.25)})}}
 function forestChunks(geo,mat,transforms,colors=null){const chunks=new Map();for(let i=0;i<transforms.length;i++){const t=transforms[i],key=Math.floor(t.p.x/115)+","+Math.floor(t.p.z/115);if(!chunks.has(key))chunks.set(key,{items:[],colors:[]});const c=chunks.get(key);c.items.push(t);if(colors)c.colors.push(colors[i])}const meshes=[];for(const c of chunks.values())meshes.push(instances(geo,mat,c.items,colors?c.colors:null));return meshes}forestChunks(new THREE.CylinderGeometry(.12,.19,1,6),mats.bark,trunks);
 const crownCore=treesA.map(t=>({...t,sx:t.sx*.38,sz:t.sz*.38}));
 forestChunks(cedarGeometry(),standard(0x252f26,.98),crownCore,treeColors);
@@ -578,11 +969,11 @@ const foliageMeshes=forestChunks(forestCards(),foliageMaterial,treesA,treeColors
 instances(new THREE.DodecahedronGeometry(1,0),mats.rock,rocks);
 instances(new THREE.IcosahedronGeometry(1,1),mats.pine,bushes);
 const grassTufts=[],grassColors=[];
-for(let s=16;s<length;s+=3.1){const p=roadAt(s);for(const side of [-1,1]){if(restShoulder(s,side))continue;const q=offset(p,side*rand(7.2,9.3),-.6);grassTufts.push({p:q,yaw:rand(0,TAU),sx:rand(.7,1.3),sy:rand(.5,1.2),sz:rand(.7,1.3)});grassColors.push(new THREE.Color().setHSL(rand(.2,.33),.17,rand(.29,.48)))}}
+for(let s=16;s<length;s+=3.1){const p=roadAt(s);if(inHub(p.x,p.z))continue;for(const side of [-1,1]){if(restShoulder(s,side))continue;const q=offset(p,side*rand(7.2,9.3),-.6);grassTufts.push({p:q,yaw:rand(0,TAU),sx:rand(.7,1.3),sy:rand(.5,1.2),sz:rand(.7,1.3)});grassColors.push(new THREE.Color().setHSL(rand(.2,.33),.17,rand(.29,.48)))}}
 function grassGeometry(){const v=[],ix=[];for(let i=0;i<8;i++){const a=rand(0,TAU),r=rand(.03,.22),x=Math.cos(a)*r,z=Math.sin(a)*r,w=rand(.025,.055),h=rand(.15,.42),j=i*3;v.push(x-w,0,z,x+w,0,z+.035,x+Math.cos(a)*.11,h,z+Math.sin(a)*.11);ix.push(j,j+1,j+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g}
 forestChunks(grassGeometry(),standard(0x9d9d7c,.95,0,{side:THREE.DoubleSide}),grassTufts,grassColors);
 const poles=[],arms=[],heads=[],lampPositions=[],lampTargets=[],poolPositions=[],lampGlows=[];
-for(let s=28;s<length-20;s+=63){const p=roadAt(s),side=(Math.floor(s/63)%3===1)?-1:1;if(restShoulder(s,side))continue;const q=edgeOffset(p,side*6.62,0),top=edgeOffset(p,side*6.62,5.5),head=offset(p,side*4.83,5.65);poles.push({p:q.clone().add(V(0,2.75,0)),yaw:p.yaw});const center=top.clone().lerp(head,.55);arms.push({p:center,yaw:p.yaw,rz:side*.09});heads.push({p:head,yaw:p.yaw});lampPositions.push(head.clone());lampTargets.push(offset(p,side*1.55,.10));lampGlows.push(sprite(haloTex,0xffc28a,2.25,scene,head.x,head.y,head.z,.22));
+for(let s=28;s<length-20;s+=63){const p=roadAt(s),side=(Math.floor(s/63)%3===1)?-1:1;if(inHub(p.x,p.z)||restShoulder(s,side))continue;const q=edgeOffset(p,side*6.62,0),top=edgeOffset(p,side*6.62,5.5),head=offset(p,side*4.83,5.65);poles.push({p:q.clone().add(V(0,2.75,0)),yaw:p.yaw});const center=top.clone().lerp(head,.55);arms.push({p:center,yaw:p.yaw,rz:side*.09});heads.push({p:head,yaw:p.yaw});lampPositions.push(head.clone());lampTargets.push(offset(p,side*1.55,.10));lampGlows.push(sprite(haloTex,0xffc28a,2.25,scene,head.x,head.y,head.z,.22));
  const a=roadAt(s-9),b=roadAt(s+9),points=[offset(a,-ROAD,.009),offset(a,ROAD,.009),offset(b,-ROAD,.009),offset(b,ROAD,.009)];const m=meshData(points.flatMap(v=>v.toArray()),[0,2,1,1,2,3],new THREE.MeshBasicMaterial({map:poolTex,color:0xffbf8a,transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending}),scene,[0,0,1,0,0,1,1,1]);poolPositions.push(m)}
 instances(new THREE.CylinderGeometry(.065,.10,5.5,8),mats.post,poles);instances(new THREE.BoxGeometry(1.9,.075,.075),mats.post,arms);instances(new THREE.BoxGeometry(.52,.14,.27),mats.lamp,heads);
 const roadLights=Array.from({length:3},(_,i)=>{
@@ -593,10 +984,10 @@ const roadLights=Array.from({length:3},(_,i)=>{
 function signTexture(text,sub='',color='#203c64',arrow=0){return canvasTex(512,256,(c,w,h)=>{c.fillStyle=color;c.fillRect(0,0,w,h);c.strokeStyle='#e9eef1';c.lineWidth=12;c.strokeRect(14,14,w-28,h-28);c.fillStyle='#f5f2e9';c.textAlign='center';if(arrow){c.save();c.translate(w/2,h/2);c.scale(arrow,1);c.beginPath();c.moveTo(-150,-35);c.lineTo(0,-35);c.lineTo(0,-98);c.lineTo(156,0);c.lineTo(0,98);c.lineTo(0,35);c.lineTo(-150,35);c.closePath();c.fill();c.restore()}else{c.font='bold 52px "Microsoft YaHei",sans-serif';c.fillText(text,w/2,103);c.font='bold 27px monospace';c.fillText(sub,w/2,176)}})}
 const signs=[],signMatCache={};
 function makeSign(s,side,tex,w=1.6,h=.85){const p=roadAt(s),group=new THREE.Group();group.position.copy(edgeOffset(p,side*6.65,.02));group.rotation.y=p.yaw+Math.PI;scene.add(group);cylinder(.055,.07,2.35,mats.post,group,0,1.17,0);box(w,h,.085,mats.post,group,0,1.97,0);const m=makeMesh(new THREE.PlaneGeometry(w-.06,h-.06),new THREE.MeshStandardMaterial({map:tex,roughness:.6,emissiveMap:tex,emissive:0xffffff,emissiveIntensity:.16}),group,V(0,1.97,.048));signs.push({s,mat:m.material})}
-for(let s=112;s<raceMapLength-100;s+=257){makeSign(s,1,signTexture('秋名山',Math.max(0,(FINISH-s)/1000).toFixed(1)+' km'),1.9,.95)}
-for(let s=raceMapLength+55;s<length-100;s+=320){makeSign(s,1,signTexture('山頂 帰路',((length-s+START)/1000).toFixed(1)+' km'),1.9,.95)}
+for(let s=112;s<raceMapLength-100;s+=257){if(city)continue;makeSign(s,1,signTexture('秋名山',Math.max(0,(FINISH-s)/1000).toFixed(1)+' km'),1.9,.95)}
+for(let s=raceMapLength+55;s<length-100;s+=320){if(s<hubLeave+140)continue;makeSign(s,1,signTexture('山頂 帰路',((length-s+START)/1000).toFixed(1)+' km'),1.9,.95)}
 let lastArrow=-100;const arrowTex=[signTexture('','', '#24415c',-1),signTexture('','', '#24415c',1)];
-for(let s=35;s<length-60;s+=7){const p=roadAt(s);if(Math.abs(p.k)>.019&&s-lastArrow>90){const side=p.k>0?-1:1;makeSign(s-21,side,arrowTex[p.k>0?0:1],1.35,.78);makeSign(s+8,side,arrowTex[p.k>0?0:1],1.35,.78);lastArrow=s;
+for(let s=35;s<length-60;s+=7){const p=roadAt(s);if(city||inHub(p.x,p.z))continue;if(Math.abs(p.k)>.019&&s-lastArrow>90){const side=p.k>0?-1:1;makeSign(s-21,side,arrowTex[p.k>0?0:1],1.35,.78);makeSign(s+8,side,arrowTex[p.k>0?0:1],1.35,.78);lastArrow=s;
 // Convex orange mirror on the outside of a blind turn.
  const q=roadAt(s),g=new THREE.Group();g.position.copy(edgeOffset(q,side*6.7,.03));g.rotation.y=q.yaw+Math.PI+side*.22;scene.add(g);cylinder(.055,.08,2.45,mats.reflect,g,0,1.22,0);const ring=cylinder(.46,.46,.105,standard(0xd96c31,.6,.2),g,0,2.3,0,24);ring.rotation.x=Math.PI/2;const lens=makeMesh(new THREE.SphereGeometry(.415,20,12),standard(0xc3d2de,.15,.88),g,V(0,2.3,.057));lens.scale.set(1,1,.22);
 }}
@@ -631,12 +1022,14 @@ function buildServiceStations(){
  }
 }
 buildServiceStations();
-function gate(s,label,sub,finish=false){const p=roadAt(s),g=new THREE.Group();g.position.copy(offset(p,0,.02));g.rotation.y=p.yaw+Math.PI;scene.add(g);for(const side of [-1,1]){box(.25,5.4,.28,mats.post,g,side*5.35,2.7,0);box(.64,.25,.62,mats.rock,g,side*5.35,.125,0);for(let y=1;y<4;y+=.8)box(.29,.2,.31,finish?mats.red:mats.white,g,side*5.35,y,0)}box(10.95,.84,.55,mats.black,g,0,5.13,0);textBoard(signTexture(label,sub,finish?'#681d23':'#122b3d'),9.2,.73,g,0,5.13,.285);for(const side of [-1,1]){box(.48,.24,.35,mats.lamp,g,side*4.55,4.64,.05);sprite(haloTex,finish?0xff5945:0xffce84,1.7,g,side*4.55,4.66,.2)}return g}
-gate(START,'秋名山 ・ START','AKINA MOUNTAIN PASS');gate(FINISH,'GOAL ・ 秋名山','DOWNHILL TIME ATTACK',true);
+function gate(s,label,sub,finish=false){const p=roadAt(s),g=new THREE.Group();g.position.copy(offset(p,0,.02));g.rotation.y=p.yaw+Math.PI;scene.add(g);for(const side of [-1,1]){box(.25,5.4,.28,mats.post,g,side*(city?roadHalf(s)+.69:5.35),2.7,0);box(.64,.25,.62,mats.rock,g,side*(city?roadHalf(s)+.69:5.35),.125,0);for(let y=1;y<4;y+=.8)box(.29,.2,.31,finish?mats.red:mats.white,g,side*(city?roadHalf(s)+.69:5.35),y,0)}box(city?roadHalf(s)*2+1.6:10.95,.84,.55,mats.black,g,0,5.13,0);textBoard(signTexture(label,sub,finish?'#681d23':'#122b3d'),9.2,.73,g,0,5.13,.285);for(const side of [-1,1]){box(.48,.24,.35,mats.lamp,g,side*4.55,4.64,.05);sprite(haloTex,finish?0xff5945:0xffce84,1.7,g,side*4.55,4.66,.2)}return g}
+if(city&&!guia)gate(START,track.name,'CIRCUIT   /   START   +   FINISH');else if(city)gate(START,'澳門  東望洋跑道','MACAU  ·  GUIA   /   START   +   FINISH');
+else gate(START,'秋名山 ・ START','AKINA MOUNTAIN PASS');if(!city)gate(FINISH,'GOAL ・ 秋名山','DOWNHILL TIME ATTACK',true);
 for(let i=0;i<CHECKPOINTS.length;i++)gate(CHECKPOINTS[i],'CHECKPOINT '+(i+1),'SECTION '+String(i+1).padStart(2,'0')+' · '+mapSectionLengths[i+1]+' m');
 function checkLine(s){const p=roadAt(s);for(let i=0;i<12;i++)for(let j=0;j<2;j++){const g=box(.76,.013,.58,(i+j)%2===0?mats.white:mats.black,scene);g.position.copy(offset(p,(i-5.5)*.78,.023));g.position.add(V(Math.sin(p.yaw)*j*.58,0,Math.cos(p.yaw)*j*.58));g.rotation.y=p.yaw}}
-checkLine(FINISH);checkLine(START);for(const s of CHECKPOINTS)checkLine(s);
+if(!city)checkLine(FINISH);checkLine(START);for(const s of CHECKPOINTS)checkLine(s);
 // Summit rest house, parking area and observation deck.
+if(!city){
 const startP=roadAt(START-13),house=new THREE.Group();house.position.copy(offset(startP,-16,-.8));house.rotation.y=startP.yaw+Math.PI/2;scene.add(house);
 const woodTex=canvasTex(256,256,(c,w,h)=>{c.fillStyle='#493a31';c.fillRect(0,0,w,h);for(let i=0;i<28;i++){const x=i*w/28;c.fillStyle='rgba(0,0,0,.19)';c.fillRect(x,0,2,h);for(let j=0;j<4;j++){c.strokeStyle='rgba(163,117,82,.17)';c.beginPath();c.moveTo(x+rand(0,6),0);c.bezierCurveTo(x+12,h*.3,x-4,h*.6,x+2,h);c.stroke()}}},true);
 const wood=standard(0xc29e80,.92,0,{map:woodTex}),roofMat=standard(0x39414a,.84,.18),warmWindow=standard(0xffc58c,.55,.04,{emissive:0xff9f45,emissiveIntensity:1.9});
@@ -648,6 +1041,520 @@ box(1.1,2.15,.08,mats.black,house,.62,1.19,2.79);textBoard(signTexture('藤原�
 const houseLight=new THREE.PointLight(0xffba73,29,16,1.7);houseLight.position.set(0,2.45,4.2);house.add(houseLight);
 const deckP=roadAt(START+12),deck=new THREE.Group();deck.position.copy(offset(deckP,13,-.62));deck.rotation.y=deckP.yaw;scene.add(deck);box(10,.23,13,wood,deck,0,.12,0);for(let i=0;i<12;i++){box(.10,1.05,.13,mats.post,deck,5,.73,-6+i*1.09)}box(.13,.12,12.2,mats.rail,deck,5,1.23,0);box(.13,.12,12.2,mats.rail,deck,5,.66,0);
 const startTex=signTexture('展望台','MT. AKINA','#304b61');makeSign(START+24,1,startTex,1.6,.8);
+}
+// Art for junctions and city is procedural. No map tiles or facades are fetched.
+function routeLabel(title,sub,tint='#164661'){
+ return canvasTex(768,180,(c,w,h)=>{
+  c.fillStyle=tint;c.fillRect(0,0,w,h);
+  c.lineWidth=5;c.strokeStyle='#e9ecea';c.strokeRect(7,7,w-14,h-14);
+  c.fillStyle='white';c.textAlign='center';c.font='900 72px "Microsoft YaHei",sans-serif';c.fillText(title,w/2,93,w-56);
+  c.fillStyle='#e4f1ff';c.font='bold 35px Arial';c.fillText(sub,w/2,151,w-54)
+ })
+}
+function roadBoard(p,title,sub,tint,side=0,w=8.6,h=2.02){
+ const g=new THREE.Group();g.position.copy(offset(p,side,0));g.rotation.y=p.yaw+Math.PI;scene.add(g);
+ const z=side?3.85:6.3;
+ for(const x of [-w*.5+.12,w*.5-.12])cylinder(.078,.089,z,mats.post,g,x,z*.5,0);
+ box(w+.08,h+.08,.17,mats.post,g,0,z,0);
+ textBoard(routeLabel(title,sub,tint),w,h,g,0,z,.10);
+ return g
+}
+function gridStrip(p,side,y,h,w,surface){
+ const g=new THREE.Group();g.position.copy(offset(p,side,y));g.rotation.y=p.yaw;scene.add(g);
+ const m=box(w,h,.10,surface,g);return g
+}
+function addFork(leg){
+ const chosen=leg.action==='portal',future=leg.action==='reserved',tint=chosen?'#076c69':'#445161';
+ const group=new THREE.Group();scene.add(group);group.position.set(leg.x,leg.y,leg.z);group.rotation.y=leg.yaw;
+ const runLen=34;
+ const deck=box(12,.12,runLen,mats.road,group,0,-.072,runLen/2);
+ deck.receiveShadow=true;
+ for(let j=22;j<runLen-2;j+=5){
+  for(const side of [-1,1]){
+   if(side<0&&j<33)continue;
+   box(.5,.85,4.99,(j-22)%10?mats.white:mats.yellow,group,side*5.8,.41,j);
+   box(.14,.04,4.98,mats.white,group,side*4.85,.019,j)
+  }
+  box(.14,.032,2,mats.white,group,0,.02,j)
+ }
+ if(future){
+  roadBoard(linkPoint(leg,26),leg.label,'FUTURE ROUTE   /   CLOSED',tint,0,9);
+  for(let i=-5;i<=5;i++)box(1,.98,.6,i%2?mats.yellow:mats.black,group,i,.47,26)
+ }else{
+  roadBoard(linkPoint(leg,31),leg.label,(packs.catalog.tracks.find(t=>t.id===leg.to)?.venue||leg.id)+'   /   EXPRESSWAY',tint,0,10.5,1.75)
+  tubeRoad(linkPoint(leg,64),-30,52);
+
+
+
+
+
+
+ }
+}
+function buildPitLink(){
+ const pos=[],uv=[],idx=[];
+ for(let d=0;d<=58;d+=2){
+  const p=linkPoint(cityExit,d);
+  for(const edge of [-5.6,5.6]){
+   const v=offset(p,edge,d<12?-.014:.009);pos.push(v.x,v.y,v.z);uv.push(edge/8,d/8)
+  }
+  if(d){const j=d;idx.push(j-2,j-1,j,j-1,j+1,j)}
+  if(d<16)continue;
+  for(const side of [-1,1]){
+   if(side<0&&d<52)continue;
+   const wall=offset(p,side*5.55,.43);
+   box(.5,.86,2.18,d%8<4?mats.white:mats.yellow,scene,wall.x,wall.y,wall.z).rotation.y=p.yaw;
+   const edge=offset(p,side*4.86,.032);
+   box(.14,.03,2.1,mats.white,scene,edge.x,edge.y,edge.z).rotation.y=p.yaw
+  }
+  if(d%6===0){
+   const q=offset(p,0,.031);box(.14,.03,2.6,mats.white,scene,q.x,q.y,q.z).rotation.y=p.yaw
+  }
+ }
+ const asphalt=mats.road.clone();asphalt.side=THREE.DoubleSide;
+ meshData(pos,idx,asphalt,scene,uv).receiveShadow=true;
+ const p=linkPoint(cityExit,84);
+ tubeRoad(p,-27,46);
+ roadBoard(linkPoint(cityExit,55),'秋名山　山脚交通圈','AKINA  /  FOOTHILL ROAD','#076c69',0,10.6,1.7)
+
+
+
+
+
+
+}
+function networkScenery(){
+ if(city){
+  buildPitLink();
+  if(guia)buildHarbour();
+  return
+ }
+ const island=new THREE.Group();island.position.set(cxHub,hubY,czHub);scene.add(island);
+ const seat=standard(0x242b35,.91,.07),turf=standard(0x1c422f,.98),aqua=standard(0x87eae0,.45,.4,{emissive:0x48f8fa,emissiveIntensity:1.9});
+ cylinder(RING-6.85,RING-6.62,.9,seat,island,0,-.09,0,90);
+ cylinder(RING-7.12,RING-7.12,.12,turf,island,0,.39,0,90);
+ for(let j=0;j<72;j++){
+  const t=TAU*j/72,p=ringPoint(t),v=offset(p,-7.25,.49);
+  box(.45,.46,(RING-7.25)*TAU/72+.01,j%2?mats.white:mats.yellow,scene,v.x,v.y,v.z).rotation.y=p.yaw;
+  if(j%6===0){
+   const tree=offset(p,-16,2.2);
+   cylinder(1.6,3.75,4.1,mats.pine,scene,tree.x,tree.y,tree.z,10);
+   const d=offset(p,-8.45,1.57);
+   const chevron=textBoard(signTexture('','','#185262',1),2.5,1.14,scene,d.x,d.y,d.z);
+   chevron.rotation.y=p.yaw+Math.PI+.72
+  }
+  if(j%3===0){
+   const q=offset(p,-7.6,.98);
+   cylinder(.07,.089,1.4,mats.post,scene,q.x,q.y,q.z);
+   box(.22,.28,.22,aqua,scene,q.x,q.y+.72,q.z);
+   const arrow=offset(p,2.2,.064);
+   box(.15,.043,2.5,mats.white,scene,arrow.x,arrow.y,arrow.z).rotation.y=p.yaw
+  }
+ }
+ cylinder(8,9,1,seat,island,0,1,0,56);
+ for(let j=0;j<3;j++){
+  const shape=new THREE.TorusGeometry(5.6-j,.19,8,60);
+  const arc=makeMesh(shape,j===1?mats.lamp:aqua,island,V(0,7+j,0));
+  arc.rotation.set(j*1.1,.2+j*.78,j*.46)
+ }
+ cylinder(.38,1.32,9,seat,island,0,5,0,16);
+ roadBoard(roadAt(hubStart-88),'山脚交通圈　↻　减速','1  AKINA    /    2  MACAU    /    0  LOOP','#145240',0,11,2.4);
+ for(const leg of ports){
+  if(leg.action!=='uphill')addFork(leg);
+  const before=ringPoint(leg.angle*RAD-.44);
+  makeSign(before.s,-1,signTexture(leg.key+'  '+leg.label,leg.action==='reserved'?'RESERVED':leg.action==='uphill'?'AKINA   ↖':((packs.catalog.tracks.find(t=>t.id===leg.to)?.venue||leg.id).toUpperCase()+'  ↖'),leg.action==='reserved'?'#5d6167':'#097766'),4.6,1.98)
+ }
+ roadBoard(roadAt(hubLeave+67),'秋名山   山頂返程','AKINA   /   UPHILL    ↑','#144f38');
+}
+function buildHarbour(){
+ // A small library of lit facade atlases. Batch the street fixtures by material.
+ const cache=new Map(),cubeGeo=new THREE.BoxGeometry(1,1,1),panels=[];
+ const colors=['#233345','#173148','#34313e','#273b47','#182433','#453e41','#175661'];
+ const glass=colors.map((col,i)=>{
+  const tex=canvasTex(256,512,(c,w,h)=>{
+   c.fillStyle=col;c.fillRect(0,0,w,h);
+   for(let y=6;y<h;y+=21){
+    c.fillStyle='rgba(0,0,0,.38)';c.fillRect(0,y-3,w,3);
+    for(let x=4;x<w-7;x+=16){
+     c.fillStyle=rand(0,1)>.32?'#101a2a':['#cbd4ef','#ffffda','#ffd392','#95ccf8'][Math.floor(rand(0,4))];
+     c.fillRect(x,y,11,15);
+     c.fillStyle='#0e192433';c.fillRect(x,y,11,5)
+    }
+   }
+   if(i%2===0){c.fillStyle='#46c4d8';c.fillRect(0,3,w,4);c.fillRect(0,h-10,w,3)}
+  });
+  return standard(0x9da6b4,.63,.23,{map:tex,emissiveMap:tex,emissive:0xffeedf,emissiveIntensity:.68})
+ });
+ const gold=standard(0xffac45,.36,.49,{emissive:0xff9130,emissiveIntensity:.63});
+ const cyan=standard(0x55e1ee,.25,.32,{emissive:0x41d3df,emissiveIntensity:1.55});
+ const brick=standard(0xcb7c57,.95,.01),plaster=standard(0xffd595,.9,.02),jade=standard(0x289492,.6,.08);
+ const ocean=standard(0x113847,.28,.49,{emissive:0x07232d,emissiveIntensity:.7});
+ const steel=standard(0x353942,.63,.4),roadBed=standard(0x666972,.8,.1),wallMat=standard(0x584a3b,.94,0,{map:rockTex});
+ function batch(mat,p,sx,sy,sz,yaw=0){
+  if(!cache.has(mat))cache.set(mat,[]);
+  cache.get(mat).push({p,sx,sy,sz,yaw})
+ }
+ function beam(s,x,h,w,y,d,mat,yaw=0){
+  const p=roadAt(s);batch(mat,offset(p,x,h),w,y,d,p.yaw+yaw)
+ }
+ function lineSide(from,to,d1,d2,y1,y2,mat,spacing=5){
+  const pos=[],idx=[],uv=[];
+  for(let i=0;i<=Math.ceil((to-from)/spacing);i++){
+   const s=lerp(from,to,i/Math.ceil((to-from)/spacing)),q=roadAt(s);
+   for(const [d,y] of [[d1,y1],[d2,y2]]){
+    const v=offset(q,d,y);pos.push(v.x,v.y,v.z);uv.push(d/6,s/6)
+   }
+   if(i){const j=i*2;idx.push(j-2,j-1,j,j-1,j+1,j)}
+  }
+  mat.side=THREE.DoubleSide;meshData(pos,idx,mat,scene,uv).receiveShadow=true
+ }
+ function tower(s,side,w,d,h,c){
+  const p=roadAt(s),q=offset(p,side,h/2-2),rad=Math.hypot(w,d)/2;
+  if(nearestRoad(q.x,q.z).d<rad+9||restZoneAt(s,73))return;
+  batch(glass[c],q,w,h,d,p.yaw);
+  batch(steel,offset(p,side,h-1.8),w+.35,.62,d+.3,p.yaw);
+  if(h>42)beam(s,side,h,w*.55,4,d*.53,steel)
+ }
+ // The harbour and reservoir sit outside the two high-speed flanks.
+ lineSide(180,1760,14,198,-1,-1.9,ocean);
+ lineSide(mac.at[70]+45,mac.at[74]-36,11,129,-1,-2,ocean);
+ for(const side of [-1,1]){
+  for(let s=0;s<length;s+=4){
+   if(restShoulder(s,side)||junctionGap(s,side))continue;
+   const p=roadAt(s),d=side*(roadHalf(s)+.51),mark=(Math.floor(s/8)%2===0);
+   const grad=wrap(roadAt(s+4).yaw-p.yaw),dz=4.1+Math.abs(grad*d);
+   batch(mark?mats.yellow:mats.black,offset(p,d,.51),.42,1.06,dz,p.yaw+grad/2);
+   if(s%8===0)beam(s,d,2.28,.066,2.6,.068,mats.post);
+   if(s>mac.at[20]&&s<mac.at[67]&&side<0&&Math.abs(p.k)<.042){
+    beam(s,d-2.6,1.43,2.45,6.9,5.2,wallMat)
+   }
+  }
+  const wireTexture=canvasTex(96,96,(c,w,h)=>{
+   c.fillStyle='#060d1810';c.fillRect(0,0,w,h);c.strokeStyle='#b6c4cf90';c.lineWidth=2.5;
+   for(let j=-96;j<=192;j+=32){c.beginPath();c.moveTo(j,0);c.lineTo(j+96,96);c.moveTo(j,0);c.lineTo(j-96,96);c.stroke()}
+  });
+  wireTexture.wrapS=wireTexture.wrapT=THREE.RepeatWrapping;
+  const meshFence=standard(0xb3c2cc,.58,.3,{map:wireTexture,transparent:true,depthWrite:false,side:THREE.DoubleSide,opacity:.72});
+  for(let s=0;s<length-5;s+=5){
+   if(restShoulder(s,side)||restShoulder(s+5,side)||inMelco(s))continue;
+   const p=roadAt(s),q=roadAt(s+5);
+   const a=offset(p,side*(roadHalf(s)+.55),1.08),b=offset(q,side*(roadHalf(s+5)+.55),1.08);
+   const m=a.clone().lerp(b,.5);m.y+=1.14;
+   panels.push({p:m,sx:a.distanceTo(b),sy:2.3,sz:.015,yaw:p.yaw+Math.PI/2})
+  }
+  if(side===1)instances(cubeGeo,meshFence,panels)
+ }
+ for(let s=4;s<length;s+=18){
+  const p=roadAt(s);
+  if(s>=mac.at[20]&&s<mac.at[65]){
+   for(const side of [-1,1]){
+    for(let i=0;i<3;i++){
+     const q=offset(p,side*rand(12,35),rand(-1,5));
+     if(nearestRoad(q.x,q.z).d<10)continue;
+     const h=rand(7,17);
+     batch(mats.bark,q,.42,h,.42);
+     const t=q.clone();t.y+=h*.48;
+     batch(mats.pine2,t,rand(5,10),rand(4,8),rand(5,10),rand(0,TAU))
+    }
+   }
+  }else if(s>180&&s<mac.at[15]-50){
+   if(s<580||s>1100)tower(s,-rand(40,90),rand(14,22),16,rand(24,72),Math.floor(rand(0,7)))
+  }else if(s>mac.at[70]&&s<mac.at[74]-42){
+   tower(s,-rand(24,50),14,14,rand(24,60),Math.floor(rand(0,7)))
+  }else if(!inMelco(s)){
+   for(const side of [-1,1])tower(s,side*rand(28,52),14,16,rand(20,71),Math.floor(rand(0,7)))
+  }
+ }
+ // Pit garages, illuminated grid boxes and spectator tribunes.
+ function bleachers(start,d,n){
+  for(let i=0;i<n;i++){
+   const s=start+6*i;if(restZoneAt(s,70))continue;
+   for(let j=0;j<7;j++){
+    const x=d+Math.sign(d)*j*1.1;
+    beam(s,x,.53+j*.44,1.17,.86+j*.42,6,mats.rail);
+    beam(s,x,1.11+j*.46,.81,.47,5.86,j===3||j===6?mats.white:jade)
+   }
+   beam(s,d,3.81,.18,7.62,.21,mats.post);
+   beam(s,d+Math.sign(d)*3.6,7.8,11,.36,6.05,steel);
+   beam(s,d,7.4,.16,.17,5.9,mats.lamp)
+  }
+ }
+ bleachers(14,12,23);bleachers(START+850,12,14);bleachers(mac.at[15]-115,-11.2,12);
+ bleachers(mac.at[74]-183,12,22);
+ for(let s=9;s<296;s+=9){if(s>cityExit.s-20&&s<joinAt+16)continue;
+  beam(s,-15.8,4.4,10.6,9.4,9.06,mats.shoulder);
+  beam(s,-10.32,1.92,.16,3.83,8.6,steel);
+  beam(s,-10.32,6.28,.16,2.74,8.7,glass[0]);
+  beam(s,-15.2,9.1,12.3,.38,9.03,mats.white);
+  beam(s,-9.6,4.46,.21,.76,9.02,mats.red);
+  beam(s,-9.6,4.91,.22,.12,9.0,mats.lamp)
+ }
+ tower(281,-26,18,19,33,4);
+ for(let j=0;j<14;j++){
+  const at=START-6-j*8,side=(j%2?1:-1)*2.5;
+  for(const dx of [-1.31,1.31])beam(at,side+dx,.044,.10,.023,4.25,mats.white);
+  beam(at+2,side,.04,2.70,.023,.16,mats.white)
+ }
+ for(let s=220;s<1770;s+=76){
+  const p=roadAt(s),q=offset(p,rand(29,120),-.3);
+  batch(mats.white,q,3,2,12,p.yaw+.4);
+  batch(mats.lamp,q.clone().add(V(0,1.2,0)),1.5,.3,2.8,p.yaw+.4)
+ }
+ // Yellow-blue impact modules and red/white apex paint.
+ for(let s=0;s<length;s+=2.6){
+  const p=roadAt(s);if(Math.abs(p.k)<.012)continue;
+  const side=Math.sign(p.k);
+  beam(s,side*(roadHalf(s)-.49),.048,.81,.051,2.66,(Math.floor(s/2.6)%2)?mats.white:mats.red)
+ }
+ for(const [from,until] of [[21,29],[31,38],[40,48]]){
+  for(let s=mac.at[from];s<mac.at[until];s+=24){
+   const side=1;
+   if(nearestRoad(...xzOf(offset(roadAt(s),19))).d<15)continue;
+   const facade=[plaster,jade,mats.white,brick][Math.floor(s)%4];
+   beam(s,side*17,3.9,10,11,16,facade);beam(s,side*17,9.7,11,1.1,16.7,brick);
+   for(let j=-2;j<=2;j++)for(let y of [2.2,6.1]){
+    const q=roadAt(s+j*2.65);
+    if(nearestRoad(...xzOf(offset(q,12))).d>10)beam(s+j*2.65,11.93,y,.27,1.95,1.45,j%2?jade:steel)
+   }
+  }
+ }
+ function xzOf(p){return [p.x,p.z]}
+
+// Waterfront beacons, the flared gold lotus silhouette, and a terracotta
+ // chapel beside the Guia lighthouse. Scale is chosen for the driving view.
+ function localPoint(s,d){const g=new THREE.Group(),p=roadAt(s);g.position.copy(offset(p,d));g.rotation.y=p.yaw;scene.add(g);return g}
+ const lotus=localPoint(mac.at[15]-31,-87);
+ cylinder(21,18,19,gold,lotus,0,8,0,12);
+ cylinder(6,15,26,glass[4],lotus,0,30,0,18);
+ cylinder(1.5,20,24,gold,lotus,0,65,0,22);
+ for(let i=0;i<14;i++){
+  const g=new THREE.Group();g.rotation.y=i*TAU/14;lotus.add(g);
+  const leaf=makeMesh(new THREE.SphereGeometry(1,12,12),i%2?gold:glass[5],g,V(16,48,0));leaf.scale.set(4.2,30,5.1);leaf.rotation.z=-.35;
+  cylinder(.23,.28,53,mats.lamp,g,11,45,0).rotation.z=-.32
+ }
+ for(let i=0;i<6;i++)cylinder(.76,4,9-i*.72,gold,lotus,0,77+i*4,0,8);
+ const fort=localPoint(mac.at[50]-100,-57);
+ cylinder(22,28,10,plaster,fort,0,3,0,26);
+ cylinder(3.8,5.1,22,mats.white,fort,0,18,0,24);
+ for(const h of [9,24,28])cylinder(4.7,4.8,.74,plaster,fort,0,h,0,24);
+ cylinder(2.85,2.85,4.6,cyan,fort,0,30.2,0,16);
+ cylinder(.1,3.6,3,mats.red,fort,0,34,0,18);
+ sprite(haloTex,0xd1fcff,24,fort,0,30.9,0,.77);
+ box(11,6.7,18,mats.white,fort,-11,11,0);
+ for(let j of [-1,1])box(6.6,.51,19,brick,fort,-11+j*2.8,15,0).rotation.z=-j*.37;
+ box(.33,3,.42,mats.white,fort,-11,17.5,8.5);box(2,.35,.42,mats.white,fort,-11,18,8.5);
+ const span=localPoint(mac.at[12],48);
+ for(let i=0;i<11;i++)box(28,2.5,11,roadBed,span,i*28,10+i*.16,0);
+ for(let i=0;i<6;i++)cylinder(1.7,2.2,16,plaster,span,i*56,3,0);
+ const office=localPoint(mac.at[20]+16,21);
+ box(16,12,28,plaster,office,0,5,0);box(16.5,1,29,brick,office,0,11,0);
+ for(let j=-3;j<=3;j++)box(1.2,7.4,2.46,jade,office,-7.54,5,j*3.4);
+ // Layered night lighting, including spill reflected from the harbour and reservoir.
+ function neon(color,power){
+  const m=standard(color,.31,.48,{emissive:color,emissiveIntensity:power});
+  accentLights.push([m,power]);return m
+ }
+ const vermilion=neon(0xff3429,2.15),amber=neon(0xffbd47,1.94),mint=neon(0x67f4da,1.65),rose=neon(0xfa4785,1.96);
+ const strips=[amber,mint,vermilion,rose];
+ const glassTowers=glass.map((m,i)=>{accentLights.push([m,.87+.07*i]);return m});
+
+ for(let j=0;j<53;j++){
+  const s=START+610+j*17,p=roadAt(s),q=offset(p,rand(144,188),0);
+  if(nearestRoad(q.x,q.z).d<20)continue;
+  const w=rand(11,19),height=rand(21,64)+18*Math.sin(j*.63);
+  batch(glassTowers[j%7],offset(p,165,height*.5-1.6),w,height,15,p.yaw);
+  batch(strips[j%4],offset(p,165,height-1.65),w+.3,.65,15.2,p.yaw);
+  for(let k=0;k<13;k++){
+   const pt=offset(p,rand(38,121),-.83);pt.addScaledVector(V(Math.sin(p.yaw),0,Math.cos(p.yaw)),rand(-4,4));
+   batch(strips[j%4],pt,rand(.11,.64),.023,rand(.4,3),p.yaw)
+  }
+ }
+ // Moorish stone courses and azulejo blue street tiles along the climbing wall.
+ for(let d=mac.at[20];d<mac.at[58];d+=4.4){
+  const p=roadAt(d);if(Math.abs(p.k)>.04||restZoneAt(d,65))continue;
+  const side=1,w=roadHalf(d)+1.58;
+  if(nearestRoad(...xzOf(offset(p,w+2))).d<w-.55)continue;
+  const h=2.4+1.26*(1+Math.sin(d*.023));
+  beam(d,w,h/2-1,.9,h+1.4,4.58,wallMat);
+  beam(d,w-.53,h-.25,.24,.25,4.48,plaster);
+  if(Math.floor(d/4.4)%4===0){
+   beam(d,w-.54,h*.51,.24,.92,.23,steel);
+   beam(d,w-.71,h*.53,.33,.51,.34,amber)
+  }
+ }
+ for(const [index,title,sub] of [[20,'加思欄馬路','S. FRANCISCO'],[38,'松山　連續彎','ESTRADA DA SOLIDÃO'],[50,'摩囉園路','ESTRADA DOS MOUROS']]){
+  const p=roadAt(mac.at[index]-16);
+  roadBoard(p,title,sub,'#143974',roadHalf(p.s)+1.9,3.4,1.28)
+ }
+ // Lisboa lotus crown, a bright amber vertical fan above the brass podium.
+ for(let j=0;j<28;j++){
+  const a=j*TAU/28,spine=new THREE.Group();lotus.add(spine);spine.rotation.y=a;
+  const h=30+12*Math.cos(4*a);
+  box(.48,h,.66,j%2?amber:rose,spine,19,54,0).rotation.z=-.32;
+  box(.52,19,.63,amber,spine,14.7,31,0).rotation.z=.27;
+  box(3.45,.36,.32,amber,spine,0,12,20.9)
+ }
+ for(const [idx,delta,key,text] of [[15,-64,'LISBOA','葡京彎'],[64,-58,'MELCO','髮夾彎']]){
+  const p=roadAt(mac.at[idx]+delta),d=roadHalf(p.s)+2.15;
+  for(const side of [-1,1]){
+   const v=offset(p,d*side,4.14);
+   sprite(haloTex,idx===64?0xffc12d:0xff553b,4.6,scene,v.x,v.y,v.z,.66);
+   beam(p.s,d*side,3.13,.18,6.3,.2,steel);
+   for(let k=0;k<3;k++)beam(p.s,d*side,4.1+k*.47,.51,.33,.28,idx===64?amber:vermilion)
+  }
+ }
+ // A distinct inner kerb and marshal lights trace the hairpin even in rain.
+ for(let x=mac.at[60];x<mac.at[67]+17;x+=1.6){
+  const p=roadAt(x),m=Math.floor(x/3.2)%2?vermilion:mats.white;
+  beam(x,-roadHalf(x)+.20,.035,.39,.065,1.7,m);
+  if(x<mac.at[62]&&Math.floor(x/1.6)%3===0)beam(x,-roadHalf(x)+.55,.04,.14,.042,4.88,amber);
+  if(Math.abs(x-mac.at[64])<14&&Math.floor(x/1.6)%3===0){
+   beam(x,roadHalf(x)+.48,1.36,.21,.2,1.33,amber)
+  }
+ }
+ for(const sx of [-1,1])for(let j=0;j<15;j++){
+  const dist=mac.at[15]-168+j*8.25;
+  beam(dist,sx*(roadHalf(dist)+.65),1.23,.16,.86,8.32,j%2?amber:steel)
+ }
+ // Extra architecture and retaining details share the existing instancing buckets.
+
+// Macau's three street sections use distinct landmarks even with the HUD hidden.
+ const plum=neon(0xe82b6e,1.46),ivory=neon(0xffefd3,1.34);
+ const inner=standard(0x101722,.87,.27),azulejo=standard(0x243c63,.64,.29);
+ const boardMat=(name,sub,col)=>{
+  const texture=signTexture(name,sub,col);
+  const m=standard(0xffffff,.48,.08,{map:texture,emissiveMap:texture,emissive:0xffffff,emissiveIntensity:.62});
+  accentLights.push([m,.86]);return m
+ };
+ function wallPanel(s,d,y,w,h,mat,angle=.39){
+  const x=offset(roadAt(s),d,y),yaw=roadAt(s).yaw+Math.PI+Math.sign(d)*angle;
+  batch(mat,x,.09,h,w,yaw-Math.PI/2)
+ }
+ const signsWest=boardMat('葡京彎','LISBOA    /    T03','#ab1d2b');
+ const lodge=boardMat('澳 門 ・ 葡 京','HOTEL   LISBOA','#361933');
+ const arrows=boardMat('❯　❯　❯','MELCO','#171819');
+ // Facing oncoming traffic, gold balcony rings and a warm beacon above the junction.
+ const hotel=localPoint(mac.at[15]-27,33);
+ cylinder(10.4,11.7,29.5,glass[5],hotel,0,13.8,0,30);
+ for(let i=0;i<=12;i++){
+  cylinder(11.87-i*.1,11.87-i*.1,.24,i%3===0?amber:ivory,hotel,0,1.5+i*2.25,0,32)
+ }
+ for(let i=0;i<20;i++){
+  const a=i*TAU/20;
+  box(.46,29,.46,i%2?gold:amber,hotel,10.8*Math.cos(a),14,10.8*Math.sin(a))
+ }
+ cylinder(6.9,11.2,6.8,gold,hotel,0,31,0,32);
+ cylinder(.36,7.1,8.1,brick,hotel,0,38,0,30);
+ sprite(haloTex,0xffb462,17,hotel,0,42,0,.58);
+ const facade=localPoint(mac.at[15]-14,15.4);
+ for(let j=0;j<9;j++){
+  const face=new THREE.Group();face.rotation.y=j*TAU/9;facade.add(face);
+  box(4.6,8.4,1.5,glass[5],face,0,3.6,6.56);
+  box(5.4,.23,1.8,amber,face,0,7.7,6.64);
+  box(5.6,.21,1.8,plum,face,0,4.4,6.64)
+ }
+ const illuminated=localPoint(mac.at[15]-18,8.88);
+ box(6,2.2,.32,lodge,illuminated,0,6.14,0).rotation.y=-1.05;
+ for(let j=0;j<4;j++){
+  const s=mac.at[15]-94+16*j;
+  wallPanel(s,roadHalf(s)+1.28,1.82,6.6,1.38,signsWest,.20)
+ }
+ for(let x=-17;x<26;x+=3.4){
+  const s=mac.at[15]+x;
+  beam(s,-roadHalf(s)-.45,.81,.28,1.12,3.56,Math.abs(x)%6.8>3.3?vermilion:mats.white)
+ }
+ // Narrow upper bends: reflective corner tabs, drainage covers and blue street-number tiles.
+ const plate=boardMat('松　山','GUIA  /  MACAU','#12356e');
+ for(let s=mac.at[20]+4;s<mac.at[59]-12;s+=6.4){
+  const q=roadAt(s),side=Math.sign(-q.k)||1;
+  if(Math.abs(q.k)<.004)continue;
+  const d=side*(roadHalf(s)+.32);
+  beam(s,d,1.01,.18,.22,.43,amber);
+  beam(s,d,1.91,.15,.14,.24,ivory);
+  if(s%61<6.4)wallPanel(s,d+side*.67,2.14,1.6,.94,plate,.33);
+  if(s%13<6.4)beam(s,-side*(roadHalf(s)-.23),.025,.43,.028,.73,steel)
+ }
+ for(let j=0;j<21;j++){
+  const s=mac.at[64]-17+j*1.7;
+  const q=roadAt(s),d=roadHalf(s);
+  beam(s,d+.72,1.5,.33,1.22,2.14,inner);
+  beam(s,d+.51,1.59,.16,.75,1.25,j%2?amber:inner,Math.PI*.17);
+  beam(s,d+.55,2.27,.29,.13,2.12,amber);
+  if(j%4===0){
+   const bulb=offset(q,d+.63,2.43);sprite(haloTex,0xffb358,1.92,scene,bulb.x,bulb.y,bulb.z,.68)
+  }
+ }
+ // The inside island is physically separate from both carriageways.
+ const mid=offset(roadAt(mac.at[64]),-11.19,-.225);
+ const refuge=new THREE.Group();refuge.position.copy(mid);scene.add(refuge);
+ cylinder(2.3,2.52,1.9,inner,refuge,0,.83,0,24);
+ cylinder(2.33,2.35,.2,plum,refuge,0,1.64,0,24);
+ cylinder(.09,.11,4.1,steel,refuge,0,2.68,0,12);
+ box(.36,.77,.43,amber,refuge,0,4.61,0);
+ sprite(haloTex,0xffc442,4.8,refuge,0,4.71,0,.77);
+ for(let j=0;j<3;j++)wallPanel(mac.at[64]-27+j*6,5.12,2.05,3.68,1.56,arrows,.31);
+ for(let i=0;i<18;i++){
+  const s=mac.at[64]-135+i*4.1,q=roadAt(s);
+  if(Math.abs(q.k)>.036)continue;
+  const w=roadHalf(s);
+  beam(s,w+.82,2.64,1.12,4.97,4.31,azulejo);
+  beam(s,w+.21,2.21,.16,.36,4.28,amber);
+  beam(s,w+.21,4.85,.26,.15,4.4,jade)
+ }
+ // Reflections and cool blue guard lights on the reservoir side.
+ for(let i=0;i<32;i++){
+  const d=mac.at[70]+42+i*13.4,p=roadAt(d),w=roadHalf(d)+1.1;
+  beam(d,w,1.17,.23,.18,2.85,mint);
+  if(i%4===1){
+   const v=offset(p,w+.22,1.24);sprite(haloTex,0x76e8ff,2.5,scene,v.x,v.y,v.z,.42)
+  }
+ }
+
+
+ for(const [mat,list] of cache)instances(cubeGeo,mat,list);
+ // Historic Guia markings: yellow on black, catch fencing and braking boards.
+ for(const n of track.landmarks){
+  const s=mac.at[n.at];if(n.at===0||n.at===6)continue;
+  const side=Math.sign(roadAt(s).k)||-1;
+  roadBoard(roadAt(s-41),n.name,n.en,'#103859',-side*(roadHalf(s-41)+2.48),3.78,1.48);
+  if([15,64,70].includes(n.at)){
+   for(const d of [150,100,50])makeSign(s-d,side,signTexture(String(d),'M   /   BRAKE','#171d27'),1.87,1.10)
+  }
+ }
+ roadBoard(roadAt(mac.at[64]-30),'髮夾彎   ・   禁止超車','MELCO HAIRPIN   /   SINGLE FILE','#a62f34',0,7.8,1.6);
+ roadBoard(roadAt(mac.at[70]+78),'東望洋跑道   /   澳門','GUIA  •  MACAU    —    RESERVOIR','#123f71',0,10.9,1.8);
+ for(let s=100;s<length;s+=272){
+  if(restZoneAt(s,80)||inMelco(s)||Math.abs(roadAt(s).k)>.012)continue;
+  const p=roadAt(s),w=roadHalf(s)+1.75;
+  const g=new THREE.Group();scene.add(g);g.position.copy(offset(p,0));g.rotation.y=p.yaw+Math.PI;
+  const ab=(s<mac.at[15]?'MACAU     大賽車    MACAU':s<mac.at[64]?'松  山       GUIA':'澳  門      MACAO');
+  for(const side of [1,-1])box(.25,5.8,.24,mats.rail,g,w*side,2.9,0);
+  box(w*2+.3,1.4,.38,steel,g,0,5.65,0);textBoard(routeLabel(ab,'CIRCUITO DA GUIA    /    '+Math.floor(s/1000)+' KM',s%544===100?'#153c56':'#a92e2d'),w*2,1.4,g,0,5.65,.2);
+ }
+}
+networkScenery();
+buildMerge();
+
+ const world=new THREE.Group();world.name=track.id;
+ world.add(...scene.children.slice(startChild));
+ return {seam:city?84:64,rampStart:joinAt-74,world,accentLights,dummy,mac,mapSectionLengths,START,START_POSITION,FINISH,CHECKPOINTS,raceMapLength,RING,lapAround,hubStart,hubLeave,linkPoint,roadHalf,inCircle,ports,wrapCourse,relativeCourse,mapSplit,names,enNames,sectorStarts,samples,N,STEP,length,gutterPeak,roadAt,offset,stageAt,mapSectionAt,ROAD,restZones,restZoneAt,restBayWidth,restShoulder,inMelco,cityExit,wetFilmUniforms,wetFilm,terrainHeight,skyMat,starField,moon,moonGlow,mountainMaterials,foliageMeshes,roadLights,signs,stationLights,stationGlowMaterials,stationSignMaterials,lampPositions,lampTargets,poolPositions,lampGlows,cityLights,joinAt,arriveAt,mainRoad,exitRad,nearestRoad}
+}
+let activeWorld,accentLights,dummy,mac,mapSectionLengths,START,START_POSITION,FINISH,CHECKPOINTS,raceMapLength,RING,lapAround,hubStart,hubLeave,linkPoint,roadHalf,inCircle,ports,wrapCourse,relativeCourse,mapSplit,names,enNames,sectorStarts,samples,N,STEP,length,gutterPeak,roadAt,offset,stageAt,mapSectionAt,ROAD,restZones,restZoneAt,restBayWidth,restShoulder,inMelco,cityExit,wetFilmUniforms,wetFilm,terrainHeight,skyMat,starField,moon,moonGlow,mountainMaterials,foliageMeshes,roadLights,signs,stationLights,stationGlowMaterials,stationSignMaterials,lampPositions,lampTargets,poolPositions,lampGlows,cityLights,joinAt,arriveAt,mainRoad,exitRad,nearestRoad;
+function bindDistrict(id){
+ const dest=packs.tracks[id];
+ if(!dest)throw Error("Unknown circuit "+id);
+ if(activeWorld)scene.remove(activeWorld.world);
+ track=dest;
+ city=track.type==='circuit',guia=track.id==='macau-guia';
+ layoutTitle=city?track.name:mountain.name;
+ circuitID=track.id;
+ driveCityTag=city?guia?'MACAU GUIA':track.name:'AKINA HILL';
+ if(!districts.has(id))districts.set(id,assembleDistrict(track));
+ activeWorld=districts.get(id);
+ ({accentLights,dummy,mac,mapSectionLengths,START,START_POSITION,FINISH,CHECKPOINTS,raceMapLength,RING,lapAround,hubStart,hubLeave,linkPoint,roadHalf,inCircle,ports,wrapCourse,relativeCourse,mapSplit,names,enNames,sectorStarts,samples,N,STEP,length,gutterPeak,roadAt,offset,stageAt,mapSectionAt,ROAD,restZones,restZoneAt,restBayWidth,restShoulder,inMelco,cityExit,wetFilmUniforms,wetFilm,terrainHeight,skyMat,starField,moon,moonGlow,mountainMaterials,foliageMeshes,roadLights,signs,stationLights,stationGlowMaterials,stationSignMaterials,lampPositions,lampTargets,poolPositions,lampGlows,cityLights,joinAt,arriveAt,mainRoad,exitRad,nearestRoad}=activeWorld);
+ scene.add(activeWorld.world);
+}
+bindDistrict(track.id);
 
 // AE86: separate chassis, sprung body, steering knuckles, brake calipers and rolling wheels.
 const car=new THREE.Group();scene.add(car);
@@ -1132,7 +2039,7 @@ class TireSmoke {
    fragmentShader:`
     uniform vec3 tail;uniform vec3 lamp;uniform float tailPower;uniform float lampPower;uniform vec3 fogColor;uniform sampler2D turbulence;
     varying vec2 coords;varying vec4 info;varying vec2 variation;varying vec3 worldCenter;varying float distanceToCamera;
-    
+
     void main(){
      vec2 q=coords*2.-1.;float age=info.z;vec2 n=q*2.85+variation*5.+vec2(age*.62,-age*.9);
      vec2 warp=texture2D(turbulence,n*.083).rg-.5;float curl=texture2D(turbulence,n*.11+warp*.19).r;
@@ -1639,7 +2546,7 @@ let markCursor=0,markCount=0,lastMark=[null,null];
 function addMark(a,b,width=.11){if(a.distanceToSquared(b)<.008||a.distanceToSquared(b)>14)return;const v=b.clone().sub(a),right=V(v.z,0,-v.x).normalize().multiplyScalar(width/2);const pts=[a.clone().add(right),a.clone().sub(right),b.clone().add(right),b.clone().sub(right)];for(let j=0;j<4;j++)markPos.set(pts[j].toArray(),(markCursor*4+j)*3);markCursor=(markCursor+1)%markCap;markCount=Math.min(markCap,markCount+1);markGeo.setDrawRange(0,markCount*6);markGeo.attributes.position.needsUpdate=true}
 const birds=[];
 for(let i=0;i<7;i++){const g=new THREE.Group();const wingMat=new THREE.MeshBasicMaterial({color:0x101822,side:THREE.DoubleSide});const left=new THREE.Group(),right=new THREE.Group();g.add(left,right);quad([[0,0,0],[-.55,.03,-.11],[-.25,0,.18],[0,0,.13]],wingMat,left);quad([[0,0,0],[.55,.03,-.11],[.25,0,.18],[0,0,.13]],wingMat,right);box(.07,.075,.30,wingMat,g);g.visible=false;scene.add(g);birds.push({g,left,right,phase:rand(0,TAU),life:0,v:V()})}
-const birdAt=[sectorStarts[1]+70,sectorStarts[2]+170,sectorStarts[4]+65];let birdIndex=0;
+let birdAt=[sectorStarts[1]+70,sectorStarts[2]+170,sectorStarts[4]+65];let birdIndex=0;
 function launchBirds(s){const p=roadAt(s+27);for(let i=0;i<birds.length;i++){const a=birds[i];a.g.position.copy(offset(p,-6-rand(0,6),rand(2.1,4.5)));a.v.set(Math.cos(p.yaw)*rand(-6,-3)+Math.sin(p.yaw)*4,rand(1.5,3.7),-Math.sin(p.yaw)*rand(-6,-3)+Math.cos(p.yaw)*4);a.g.rotation.y=Math.atan2(a.v.x,a.v.z);a.g.visible=true;a.life=4}}
 function updateBirds(dt,t){for(const a of birds)if(a.life>0){a.life-=dt;a.g.position.addScaledVector(a.v,dt);a.left.rotation.z=Math.sin(t*17+a.phase)*.65;a.right.rotation.z=-a.left.rotation.z;if(a.life<=0)a.g.visible=false}}
 const mist=[];for(let i=0;i<24;i++){const p=roadAt(rand(0,length)),m=sprite(haloTex,0x9fb6cd,rand(12,24),scene,p.x+rand(-28,28),p.y+rand(1,5),p.z+rand(-28,28),.024);m.scale.y*=.17;mist.push({m,x:m.position.x,z:m.position.z,phase:rand(0,TAU)})}
@@ -1785,7 +2692,7 @@ class Sound{
  sync(){
   if(this.muted||!this.voiceEnabled)this.cancelSpeech();
   if(!this.ctx)return;
-  const t=this.ctx.currentTime;this.master.gain.setTargetAtTime(this.muted?0:.72,t,.045);this.bgm.gain.setTargetAtTime(this.music?.40:0,t,.075);this.sfx.gain.setTargetAtTime(this.effects?.86:0,t,.045);this.updateMusicPlayback()
+  const t=this.ctx.currentTime;this.master.gain.setTargetAtTime(this.muted?0:.72,t,.045);this.bgm.gain.setTargetAtTime(this.music?bgmVolume:0,t,.075);this.sfx.gain.setTargetAtTime(this.effects?.86:0,t,.045);this.updateMusicPlayback()
  }
  setDucking(on){if(!this.ctx)return;const t=this.ctx.currentTime;this.bgmDuck.gain.setTargetAtTime(on?.19:1,t,on?.055:.24);this.sfxDuck.gain.setTargetAtTime(on?.49:1,t,on?.065:.18)}
  cancelSpeech(){
@@ -1818,7 +2725,7 @@ class Sound{
   const encoded=document.getElementById('embeddedBGM')?.textContent.trim();if(!encoded)return;
   try{
    const raw=atob(encoded),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-   this.musicBuffer=await this.ctx.decodeAudioData(bytes.buffer);this.musicReady=true;
+   this.stockTrack=await this.ctx.decodeAudioData(bytes.buffer);if(!this.customName)this.musicBuffer=this.stockTrack;this.musicReady=true;
    const el=document.getElementById('embeddedBGM');if(el)el.textContent='';
    this.updateMusicPlayback()
   }catch(error){console.warn('Embedded music could not be decoded',error)}
@@ -1898,6 +2805,94 @@ class Sound{
  }
 }
 const audio=new Sound();
+// Decode only user-selected music. A copy lives in this browser, never in the track files.
+let bgmVolume=.4, musicSerial=0, previewTrack=null;
+const musicDialog=$('jukebox');
+try{const v=localStorage.getItem('akina.bgm.gain');if(v!==null&&Number.isFinite(+v))bgmVolume=clamp(+v,0,1)}catch{}
+function trackStore(op,file){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('akina-radio-v1',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('selection');
+  req.onerror=()=>reject(req.error);
+  req.onblocked=()=>reject(Error('Storage busy'));
+  req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('selection',op==='get'?'readonly':'readwrite'),os=tx.objectStore('selection');
+   const action=op==='get'?os.get('music'):file?os.put(file,'music'):os.delete('music');
+   tx.oncomplete=()=>{db.close();resolve(action.result)};
+   tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+function stopPreview(){
+ if(previewTrack){try{previewTrack.stop()}catch{}previewTrack.disconnect();previewTrack=null}
+ $('listenBtn').textContent='试听'
+}
+function syncTrack(){
+ $('musicKind').textContent=audio.customName?'LOCAL　/　本地循环':'ORIGINAL　/　默认音轨';
+ $('musicName').textContent=audio.customName||'夜跑 · 内置背景音乐';
+ $('volumeSound').value=Math.round(bgmVolume*100);
+ $('volumeValue').value=$('volumeSound').value+'%';
+ $('defaultSound').disabled=!audio.customName;
+}
+function musicVolume(value){
+ if(!Number.isFinite(value))throw TypeError('Volume must be a number');
+ bgmVolume=clamp(value,0,1);
+ try{localStorage.setItem('akina.bgm.gain',String(bgmVolume))}catch{}
+ if(audio.ctx)audio.sync();
+ syncTrack();return bgmVolume
+}
+function installSound(buffer,name){
+ stopPreview();audio.stopMusic(false);audio.musicOffset=0;
+ audio.customName=name;audio.musicBuffer=buffer;audio.musicReady=true;
+ audio.sync();syncTrack()
+}
+async function chooseSound(file,remember=true){
+ if(!(file instanceof Blob)||!file.size||file.size>80*1024*1024)throw Error('请选择有效音频，大小需在 80 MB 以内。');
+ const id=++musicSerial;
+ audio.init();$('soundSave').textContent='正在解析音频…';
+ let buf;try{buf=await audio.ctx.decodeAudioData(await file.arrayBuffer())}
+ catch{throw Error('解码失败，请尝试 MP3 或 WAV。已保留原来的选择。')}
+ if(id!==musicSerial)return;
+ if(!(buf.duration>0))throw Error('这段音频没有有效时长');
+ audio.music=true;installSound(buf,file.name||'本地音轨');syncAudioUI();
+ let msg='已载入 · '+Math.floor(buf.duration/60)+':'+String(Math.floor(buf.duration%60)).padStart(2,'0');
+ if(remember)try{await trackStore('put',file);msg+=' · 已保存在当前浏览器'}catch{msg+=' · 浏览器存储不可用，仅本次有效'}
+ if(id===musicSerial)$('soundSave').textContent=msg
+}
+async function restoreMusic(){
+ const id=++musicSerial;audio.init();
+ if(audio.musicLoad)await audio.musicLoad;
+ if(id!==musicSerial)return;
+ if(!audio.stockTrack)throw Error('默认音乐未载入');
+ installSound(audio.stockTrack,'');
+ try{await trackStore('remove');$('soundSave').textContent='已恢复内置音乐，本地选择已清除。'}
+ catch{$('soundSave').textContent='已恢复默认音乐，无法更新浏览器存储。'}
+}
+function soundFailure(e){$('soundSave').textContent=e.message||'音频读取失败'}
+async function musicOnBoot(){
+ const id=musicSerial;
+ try{const f=await trackStore('get');if(f&&id===musicSerial)await chooseSound(f,false)}catch(e){if(musicSerial!==id)soundFailure(e)}
+}
+function previewBGM(){
+ audio.init();
+ if(previewTrack){stopPreview();return}
+ if(!audio.musicBuffer){$('soundSave').textContent='正在准备音轨，请稍后再试听。';return}
+ audio.muted=false;audio.music=true;syncAudioUI();
+ previewTrack=audio.ctx.createBufferSource();previewTrack.buffer=audio.musicBuffer;
+ // Bypass only the in-race gate while a modal has paused the simulation.
+ previewTrack.connect(audio.bgm);previewTrack.loop=true;previewTrack.start();
+ $('listenBtn').textContent='停止试听'
+}
+$('fileSound').onchange=e=>{const f=e.target.files[0];if(f)chooseSound(f).catch(soundFailure);e.target.value=''};
+$('dropSound').ondragover=e=>e.preventDefault();
+$('dropSound').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)chooseSound(e.dataTransfer.files[0]).catch(soundFailure)};
+$('listenBtn').onclick=previewBGM;
+$('volumeSound').oninput=e=>musicVolume(e.target.valueAsNumber/100);
+$('defaultSound').onclick=()=>restoreMusic().catch(soundFailure);
+musicDialog.addEventListener('close',stopPreview);
+window.AkinaBGM=Object.freeze({setFile:chooseSound,setVolume:musicVolume,reset:restoreMusic,stopPreview,
+ get current(){return {title:audio.customName||'内置音乐',volume:bgmVolume,enabled:audio.music,playing:!!audio.musicSource}}});
+syncTrack();musicOnBoot();
 
 // Fixed-step-like integration with small bounded substeps, and continuous visual state.
 const input=new Set();let assistEnabled=true,modeAuto=true,viewMode=1,gameState='intro',beforePause='run',globalTime=0,raceTime=0,finishTime=0,finishShown=false,course=0,lateral=0,velocity=0,heading=0,beta=0,steer=0,accel=0,pitch=0,roll=0,bump=0,bumpVel=0,waterLevel=100,waterTilt=0,driftDistance=0,travel=0,rpm=950,gear=0,throttle=0,braking=0,drift=0,gutter=false,topSpeed=0,countdown=3.25,countLast=4,fireTime=0,fireCooldown=0,impactCooldown=0,lastSector=0,gutterAnnounced=false,eventTimer=0,smokeTimer=0,sparkTimer=0,finishDelay=0,prevThrottle=0,yawRate=0,prevGutter=false,currentYaw=0;let raceStarted=false,checkpointIndex=0,checkpointTimes=[];
@@ -1906,7 +2901,320 @@ let cameraYaw=-.6,cameraPitch=.22,cameraDist=8.3,drag=null,camReady=false,camRol
 const cameraModes=['追尾','自动','车侧','自由','车内'];
 const camP=V(),camL=V(),carP=V(),lastCameraCar=V();
 const rpmEls=Array.from({length:30},()=>{const i=document.createElement('i');$('rpmbar').append(i);return i});
-$('introDist').textContent=(raceMapLength/1000).toFixed(3)+' KM';
+$('introDist').textContent=((city?FINISH-START:raceMapLength)/1000).toFixed(3)+' KM';
+const travelModal=$('travel'), routeHUD=$('routeHUD');
+
+
+let firstExit=city?0:hubStart+exitRad*RING;
+let returnPort=ports.find(p=>p.action==='uphill');
+let beforeNet=null,orbitCount=0,menuLeaving=false,networkHint='',showLink=false;
+const validTargets=network.ports.filter(x=>x.to&&packs.tracks[x.to]);
+
+function resetNetwork(){
+ explicitPort=false;onRamp=false;reverseLink=null;linkRoad=null;hubChoice=city?'0':'1';orbitCount=0;networkHint='';travelling=false;
+ routeHUD.hidden=true;$('travelCurtain').hidden=true
+}
+function setRoute(key){
+ const opt=network.ports.find(p=>p.key===key);
+ if(key!=='0'&&(!opt||!packs.tracks[opt.to]))return;
+ hubChoice=key;explicitPort=true;networkHint='';
+ setRouteStyle()
+}
+function openPanel(panel){
+ if(travelling||panel.open||document.querySelector('dialog[open]')||gameState==='photo')return;
+ beforeNet=['run','countdown','free'].includes(gameState)?gameState:null;
+ if(beforeNet)togglePause();
+ input.clear();panel.showModal()
+}
+function closePanel(){
+ if(beforeNet&&gameState==='paused'&&!document.hidden&&!menuLeaving)togglePause();
+ beforeNet=null
+}
+for(const el of [travelModal,musicDialog])el.addEventListener('close',closePanel);
+function travelTo(id,drive=''){
+ if(!packs.tracks[id]||travelling)return;
+ if(travelModal.open){beforeNet=null;travelModal.close()}
+ showOverlay('pauseOverlay',false);
+ stopDuel(''); if(id!==track.id)enterDistrict(id);
+ if(drive==='race'){start(false);return}
+ if(drive==='roundabout'||drive==='hub'){
+  startFree(modeAuto);course=hubStart-119;camReady=false;refreshRoadTraffic();
+  updateCar(0);updateCamera(.016);updateHUD();return
+ }
+ if(drive==='free'){
+  if(!freeDriving()){startFree(modeAuto);return}
+  gameState='free';course=START+14;lateral=1.62;
+  forwardSpeed=sideSpeed=velocity=yawRate=heading=beta=steer=accel=0;
+  updateVehicleSpeed();camReady=false;refreshRoadTraffic();updateCar(0);updateRivalsVisual(0);
+  updateCamera(.016);updateHUD();audio.ctx?.resume().catch(()=>{});return
+ }
+ input.clear();gameState='intro';resetNetwork();showOverlay('startOverlay',true);
+ showOverlay('finishOverlay',false);course=START_POSITION;lateral=0;forwardSpeed=sideSpeed=velocity=0;camReady=false;updateCar(0)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function portsUI(host,choices){
+ for(const [key,title] of choices){
+  const el=document.createElement('button');el.type='button';el.dataset.exit=key;
+  el.textContent=key+'　'+title;el.onclick=()=>setRoute(key);host.append(el)
+ }
+}
+let exitList=city?[['0','继续绕圈'],['1','返回秋名山']]:[...validTargets.map(e=>[e.key,e.action==='uphill'?'返程山路':packs.tracks[e.to].name.split('・').at(0)]),['0','继续绕行']];
+portsUI($('portChoices'),exitList);
+routeHUD.innerHTML='<strong></strong><small></small><div class="ports"></div>';
+portsUI(routeHUD.querySelector('.ports'),exitList);
+function showNetwork(){
+ $('travelHint').textContent=freeDriving()?'沿路牌驶出，或预选下一出口。点赛道卡片可快速前往起点。':'选择赛道，进入出发页。';
+ $('wayfinder').hidden=!freeDriving();
+ $('dataMode').textContent='路网来源 · '+packs.source+'　/　预留出口 '+network.ports.filter(p=>p.action==='reserved').map(p=>p.key).join(' / ')+'';
+ setRouteStyle();openPanel(travelModal)
+}
+function renderCards(){ $('worldCards').replaceChildren();
+for(const card of packs.catalog.tracks){
+ const tr=packs.tracks[card.id];
+ const el=document.createElement('button');el.type='button';el.className=tr===track?'active':'';
+ const km=tr.type==='circuit'?tr.lapM:tr.sectionLengths.reduce((a,b)=>a+b,0);
+ el.innerHTML='<b></b><strong></strong><small></small>';
+ el.querySelector('b').textContent=(km/1000).toFixed(3)+' KM';
+ el.querySelector('strong').textContent=(tr===track?'●　':'')+tr.name;
+ el.querySelector('small').textContent=tr.type==='circuit'&&tr.id!=='macau-guia'?tr.sectorLabels.join(' · '):tr.type==='circuit'?'GUIA　/　顺时针一圈 · 外港直路 · 松山 · 髮夾彎':'AKINA　/　下坡 · 山脚交通圈 · 返程山路';
+ el.onclick=()=>{if(tr===track)travelModal.close();else travelTo(tr.id,freeDriving()?'free':'')};
+ $('worldCards').append(el)
+}
+$('worldName').textContent=track.name;
+}
+renderCards();
+$('routePause').onclick=$('worldPick').onclick=$('routeBtn').onclick=showNetwork;
+$('musicPause').onclick=$('openSound').onclick=$('pickMusic').onclick=()=>{syncTrack();openPanel(musicDialog)};
+const titleNodes=[$('startOverlay'),$('autoBtn').parentElement.previousElementSibling];
+const originalTitle=titleNodes.flatMap(p=>Array.from(p.querySelectorAll('h1,h2,.eyebrow,p,strong,small'))).map(e=>[e,e.innerHTML]);
+const originalPageTitle=document.title;
+function routeTitle(){
+ for(const [e,html] of originalTitle)e.innerHTML=html;
+ document.title=originalPageTitle;
+ if(city&&!guia){
+ document.title=track.name;
+ const menu=$('startOverlay');
+ menu.querySelector('h1').textContent=track.name;
+ menu.querySelector('h1').previousElementSibling.textContent='CIRCUIT / SINGLE LAP';
+ menu.querySelector('h2').textContent=track.name+' · 单圈挑战';
+ menu.querySelector('p').textContent=track.sectorLabels.join(' → ');
+ $('autoBtn').parentElement.previousElementSibling.querySelector('strong').textContent=track.name;
+ $('autoBtn').parentElement.previousElementSibling.querySelector('small').textContent='CIRCUIT  /  NIGHT RUN';
+}
+if(guia){
+ document.title=track.name+' · GUIA NIGHT RUN';
+ const front=$('startOverlay');
+ front.querySelector('h1').previousElementSibling.textContent='MACAU　/　22:15　·　SINGLE LAP';
+ front.querySelector('h1').innerHTML='MACAU<br><em>GUIA.</em>';
+ front.querySelector('h2').textContent=track.name+' · 城市夜赛';
+ front.querySelector('p').textContent='从外港看台出发，沿文华东方弯冲向葡京，爬上松山，穿过髮夹弯和水塘弯，回到起跑线。顺时针一圈 6.120 km，三个检查点。';
+
+ $('game').setAttribute('aria-label','澳门東望洋街道夜赛');
+ $('autoBtn').parentElement.previousElementSibling.querySelector('strong').innerHTML='澳門 <span style="color:#ff6752">東望洋</span>';
+ $('autoBtn').parentNode.previousElementSibling.querySelector('small').textContent='GUIA CIRCUIT  ·  MACAU';
+}
+}
+routeTitle();
+let explicitPort=false;
+function takeOutside(rate){
+ // An outward turn or a car already positioned in the exit lane outranks the navigator.
+ if(modeAuto)return false;
+ return input.has('KeyA')&&!input.has('KeyD') || lateral>1.15&&(rate>.20||lateral>2.76)
+}
+function keepInside(rate){
+ return !modeAuto&&(input.has('KeyD')&&!input.has('KeyA')||lateral< -1.35&&rate<-.25)
+}
+function enterFork(port){
+ linkRoad=port;explicitPort=false;hubChoice=city?'0':'1';playerTrafficLane=null;playerTrafficLock=0;
+ if(duel)duel.rival.planTimer=0
+}
+function forkDecision(p,oldS,rate){
+ if(oldS<p.s&&course>=p.s){
+  if(takeOutside(rate))return true;
+  if(keepInside(rate))return false;
+  return hubChoice===(p.key||'1')
+ }
+ // Beyond the gore a driver can still turn onto the slip lane. Project the current pose
+ // into its frame so late steering neither snaps the car nor changes its world yaw.
+ if(!(course>=p.s&&course<=p.s+23&&oldS<=course&&takeOutside(rate)))return false;
+ const here=mainRoad(course),position=offset(here,lateral);
+ let along=course-p.s;
+ for(let i=0;i<3;i++){
+  const pt=linkPoint(p,along);
+  along+=(position.x-pt.x)*Math.sin(pt.yaw)+(position.z-pt.z)*Math.cos(pt.yaw)
+ }
+ const pt=linkPoint(p,along),d=(position.x-pt.x)*Math.cos(pt.yaw)-(position.z-pt.z)*Math.sin(pt.yaw);
+ if(along<0||Math.abs(d)>4.45||d<-2.9)return false;
+ heading=wrap(heading+here.yaw-pt.yaw);lateral=d;course=p.s+along;
+ return true
+}
+
+
+
+function moveCoordinates(a,b){
+ const angle=wrap(b.yaw-a.yaw),from=V(a.x,a.y,a.z),to=V(b.x,b.y,b.z);
+ const axis=V(0,1,0);
+ for(const v of [carP,lastCameraCar,camP,camL,camera.position]){
+  v.sub(from).applyAxisAngle(axis,angle).add(to)
+ }
+ camera.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(axis,angle));
+ lastMark=[null,null];markGeo.setDrawRange(0,0);markCount=markCursor=0;
+ for(const r of raceRivals)r.lastTireMark=[null,null]
+}
+function refreshRoadTraffic(){
+ initJourney();
+ for(const r of raceRivals){
+  Object.assign(r,{s:wrapCourse(course+325+r.id*168),d:1.75,v:14+r.id*1.6,dv:0,acc:0,heading:0,slip:0,turn:0,planTimer:0,contactTimer:0,freePassing:false,freePassSide:1,lineBlend:0});
+  r.wheel.fill(0);r.lastTireMark=[null,null]
+ }
+ for(const a of ambientCars){a.active=false;a.passing=false;if(a.root)a.root.visible=false}
+ for(let i=0;i<ambientCars.length;i++)spawnAmbient(ambientCars[i],true,i);
+ setupTraffic()
+}
+
+
+
+
+
+
+function joinDistrict(target){
+ const from=roadAt(course),dist=course-linkRoad.s-(city?84:64);
+ const old={id:track.id,port:linkRoad};
+ driverEntry=old;
+ if(duel)duel.legs++;
+ enterDistrict(target);
+ course=joinAt-74+dist;onRamp=true;reverseLink=old;
+ moveCoordinates(from,roadAt(course));
+ updateWorldLighting()
+}
+function unwindJunction(){
+ const p=roadAt(course),dist=course-joinAt+74,old=reverseLink;
+ driverEntry=null;
+ if(duel)duel.legs=Math.max(0,duel.legs-1);
+ enterDistrict(old.id);linkRoad=old.port;
+ course=linkRoad.s+(city?84:64)+dist;
+ moveCoordinates(p,roadAt(course));updateWorldLighting()
+}
+function refreshPorts(){
+ exitList=city?[['0','继续绕圈'],['1','回秋名山']]:[...validTargets.map(p=>[p.key,p.action==='uphill'?'返程山路':packs.tracks[p.to].name]),['0','继续绕行']];
+ for(const host of [$('portChoices'),routeHUD.querySelector('.ports')]){host.replaceChildren();portsUI(host,exitList)}
+ resetNetwork();setRouteStyle();renderCards();routeTitle()
+}
+function enterDistrict(id){
+ bindDistrict(id);
+ firstExit=city?0:hubStart+exitRad*RING;returnPort=ports.find(p=>p.action==='uphill');
+ birdAt=[sectorStarts[1]+70,sectorStarts[2]+170,sectorStarts[4]+65];birdIndex=0;
+ for(const a of birds){a.life=0;a.g.visible=false}
+ bounds={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity};
+ for(const p of samples){bounds.minX=Math.min(bounds.minX,p.x);bounds.maxX=Math.max(bounds.maxX,p.x);bounds.minZ=Math.min(bounds.minZ,p.z);bounds.maxZ=Math.max(bounds.maxZ,p.z)}
+ mapScale=Math.min((map.width-46)/(bounds.maxX-bounds.minX),(map.height-36)/(bounds.maxZ-bounds.minZ));
+ mapX=map.width/2-(bounds.minX+bounds.maxX)*mapScale/2;mapY=map.height/2-(bounds.minZ+bounds.maxZ)*mapScale/2;
+ rivalLine=activeWorld.racing;paceNotes=activeWorld.notes;racePaceNotes=activeWorld.raceNotes;
+ lastMark=[null,null];spokenPaceNotes.clear();markGeo.setDrawRange(0,0);markCount=markCursor=0;
+ stationRequest=stationParked=null;stationLeaving=false;freePlayerPassing=false;trafficSpawnClock=0;playerTrafficLane=null;playerTrafficLock=0;
+ $('stationPanel').classList.add('hidden');
+ for(const m of mist){const p=roadAt(rand(0,length));m.x=p.x;m.z=p.z;m.m.position.set(p.x,p.y+1.66,p.z)}
+ refreshPorts();$('introDist').textContent=((city?FINISH-START:raceMapLength)/1000).toFixed(3)+' KM';
+ try{const url=new URL(location.href);url.searchParams.delete('drive');url.searchParams.set('track',track.id);history.replaceState(null,'',url.href)}catch{}
+}
+
+
+function advanceNetwork(oldS,dt,dDot){
+ if(onRamp){
+  if(course>=joinAt){onRamp=false;reverseLink=null}
+  else if(course<joinAt-74){unwindJunction();return true}
+  else return
+ } if(travelling)return;
+ if(linkRoad){
+  if(course<linkRoad.s){linkRoad=null;explicitPort=false;hubChoice=city?'0':'1'}
+  else if(course-linkRoad.s>=(city?84:64)){joinDistrict(linkRoad.to);return true}
+ }
+ if(city){
+  if(!linkRoad&&forkDecision(cityExit,oldS,dDot))enterFork(cityExit);
+  return
+ }
+ if(!linkRoad)for(const pt of ports){
+  if(pt.action!=='portal'||!packs.tracks[pt.to])continue;
+  if(forkDecision(pt,oldS,dDot)){enterFork(pt);break}
+ }
+
+
+
+
+
+
+
+
+
+ if(!linkRoad&&oldS<hubLeave&&course>=hubLeave){
+  if(keepInside(dDot)||hubChoice!=='1'&&!takeOutside(dDot)){
+   explicitPort=false;course-=lapAround;orbitCount++;lastMark=[null,null];spokenPaceNotes.clear();
+   announce('↻　交通圈','继续绕行 · 随时选择出口',1.6,'#82e2df')
+  }else{
+   announce('01　AKINA','秋名山 · 返程山路',2,'#bcf1cf');explicitPort=false;hubChoice='1'
+  }
+ }
+}
+function updateNetworkUI(){
+ const free=gameState==='free';
+ const near=city?course<cityExit.s+23||course>length-123:course>FINISH-120&&course<hubLeave+45;
+ routeHUD.hidden=!free||(!near&&!linkRoad)||onRamp||stationParked||travelling;
+ if(routeHUD.hidden)return;
+ const d=city?wrapCourse(cityExit.s-course):Math.max(0,hubStart-course);
+ let title='',hint='';
+ if(linkRoad){title='↗　'+linkRoad.label;hint='联络公路　·　保持车道'}
+ else if(city){title='外港出口　/　'+(hubChoice==='1'?'秋名山交通圈':'继续绕圈');hint='距分流点　'+(d>length-23?0:Math.round(d))+' m'+(modeAuto?'':'　·　A 向左驶出')}
+ else {
+  const target=ports.find(p=>p.key===hubChoice);
+  const delta=target?.action==='uphill'?hubLeave-course:target?target.s-course:0;
+  title=course<hubStart?'山脚交通圈　↻　'+Math.ceil(d)+' m':'山脚交通圈　↻　'+(orbitCount+1)+' 圈目';
+  hint=target?(explicitPort?'导航 ':'默认 ')+target.label+' · '+Math.ceil(delta<0?delta+lapAround:delta)+' m':'继续绕行 · 可随时驶出';
+  if(!modeAuto&&course>=hubStart-20){
+   const next=ports.filter(p=>p.action==='portal'&&packs.tracks[p.to]).map(p=>({name:packs.tracks[p.to].name,d:relativeCourse(p.s,course)})).find(e=>e.d>=-20&&e.d<76);
+   hint=next?'A 左转进 '+next.name+'　·　D 留在环内':'A 向外驶出　·　D 留在环内　·　可直接选路'
+  }
+ }
+ if(networkHint===title+hint+hubChoice+modeAuto+explicitPort)return;
+ networkHint=title+hint+hubChoice+modeAuto+explicitPort;
+ routeHUD.querySelector('strong').textContent=title;
+ routeHUD.querySelector('small').textContent=hint;
+ routeHUD.querySelector('.ports').hidden=!!linkRoad;setRouteStyle()
+}
+function setRouteStyle(){
+ for(const b of document.querySelectorAll('[data-exit]')){
+  const active=(explicitPort||modeAuto)&&b.dataset.exit===hubChoice;
+  b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))
+ }
+}
+if(city){
+ for(const el of document.querySelectorAll('#finishOverlay .eyebrow,#photoOverlay .photo-header span,#photoOverlay .photo-caption span,#pauseOverlay .eyebrow')){
+  el.textContent=el.textContent.replace('AKINA','GUIA').replace('DOWNHILL','GUIA').replace(/秋名山.*/,'澳門 · 單圈計時')
+ }
+ $('startOverlay').querySelector('.intro-stats div:nth-child(2) small').textContent='单圈长度';
+}
+if(city){$('introDist').textContent=(track.lapM/1000).toFixed(3)+' KM';
+ for(const el of document.querySelectorAll('#finishOverlay .eyebrow,#photoOverlay .photo-caption span,#pauseOverlay .eyebrow')){
+ el.textContent=el.textContent.replace('AKINA','MACAU').replace('DOWNHILL','GUIA').replace(/秋名山.*/,'東望洋 · 单圈挑战')
+ }
+}
 function showOverlay(id,on){$(id).classList.toggle('hidden',!on)}
 function setAssist(on){if(assistEnabled!==on)resetManualControls();assistEnabled=on;if(!on){manualDriftAssist=manualGuidance=0;assistDirection=0;driftIntent=modeAuto?driftIntent:0}$('assistBtn').textContent=on?'辅助 开':'辅助 关';$('assistBtn').classList.toggle('active',on)}
 function setAuto(on){if(modeAuto!==on)resetManualControls();modeAuto=on;if(stationParked)stationSavedAuto=on;$('autoBtn').textContent=on?'自动驾驶':'手动驾驶';$('autoBtn').classList.toggle('active',on);$('modeTag').textContent=freeDriving()?(on?'FREE RUN · 自动领航':'FREE RUN · 手动驾驶'):(on?'AUTO PILOT · 自动领航':'MANUAL · 手动驾驶')}
@@ -1943,7 +3251,7 @@ function buildRivalLine(){
  const curvature=Float32Array.from(yaws,(_,i)=>wrap(yaws[(i+3)%N]-yaws[(i-3+N)%N])/(6*STEP));curvature[N]=curvature[0];
  return {offsets,curvature}
 }
-const rivalLine=buildRivalLine();
+let rivalLine=buildRivalLine();
 function rivalLineAt(s){
  const f=wrapCourse(s)/STEP,i=Math.floor(f),t=f-i;
  return {d:lerp(rivalLine.offsets[i],rivalLine.offsets[i+1],t),k:lerp(rivalLine.curvature[i],rivalLine.curvature[i+1],t)}
@@ -1978,6 +3286,311 @@ const ambientTypes=[
 const ambientCars=ambientTypes.map((spec,id)=>({...spec,shape:trafficProfiles[spec.kind],id:'traffic-'+id,s:0,d:0,dv:0,v:0,direction:1,desired:0,steer:0,heading:0,acc:0,turn:0,wheel:[0,0,0,0],active:false,targetD:0,targetSpeed:0,planTimer:0,passSide:0,passing:false,contactUntil:0}));
 let freeFuel=100,freeClock=260,restAdvance=0,refueling=false,freePasses=0,freeMeetings=0,stationRequest=null,stationParked=null,stationLeaving=false,stationSavedAuto=true,trafficSpawnClock=0,freePlayerPassing=false;
 let freeDistance=0,freeTime=0,freeLaps=0,photoElapsed=0,photoCaptured=false,photoData='',photoSpeed=0;
+// Longitudinal positions belong to a car, never to the camera's current district.
+// Main -> exit -> shared tunnel -> incoming lane -> main. The same object, lights,
+// suspension, tyre spin, velocity and passing history survive every transition.
+let driverEntry=null;
+const roadUsers=[...raceRivals,...ambientCars];
+function initJourney(){
+ driverEntry=null;stopDuel('');
+ for(const a of roadUsers){
+  a.region=circuitID;a.fork=null;a.merging=false;a.entry=null;a.orbits=0;
+  a.passSide=a.freePassSide=0;
+  a.planTimer=0;a.freePassing=false;a.contactUntil=0
+ }
+}
+function flowPoint(a,s=a.s){
+ const w=districts.get(a.region);
+ if(a.fork&&s>=a.fork.s)return w.linkPoint(a.fork,s-a.fork.s);
+ if(a.merging&&s<w.joinAt)return w.arriveAt(s-w.joinAt);
+ return w.mainRoad(s)
+}
+// Signed distance along connected asphalt. The two station axes overlap by 74 m
+// and traffic on a parallel lane which has already diverged is not a blocker.
+function acrossGate(src,s,branch,dest,d,entry){
+ if(!entry||districts.get(entry.id)!==src||districts.get(entry.port.to)!==dest)return Infinity;
+ if(branch&&branch!==entry.port)return Infinity;
+ const before=src.relativeCourse(s,entry.port.s),after=dest.relativeCourse(d,dest.rampStart);
+ if((!branch&&before>14)||Math.abs(after)>235||Math.abs(before)>235)return Infinity;
+ return after+src.seam-before
+}
+function carGap(a,b=null){
+ const w=districts.get(a.region),s=b?b.s:course,id=b?b.region:circuitID;
+ const fork=b?b.fork:linkRoad,entry=b?b.merging:onRamp;
+ if(id===a.region){
+  if(!!a.fork!==!!fork){
+   const run=a.fork?a.s-a.fork.s:s-fork.s;
+   const main=a.fork?s-a.fork.s:a.s-fork.s;
+   if(Math.min(run,main)>16||(main>0&&run>42))return Infinity
+  }
+  if(a.fork&&fork&&a.fork!==fork)return Infinity;
+  if(!!a.merging!==!!entry){
+   const main=a.merging?s:a.s;
+   if(main<w.joinAt-18&&Math.abs(main-w.joinAt)<180)return Infinity
+  }
+  const ds=w.relativeCourse(a.s,s);
+  if(!w.cityExit&&Math.min(s,a.s)>w.hubStart-18&&Math.max(s,a.s)<w.hubLeave+7){
+   if(Math.abs(ds)>w.lapAround-62)return ds-Math.sign(ds)*w.lapAround
+  }
+  return ds
+ }
+ const other=districts.get(id);
+ const lead=acrossGate(other,s,fork,w,a.s,a.entry);
+ if(Number.isFinite(lead))return lead;
+ return -acrossGate(w,a.s,a.fork,other,s,b?b.entry:driverEntry)
+}
+function visibleRoad(a,extra=0){
+ if(!freeDriving())return roadAt(a.s+extra);
+ if(a.region===circuitID)return flowPoint(a,a.s+extra);
+ // Vehicles on the other half of the common straight remain in the mirror.
+ const gap=carGap(a);
+ if(Math.abs(gap)>54)return null;
+ if(linkRoad&&a.merging&&a.s<districts.get(a.region).joinAt-39){
+  return linkPoint(linkRoad,activeWorld.seam+a.s-districts.get(a.region).joinAt+74+extra)
+ }
+ if(onRamp&&a.fork&&a.s-a.fork.s>districts.get(a.region).seam-29){
+  return arriveAt(-74+a.s-a.fork.s-districts.get(a.region).seam+extra)
+ }
+ return null
+}
+function trafficForks(w){return w.cityExit?[w.cityExit]:w.ports.filter(p=>p.action==='portal'&&districts.has(p.to))}
+function nextTurn(a,w){
+ const routes=trafficForks(w);
+ if(!routes.length)return null;
+ const pair=duel?.rival===a;
+ if(a.region===track.id){
+  if(linkRoad&&(pair||a.convoy))return linkRoad.key||'1';
+  if(w.cityExit){
+   if((pair||a.convoy)&&(hubChoice==='1'||takeOutside(0)))return '1';
+   return pair||a.convoy?'0':a.orbits%2?'1':'0'
+  }
+  if((pair||a.convoy)&&hubChoice!=='0'&&hubChoice!=='1')return hubChoice;
+  if(pair||a.convoy){
+   const gate=routes.find(p=>p.s>course-6&&p.s<course+62);
+   if(gate&&takeOutside(0))return gate.key;
+   if(!modeAuto&&!explicitPort&&pair&&carGap(a)>0&&gate)return gate.key;
+   if(keepInside(0)&&course>w.hubLeave-40)return '0';
+   return hubChoice
+  }
+ }
+ if(pair||(a.convoy&&driverEntry?.id===a.region)){
+  if(w.cityExit)return '1';
+  return routes.find(p=>p.to===track.id)?.key||'1'
+ }
+ if(w.cityExit)return (a.orbits+a.rank)%3?'0':'1';
+ const index=(a.rank+a.orbits)%(routes.length+2);
+ return index===0?'0':index===1?'1':routes[(index-2)%routes.length].key
+}
+function stepRoute(a,dx){
+ const w=districts.get(a.region),prev=a.s;
+ a.s=w.wrapCourse(prev+dx);
+ if(a.direction<0)return;
+ if(a.merging){
+  if(a.s>=w.joinAt){a.merging=false;a.planTimer=0}
+  return
+ }
+ if(a.fork){
+  const advance=a.s-a.fork.s-w.seam;
+  if(advance>=0){
+   const dest=districts.get(a.fork.to);
+   a.entry={id:a.region,port:a.fork};a.region=a.fork.to;a.s=dest.joinAt-74+advance;a.merging=true;a.fork=null;
+   a.orbits=0;a.planTimer=0;a.lastTireMark=[null,null]
+  }
+  return
+ }
+ if(w.cityExit&&prev>a.s)a.orbits++;
+ if(w.cityExit?prev>w.cityExit.s||a.s<w.cityExit.s:prev<w.hubStart||prev>w.hubLeave)return;
+ const key=nextTurn(a,w);
+ for(const p of trafficForks(w)){
+  if(key===(p.key||'1')&&prev<p.s&&a.s>=p.s){
+   a.fork=p;a.planTimer=0;return
+  }
+ }
+ if(!w.cityExit&&prev<w.hubLeave&&a.s>=w.hubLeave&&key!=='1'){
+  a.s-=w.lapAround;a.orbits++;a.planTimer=0
+ }
+}
+function laneLimits(a){
+ const w=districts.get(a.region);
+ if(a.fork||a.merging)return 3.6;
+ if(!w.cityExit)return 3.32;
+ const p=flowPoint(a);
+ return clamp(w.roadHalf(a.s)-1.23-3.08*Math.abs(p.localK),.45,3.28)
+}
+function flowLook(a,s){
+ const w=districts.get(a.region);
+ if(a.fork||a.merging)return flowPoint(a,s);
+ const focus=a.direction!==-1;
+ if(focus&&s>a.s){
+  const choice=nextTurn(a,w);
+  const p=trafficForks(w).find(p=>choice===(p.key||'1')&&p.s>=a.s&&p.s<=s);
+  if(p)return w.linkPoint(p,s-p.s)
+ }
+ return w.mainRoad(s)
+}
+function inTransit(a){
+ const w=districts.get(a.region);
+ return a.region!==track.id||a.fork||a.merging||w.cityExit&&a.s<w.joinAt+83||
+  !w.cityExit&&a.s>w.hubStart-120&&a.s<w.hubLeave+81
+}
+function flowPlan(a){
+ const w=districts.get(a.region),s=a.s;
+ const cap=a.desired??a.cruise??(24+a.id*1.8);
+ let v=cap*Math.min(weatherVisibility(),lerp(1,.73,roadWetness));
+ let d=a.fork||a.merging?0:1.95;
+ if(a.direction<0)d=-1.95;
+ if(w.inCircle(s)&&!a.fork){d=a.direction<0?-2.45:.28;v=Math.min(v,11.7)}
+ if(a.fork||a.merging)v=Math.min(v,a.merging?15:w.cityExit?17:14);
+ const lane=laneLimits(a);
+ if(w.limit&&!a.fork&&!a.merging){
+  const i=Math.min(w.N-1,Math.floor(w.wrapCourse(s)/w.STEP));
+  v=Math.min(v,w.limit[i]*lerp(1,.76,roadWetness));
+  if(w.inMelco(s))d=0
+ }
+ for(let h=0;h<=130;h+=5){
+  const p=flowLook(a,s+h*(a.direction||1)),curvature=Math.max(Math.abs(p.k),.85*Math.abs(p.localK));
+  const brake=Math.max(0,h-4),grip=wetGrip(a.v);
+  const turn=Math.sqrt(5.35*grip/Math.max(.002,curvature));
+  v=Math.min(v,Math.sqrt(turn*turn+2*3.76*grip*brake))
+ }
+ return {d:clamp(d,-lane,lane),speed:v}
+}
+function applyRoadPlan(a){
+ const rival=!a.direction,judge=duel?.rival===a,w=districts.get(a.region);
+ const target=flowPlan(a),lane=laneLimits(a);
+ let speed=target.speed,d=target.d;
+ if(judge){
+  const delta=duel.gap;
+  // A driver ahead sets a catchable pace, a driver behind closes and looks for a pass.
+  const rolling=clamp(Math.abs(velocity)+clamp((12-delta)*.32,-5,7),7.5,41);
+  speed=Math.min(speed,rolling);
+  if(!inTransit(a)&&(!guia||!restricted(a.s))){
+   d=rival?a.targetLane:a.targetD;
+   if(delta<0&&delta>-38&&[-7,9,22,38,60].every(x=>Math.abs(w.mainRoad(a.s+x).k)<.009)&&lane>2.05){
+    d=lateral<0?2.15:-2.15
+   }
+  }
+ }
+ // On a fork everybody queues by distance along their own branch. Do not
+ // change a car's s to align it with the player when the scene changes.
+ const all=trafficLocalCars(a.s,a);
+ const single=a.fork||a.merging||w.inCircle(a.s)||w.inMelco(a.s);
+ for(const b of all){
+  const gap=(b.s-a.s)*(a.direction||1);
+  if(gap<=0||gap>94||b.direction!==(a.direction||1))continue;
+  if(!single&&Math.abs(b.d-a.d)>2.3&&Math.abs(b.d-d)>2.28)continue;
+  const safe=5.45+(.44+.33*roadWetness)*a.v,lead=Math.max(0,b.v*b.direction);
+  speed=Math.min(speed,Math.max(0,lead+.77*(gap-safe)),Math.sqrt(lead*lead+8*Math.max(0,gap-6)))
+ }
+ if(rival){
+  a.targetLane=clamp(d,-lane,lane);a.planSpeed=speed;a.freePassing=false;
+  a.action=judge?'BATTLE':'TOUR'
+ }else{a.targetD=clamp(d,-lane,lane);a.targetSpeed=speed;a.passing=false}
+}
+function setupTraffic(){
+ for(const [i,a] of roadUsers.entries()){
+  Object.assign(a,{region:track.id,fork:null,merging:false,rank:i,convoy:i===0||i===3||i===5,orbits:0,entry:null});
+  if(a.direction&&a.convoy&&a.direction<0){a.direction=1;a.d=a.targetD=2.13;a.planTimer=0}
+ }
+ // One local sport driver is in sight right from the launch. The next two
+ // cars form a small group on both approaches, with room to fall into line.
+ const lead=raceRivals[0];
+ Object.assign(lead,{s:wrapCourse(course+39),d:2.05,v:14,targetLane:2.05,planTimer:0,freePassSide:-1});
+ if(!city&&course>raceMapLength-12&&course<hubStart-55){
+  for(const [i,a] of [ambientCars[0],raceRivals[1],ambientCars[2]].entries()){
+   Object.assign(a,{s:course+[19,-24,-49][i],d:1.9,v:11-i,dv:0,active:true,planTimer:0});
+   if(a.direction){a.direction=1;a.targetD=a.d;a.desired=a.desired||a.cruise;a.passSide=Math.sign(course-a.s);a.wheel.fill(0)}
+   a.convoy=true
+  }
+  // Independent traffic uses its own route, including a full turn on the ring.
+  const local=ambientCars[3];
+  Object.assign(local,{active:true,s:course+63,d:1.9,direction:1,v:12,dv:0,targetD:1.9,
+   planTimer:0,orbits:0,convoy:false,desired:local.desired||local.cruise,passSide:-1});
+  local.wheel.fill(0)
+ }
+}
+
+
+// A same-direction car is a real challenger, not a duplicate spawned by the HUD.
+let duel=null,duelReport=null;
+const battleBox=$('pursuit'),battleKey=$('pursuitBtn');
+function roadCompany(a){
+ return (!a.direction||a.active)&&a.direction!==-1
+}
+function nearestDriver(){
+ let best=null,score=Infinity;
+ if(stationRequest||stationParked||refueling||restAdvance>0)return null;
+ for(const a of roadUsers){
+  if(!roadCompany(a))continue;
+  const gap=carGap(a);
+  if(!Number.isFinite(gap)||Math.abs(gap)>135)continue;
+  const rank=Math.abs(gap)+(gap<0?30:0)+(a.direction?11:0);
+  if(rank<score){best=a;score=rank}
+ }
+ return best
+}
+function stopDuel(message){
+ if(duel){
+  duel.rival.planTimer=0;duel.rival.passing=false;duel.rival.freePassing=false;
+  if(message){
+   duelReport={name:duel.rival.name,text:message,until:freeTime+5};
+   raceFlash(message+'　·　'+duel.rival.name)
+  }
+ }
+ duel=null;
+ if(!message)duelReport=null;
+
+}
+function togglePursuit(){
+ if(gameState!=='free'||stationParked||stationRequest)return;
+ if(duel){stopDuel('已结束追走');updateDuelHUD();return}
+ const a=nearestDriver();
+ if(!a){announce('寻找对手','靠近 135 m 内的同向车，按 F 挑战',1.65,'#a0e8ef');return}
+ const gap=carGap(a);
+ duel={rival:a,gap,elapsed:0,progress:0,away:0,missed:0,legs:0};
+ duelReport=null;a.planTimer=0;a.passing=false;a.freePassing=false;
+ announce('追走开始',a.name+'　·　1,000 m 后领先获胜',2.3,'#ffcf8d')
+}
+function nextGuide(a){
+ if(a.fork)return packs.tracks[a.fork.to].name;
+ if(a.region!==track.id)return packs.tracks[a.region].name;
+ const w=activeWorld,key=nextTurn(a,w);
+ if(w.cityExit)return key==='1'?'返回秋名山':'直行绕圈';
+ const leg=w.ports.find(p=>p.key===key);
+ return leg?leg.label:'继续绕行'
+}
+function tickPursuit(dt,travelled){
+ if(!duel)return;
+ if(stationParked){stopDuel('进站休息 · 追走结束');return}
+ const target=duel.rival;
+ const ds=carGap(target);
+ duel.elapsed+=dt;
+ if(Number.isFinite(ds)){
+  duel.gap=ds;
+  duel.missed=0;duel.away=Math.abs(ds)>165?duel.away+dt:0;
+ }else duel.missed+=dt;
+ duel.progress=Math.max(0,duel.progress+travelled);
+ if(duel.missed>4){stopDuel('路线分开 · 挑战结束');return}
+ if(duel.away>5){stopDuel(ds<0?'追走胜利 · 成功拉开':'追走失败 · 失去目标');return}
+ if(duel.progress>=1000&&Number.isFinite(ds)){
+  stopDuel((Math.abs(ds)<.65?'并排冲线':ds<0?'追走胜利':'追走落败')+' · '+Math.abs(ds).toFixed(1)+' m')
+ }
+}
+function updateDuelHUD(){
+ const target=duel?.rival||nearestDriver(),result=duelReport&&freeTime<duelReport.until;
+ battleBox.hidden=gameState!=='free'||stationParked||!duel&&!result&&!target;
+ if(battleBox.hidden)return;
+ const gap=duel?.gap??(target?carGap(target):0);
+ $('pursuitWho').textContent=result?duelReport.name:target.name;
+ $('pursuitGap').textContent=result?'FINISH':duel?.missed?'分流':(gap>0?'落后 ':'领先 ')+Math.abs(gap).toFixed(1)+' m';
+ $('pursuitDetail').textContent=result?duelReport.text:duel?Math.ceil(Math.max(0,1000-duel.progress))+' m 剩余　·　'+duel.elapsed.toFixed(1)+' s\n'+(duel.missed?'路线分开':'前往 '+nextGuide(target)):'同向对手　·　'+Math.round(target.v*3.6)+' km/h';
+ $('pursuitBar').style.width=(duel?clamp(duel.progress/10,0,100):0)+'%';
+ battleBox.classList.toggle('racing',!!duel);
+ battleKey.hidden=!target||!!stationRequest; battleKey.textContent=duel?'结束追走　F':'发起追走　F';
+}
+battleKey.onclick=()=>{togglePursuit();battleKey.blur()};
+
+
 let raceElapsed=0,playerFinishAt=null,playerStartAt=null,noticeTimer=0,playerTrafficLane=null,playerTrafficLock=0,playerHitTimer=0;
 const weatherProfiles=[
  {name:'晴天',rain:0,fog:.02,cloud:.03,duration:[26,40]},
@@ -2018,6 +3631,7 @@ function updateWorldLighting(){
  const sun=V(Math.cos(angle)*.92,elevation,.30).normalize(),day=free?THREE.MathUtils.smoothstep(elevation,-.12,.22):0;
  const twilight=free?(1-THREE.MathUtils.smoothstep(Math.abs(elevation),.01,.29))*.85:0;
  daylight=day;nightLights=1-THREE.MathUtils.smoothstep(day,.25,.80)*(1-.68*Math.max(weatherFog,weatherRain));
+ for(const [m,peak] of accentLights)m.emissiveIntensity=lerp(.23,peak,nightLights);
  skyMat.uniforms.daylight.value=day;skyMat.uniforms.twilight.value=twilight;skyMat.uniforms.overcast.value=weatherCloud;skyMat.uniforms.sunDir.value.copy(sun);
  moonLight.color.setHex(0xb1c8e5).lerp(new THREE.Color(0xfff2db).lerp(new THREE.Color(0xffc5a0),twilight),day);
  for(const m of mountainMaterials)m.color.setRGB(lerp(1,4.4,day),lerp(1,4.6,day),lerp(1,4.9,day));
@@ -2036,10 +3650,12 @@ function updateWorldLighting(){
  for(const {light,zone} of stationLights){light.intensity=145*nightLights*(1-THREE.MathUtils.smoothstep(Math.abs(relativeCourse(course,zone.s)),60,120))}
 }
 function resetFreeWorld(active=false){
+ initJourney();
  resetWeather();freeFuel=100;freeClock=260;restAdvance=0;refueling=false;freePasses=freeMeetings=0;stationRequest=stationParked=null;stationLeaving=false;stationSavedAuto=modeAuto;freePlayerPassing=false;trafficSpawnClock=0;
  for(const a of ambientCars){a.active=false;a.passing=false;a.passSide=0;a.wheel.fill(0);if(a.root)a.root.visible=false}
  $('stationPanel').classList.add('hidden');$('freeWorldPanel').classList.add('hidden');
  if(active){for(let i=0;i<ambientCars.length;i++)spawnAmbient(ambientCars[i],true,i);for(const r of raceRivals)r.freePassSide=Math.sign(relativeCourse(course,r.s));}
+ if(active)setupTraffic();
  updateWorldLighting()
 }
 function spawnAmbient(a,initial=false,index=0){
@@ -2047,22 +3663,23 @@ function spawnAmbient(a,initial=false,index=0){
  // loop and alternate between local cars, slower vans, and oncoming vehicles.
  for(let attempt=0;attempt<22;attempt++){
   const oncoming=ambientCars.filter(b=>b!==a&&b.active&&b.direction<0).length;
-  const direction=initial?(index%3===1?-1:1):(oncoming<2?-1:oncoming>=4?1:Math.random()<.43?-1:1);
+  const direction=guia||course>raceMapLength-500?1:initial?(index%3===1?-1:1):(oncoming<2?-1:oncoming>=4?1:Math.random()<.43?-1:1);
   const delta=initial?(index<5||direction<0?155+index*105+Math.random()*75:-(190+(index-5)*170+Math.random()*90)):(direction<0||Math.random()<.78?1:-1)*(640+Math.random()*620);
   const s=wrapCourse(course+delta),d=direction*2.13,q=roadAt(s),at=offset(q,d,.04),player=offset(roadAt(course),lateral,.04);
-  if(!initial&&at.distanceToSquared(player)<600*600)continue;
-  if(restZoneAt(s,30)||ambientCars.some(b=>b!==a&&b.active&&Math.abs(relativeCourse(s,b.s))<43)||raceRivals.some(b=>Math.abs(relativeCourse(s,b.s))<30))continue;
+  if(!initial&&(at.distanceToSquared(player)<600*600||!city&&s>hubStart-70&&s<hubLeave+80))continue;
+  if(guia&&restricted(s))continue;
+  if(restZoneAt(s,30)||ambientCars.some(b=>b!==a&&b.active&&b.region===track.id&&Math.abs(relativeCourse(s,b.s))<43)||raceRivals.some(b=>b.region===track.id&&Math.abs(relativeCourse(s,b.s))<30))continue;
   const desired=a.cruise*(.88+Math.random()*.21);Object.assign(a,{active:true,s,d,dv:0,v:desired*.83,direction,desired,targetD:d,targetSpeed:desired,acc:0,heading:0,steer:0,turn:0,planTimer:0,passSide:Math.sign(relativeCourse(course,s)),passing:false,contactUntil:0});
-  a.wheel.fill(0);return true
+  a.region=track.id;a.entry=null;a.orbits=0;a.merging=false;a.fork=null;a.wheel.fill(0);return true
  }
  return false
 }
 function trafficLocalCars(reference,exclude=null){
- const add=(car,id,direction,v)=>({id,s:reference+relativeCourse(car.s,reference),d:car.d,v,dv:car.dv||0,direction});
+ const add=(car,id,direction,v)=>({id,s:reference+carGap(car,exclude),d:car.d,v,dv:car.dv||0,direction});
  const cars=raceRivals.filter(r=>r!==exclude).map(r=>add(r,r.id,1,r.v));
  for(const a of ambientCars)if(a.active&&a!==exclude)cars.push(add(a,a.id,a.direction,a.v*a.direction));
- if(exclude)cars.push({id:'player',s:reference+relativeCourse(course,reference),d:lateral,v:velocity,dv:forwardSpeed*Math.sin(heading)+sideSpeed*Math.cos(heading),direction:velocity<-.25?-1:1});
- return cars
+ if(exclude)cars.push({id:'player',s:reference-carGap(exclude),d:lateral,v:velocity,dv:forwardSpeed*Math.sin(heading)+sideSpeed*Math.cos(heading),direction:velocity<-.25?-1:1});
+ return cars.filter(c=>Number.isFinite(c.s))
 }
 function freeTrafficPlan(s,d,v,direction,desired,cars,wasPassing){
  const lane=direction*2.12,opposite=-lane,near=cars.map(c=>({...c,gap:(c.s-s)*direction,speed:c.v*direction})).filter(c=>c.gap>-25&&c.gap<Math.max(200,v*9));
@@ -2082,30 +3699,42 @@ function freeTrafficPlan(s,d,v,direction,desired,cars,wasPassing){
  return {d:targetD,speed,passing:targetD===opposite}
 }
 function planAmbient(a){
+ if(inTransit(a)){applyRoadPlan(a);return}
  let desired=a.desired*Math.min(weatherVisibility(),lerp(1,.72,roadWetness));
- for(let x=0;x<=120;x+=12){const q=roadAt(a.s+a.direction*x),turn=Math.sqrt(5.2*wetGrip(a.v)/Math.max(.003,Math.abs(q.k)));desired=Math.min(desired,Math.sqrt(turn*turn+2*3.7*lerp(1,.64,roadWetness)*x))}
+ for(let x=0;x<=120;x+=guia?5:12){const q=roadAt(a.s+a.direction*x),turn=Math.sqrt(5.2*wetGrip(a.v)/Math.max(.003,Math.abs(q.k)));desired=Math.min(desired,Math.sqrt(turn*turn+2*3.7*lerp(1,.64,roadWetness)*x))}
  const plan=freeTrafficPlan(a.s,a.d,a.v,a.direction,desired,trafficLocalCars(a.s,a),a.passing);
  a.targetD=plan.d;a.targetSpeed=plan.speed;a.passing=plan.passing
+ if(guia)planLocal(a);
+ if(duel?.rival===a)applyRoadPlan(a);
 }
 function advanceAmbient(dt){
  trafficSpawnClock+=dt;
- if(trafficSpawnClock>2.6){trafficSpawnClock=0;
-  const player=offset(roadAt(course),lateral,.04);
-  for(const a of ambientCars){
-   if(!a.active){spawnAmbient(a);continue}
-   const at=offset(roadAt(a.s),a.d,.04);
-   if(Math.abs(relativeCourse(a.s,course))>760&&at.distanceToSquared(player)>680*680&&Math.random()<.56)spawnAmbient(a)
-  }
+ if(trafficSpawnClock>=2.5){
+  trafficSpawnClock=0;
+  const local=ambientCars.filter(a=>a.active&&Math.abs(carGap(a))<680);
+  const spare=ambientCars.find(a=>!a.active||!a.convoy&&duel?.rival!==a&&!a.fork&&!a.merging&&
+    !a.root?.visible&&Math.abs(carGap(a))>920);
+  if(local.length<4&&spare)spawnAmbient(spare)
  }
+
+
+
+
+
+
+
+
  for(const a of ambientCars){if(!a.active)continue;
+
   a.planTimer-=dt;if(a.planTimer<=0){planAmbient(a);a.planTimer=.16+Math.random()*.075}
   const wanted=clamp((a.targetSpeed-a.v)*1.25,-5.8*wetGrip(a.v),2.3*lerp(1,.68,roadWetness));a.acc=damp(a.acc,wanted,4.0,dt);a.v=Math.max(0,a.v+a.acc*dt);
   a.dv=damp(a.dv,clamp((a.targetD-a.d)*1.1,-2.4,2.4),3.8,dt);a.d=clamp(a.d+a.dv*dt,-3.35,3.35);
-  const p=roadAt(a.s),travel=Math.atan2(a.dv*a.direction,Math.max(2,a.v)),oldHeading=a.heading;
+  if(a.region===track.id&&guia&&!a.fork&&!a.merging)guardBody(a,a.s);
+  const p=flowPoint(a),travel=Math.atan2(a.dv*a.direction,Math.max(2,a.v)),oldHeading=a.heading;
   a.heading=damp(a.heading,travel,5.5,dt);
   const sd=a.direction*Math.sqrt(Math.max(0,a.v*a.v-a.dv*a.dv))/Math.max(.55,1-p.k*a.d);
   a.turn=damp(a.turn,p.k*sd+wrap(a.heading-oldHeading)/dt,5.4,dt);a.steer=damp(a.steer,clamp(Math.atan((a.shape.front-a.shape.rear)*p.k*a.direction/Math.max(.55,1-p.k*a.d))+travel*.45,-.5,.5),6.0,dt);
-  a.s=wrapCourse(a.s+sd*dt);for(let i=0;i<4;i++){const side=i%2===0?-1:1;a.wheel[i]=(a.wheel[i]+(a.v-a.turn*side*(a.shape.width-.102))*dt/a.shape.radius)%TAU}
+  stepRoute(a,sd*dt);for(let i=0;i<4;i++){const side=i%2===0?-1:1;a.wheel[i]=(a.wheel[i]+(a.v-a.turn*side*(a.shape.width-.102))*dt/a.shape.radius)%TAU}
   a.contactUntil=Math.max(0,a.contactUntil-dt)
  }
  // All traffic obeys a physical minimum clearance; braking and a small
@@ -2113,39 +3742,40 @@ function advanceAmbient(dt){
  const moving=[...ambientCars.filter(a=>a.active),...raceRivals];
  for(let i=0;i<moving.length;i++)for(let j=i+1;j<moving.length;j++){
   const a=moving[i],b=moving[j];if(!a.direction&&!b.direction)continue;
-  const delta=relativeCourse(a.s,b.s),sideGap=a.d-b.d,sep=Math.abs(sideGap),gap=Math.abs(delta);
+  const delta=carGap(a,b),sideGap=a.d-b.d,sep=Math.abs(sideGap),gap=Math.abs(delta);
   if(gap>=4.5||sep>=1.86)continue;
   const da=a.direction||1,db=b.direction||1;
-  if(globalTime>Math.max(a.lastImpactFx||0,b.lastImpactFx||0)+.8&&Math.abs(relativeCourse(a.s,course))<90){
-   const q=roadAt(a.s),sideHit=sep/1.86>gap/4.5;
+  if(globalTime>Math.max(a.lastImpactFx||0,b.lastImpactFx||0)+.8&&Math.abs(carGap(a))<90){
+   const q=visibleRoad(a)||flowPoint(a),sideHit=sep/1.86>gap/4.5;
    const closing=sideHit?-(a.dv-b.dv)*Math.sign(sideGap):-(a.v*da-b.v*db)*Math.sign(delta);
    if(closing>2.45){
     a.lastImpactFx=b.lastImpactFx=globalTime;
     const n=V(sideHit?Math.cos(q.yaw):Math.sin(q.yaw),0,sideHit?-Math.sin(q.yaw):Math.cos(q.yaw)).multiplyScalar((sideHit?Math.sign(sideGap):Math.sign(delta))||1);
-    const spot=offset(q,a.d,.45).lerp(offset(roadAt(b.s),b.d,.45),.5);
+    const spot=offset(q,a.d,.45).lerp(offset(visibleRoad(b)||flowPoint(b),b.d,.45),.5);
     impactBurst(spot,n,V(-n.z,0,n.x),clamp(closing*.047,.15,.84),'body',b.paint??0x96a8ad)
    }
   }
   if(da===db){
    const follower=delta*da>0?b:a,leader=follower===a?b:a;
    follower.v=Math.min(follower.v,Math.max(0,leader.v-.28));
-   if(gap<4.32)follower.s=wrapCourse(follower.s-da*Math.min(.14,(4.35-gap)*.55))
-  }else{a.v=Math.min(a.v,3);b.v=Math.min(b.v,3);a.s=wrapCourse(a.s+Math.sign(delta)*.08);b.s=wrapCourse(b.s-Math.sign(delta)*.08)}
+   if(gap<4.32)follower.s=districts.get(follower.region).wrapCourse(follower.s-da*Math.min(.14,(4.35-gap)*.55))
+  }else{a.v=Math.min(a.v,3);b.v=Math.min(b.v,3);a.s=districts.get(a.region).wrapCourse(a.s+Math.sign(delta)*.08);b.s=districts.get(b.region).wrapCourse(b.s-Math.sign(delta)*.08)}
   if(sep<1.78){const dir=Math.sign(sideGap)||da;const shift=Math.min(.09,(1.78-sep)*.4);a.d=clamp(a.d+dir*shift,-3.35,3.35);b.d=clamp(b.d-dir*shift,-3.35,3.35)}
   a.planTimer=0;b.planTimer=0
  }
 }
 function resolveAmbientContact(dt){
+ 
  if(!freeDriving())return;
  for(const a of ambientCars){if(!a.active)continue;
-  const ds=relativeCourse(course,a.s),dd=lateral-a.d;
+  const ds=-carGap(a),dd=lateral-a.d;
   const contactLength=2.13+a.shape.length*.5,contactWidth=.85+a.shape.width+.10;
   if(Math.abs(ds)>contactLength||Math.abs(dd)>contactWidth)continue;
   const side=Math.sign(dd)||-a.direction,along=Math.sign(ds)||-1;
   const sideHit=Math.abs(dd)/contactWidth>Math.abs(ds)/contactLength,impact=a.contactUntil<=0?vehicleContactProfile(a,ds,dd,sideHit):null;
   if(sideHit){
    const shift=Math.min(.27,(contactWidth-Math.abs(dd))*.60);lateral=clamp(lateral+side*shift,-4.9,restBayWidth(course));a.d=clamp(a.d-side*shift*.45,-3.35,3.35);sideSpeed+=side*.15
-  }else{course=wrapCourse(course+along*Math.min(.22,(contactLength-Math.abs(ds))*.65));a.s=wrapCourse(a.s-along*.06);if(a.direction<0){forwardSpeed*=.68;a.v*=.76}else if(along<0)forwardSpeed=Math.min(forwardSpeed,a.v*.9);else a.v=Math.min(a.v,Math.max(0,velocity*.92))}
+  }else{course=wrapCourse(course+along*Math.min(.22,(contactLength-Math.abs(ds))*.65));a.s=districts.get(a.region).wrapCourse(a.s-along*.06);if(a.direction<0){forwardSpeed*=.68;a.v*=.76}else if(along<0)forwardSpeed=Math.min(forwardSpeed,a.v*.9);else a.v=Math.min(a.v,Math.max(0,velocity*.92))}
   updateVehicleSpeed();a.planTimer=0;
   if(impact){a.contactUntil=.60+impact.severity*.42;reportVehicleContact(a,impact)}
  }
@@ -2153,7 +3783,8 @@ function resolveAmbientContact(dt){
 function checkFreeOvertakes(){
  if(!freeDriving())return;
  for(const car of [...ambientCars.filter(a=>a.active),...raceRivals]){
-  const delta=relativeCourse(course,car.s),state=delta>2.2?1:delta< -2.2?-1:0,property=car.direction?'passSide':'freePassSide',before=car[property]||0;
+  const delta=-carGap(car),state=delta>2.2?1:delta< -2.2?-1:0,property=car.direction?'passSide':'freePassSide',before=car[property]||0;
+  if(!Number.isFinite(delta)){car[property]=0;continue}
   if(!state)continue;
   if(car.direction===-1){
    if(before<0&&state>0&&Math.abs(delta)<11)freeMeetings++
@@ -2219,7 +3850,7 @@ function resetRaceRivals(){
  lateral=-1.9;
  for(const r of raceRivals){
   Object.assign(r,{s:START_POSITION+r.grid,d:r.lane,v:0,dv:0,acc:0,turn:0,slip:0,heading:0,steering:0,startAt:null,finishAt:null,pair:-Math.sign(r.grid),targetLane:r.lane,planSpeed:0,planTimer:0,smokeTimer:0,contactTimer:0});
-  r.wheel.fill(0);r.splits.length=0;r.freePassing=false;r.freePassSide=0;r.driftIntent=0;r.rearGrip=1;r.action='LINE';r.lastTireMark=[null,null];
+  r.lineBlend=0;r.wheel.fill(0);r.splits.length=0;r.freePassing=false;r.freePassSide=0;r.driftIntent=0;r.rearGrip=1;r.action='LINE';r.lastTireMark=[null,null];
  }
 }
 function trafficCars(exclude){
@@ -2314,19 +3945,120 @@ function chooseRivalLine(r,base,cfg,cars,goal){
  }
  return best
 }
+// Width and radius refer to the same centre-line samples used by the barriers.
+// d>0 is the driver's left. The outside front corner sweeps farther than the rear axle.
+function clearLane(s){
+ const q=mainRoad(s),k=Math.max(Math.abs(q.k),Math.abs(q.localK));
+ return Math.max(.55,roadHalf(s)-1.19-2.85*k)
+}
+function restricted(s){
+ return guia&&(s>mac.at[15]-68&&s<mac.at[20]+33||s>=mac.at[20]&&s<mac.at[67]+46||roadHalf(s)<4.56)
+}
+function guideOffset(s){
+ const ease=THREE.MathUtils.smoothstep,at=mac.at;
+ const zone=(i,lead,tail,a,b)=>{
+  const d=s-at[i],amount=d<0?ease(-d,0,lead):ease(d,0,tail);
+  return lerp(b,a,amount)
+ };
+ if(s>at[15]-140&&s<at[15]+70)return zone(15,82,53,2.15,-1.05);
+ if(s>at[60]-15&&s<at[67]+50){
+  const x=s-at[64];
+  return x<0?lerp(1.22,-.42,ease(x,-37,0)):lerp(-.42,.55,ease(x,0,23))
+ }
+ return clamp(rivalLineAt(s).d*.67,-1.52,1.52)
+}
+// A backwards braking envelope includes the grade of each interval.
+// Store a dry reference per sample; weather only changes the run-time scale.
+function guideEnvelope(){
+ const speeds=new Float32Array(N+1);
+ for(let i=0;i<N;i++){
+  const p=samples[i],k=Math.max(Math.abs(p.k),Math.abs(p.localK)*.88);
+  const grip=roadHalf(p.s)<4.35?6.75:7.45;
+  speeds[i]=Math.min(55,Math.sqrt(grip/Math.max(.001,k)),lerp(7.05,55,THREE.MathUtils.smoothstep(Math.abs(p.s-mac.at[64]),9,38)))
+ }
+ for(let j=2*N-1;j>=0;j--){
+  const i=j%N,dv=(samples[i+1].y-samples[i].y)/STEP;
+  speeds[i]=Math.min(speeds[i],Math.sqrt(speeds[(i+1)%N]**2+2*STEP*clamp(4.8+9.81*dv,3.3,6)))
+ }
+ speeds[N]=speeds[0];return speeds
+}
+function guiaLimit(s){
+ const f=wrapCourse(s)/STEP,i=Math.min(N-1,Math.floor(f));
+ const safe=activeWorld.limit;
+ return lerp(safe[i],safe[i+1],f-i)*lerp(1,.78,roadWetness)
+}
+function rollingQueue(s,d,v,direction,cars,oneFile){
+ let speed=Infinity;
+ for(const c of cars){
+  const gap=direction*(c.s-s);
+  if(gap<=0||gap>105||c.finished||c.direction===-direction)continue;
+  const ahead=Math.max(0,c.v*direction);
+  if(!oneFile&&Math.abs(d-c.d)>2.25&&Math.abs(d-c.d-c.dv*.42)>2.25)continue;
+  const spacing=5.5+((oneFile ? .64 : .35)+.18*roadWetness)*v;
+  const opening=gap-spacing;
+  const follow=ahead+opening*.69;
+  const braking=Math.sqrt(Math.max(0,ahead*ahead+2*lerp(5.1,3.5,roadWetness)*Math.max(0,gap-5.8)));
+  speed=Math.min(speed,Math.max(0,Math.min(follow,braking)))
+ }
+ return speed
+}
+function planGuia(r,cars,cfg){
+ const s=r.s,look=clamp(r.v*.35,2.3,12),here=clearLane(s);
+ const limit=Math.min(here,clearLane(s+look),clearLane(s+2*look));
+ const locked=restricted(s)||restricted(s+look+12);
+ const single=inMelco(s)||inMelco(s+43);
+ if(locked){
+  const lane=freeDriving()&&!single?Math.min(1.73,limit):guideOffset(s+look);
+  // Hold the current side until side-by-side traffic clears the merge.
+  const alongside=cars.some(c=>Math.abs(c.s-s)<5.4&&Math.abs(c.d-r.d)>1.55);
+  r.targetLane=alongside?Math.sign(r.d||r.lane)*Math.min(limit,1.45):lane;
+  r.freePassing=false;r.action=single?'SINGLE FILE':'LINE'
+ }
+ r.targetLane=clamp(r.targetLane,-limit,limit);
+ const follow=rollingQueue(s,r.d,r.v,1,cars,locked);
+ const maxV=Math.min(guiaLimit(s)*clamp(cfg.pace,.9,1.025),follow);
+ // A failed passing plan should not hold a clear single-file queue stationary.
+ if(locked&&r.action!=='PARK'){
+  const cruise=freeDriving()?24*Math.min(weatherVisibility(),lerp(1,.74,roadWetness)):42;
+  r.planSpeed=Math.min(cruise,maxV,Math.max(r.planSpeed,Math.min(8,maxV)));
+  if(follow<guiaLimit(s))r.action='FOLLOW'
+ }else r.planSpeed=Math.min(r.planSpeed,maxV)
+}
+function planLocal(a){
+ const at=a.s,cap=Math.min(clearLane(at),clearLane(at+12));
+ a.targetD=clamp(a.targetD,-cap,cap);
+ if(restricted(at)||restricted(at+26)){
+  a.targetD=inMelco(at)||inMelco(at+29)?guideOffset(at+3):Math.min(1.8,cap);
+  a.passing=false;
+  a.targetSpeed=Math.min(a.desired,guiaLimit(at)*.9,rollingQueue(at,a.d,a.v,a.direction,trafficLocalCars(at,a),true))
+ }
+}
+function guardBody(r,s){
+ const side=r.shape?.width||.91,half=(r.shape?.length||4.4)/2;
+ let bound=roadHalf(s);
+ for(const ds of [-half,half])bound=Math.min(bound,roadHalf(s+ds));
+ const padding=side+.24+half*Math.abs(Math.sin(r.heading||0))+half*half*.53*Math.abs(mainRoad(s).localK);
+ const range=Math.max(.36,bound-padding);
+ if(Math.abs(r.d)>range){r.d=clamp(r.d,-range,range);if(r.dv*r.d>0)r.dv=0}
+}
+
 function updateRivalPlan(r){
  const s=r.s,speed=r.v,cfg=activeDifficulty(),free=freeDriving();
- if(free){const goal=Math.min((24+r.id*1.8)*Math.min(weatherVisibility(),lerp(1,.74,roadWetness)),rivalSpeedPlan(r,2.12,cfg)),plan=freeTrafficPlan(s,r.d,speed,1,goal,trafficLocalCars(s,r),r.freePassing||false);r.targetLane=plan.d;r.planSpeed=plan.speed;r.freePassing=plan.passing;r.action=plan.passing?'PASS':'CRUISE';return}
+ if(free){if(inTransit(r)){applyRoadPlan(r);return}const goal=Math.min((24+r.id*1.8)*Math.min(weatherVisibility(),lerp(1,.74,roadWetness)),rivalSpeedPlan(r,2.12,cfg)),plan=freeTrafficPlan(s,r.d,speed,1,goal,trafficLocalCars(s,r),r.freePassing||false);r.targetLane=plan.d;r.planSpeed=plan.speed;r.freePassing=plan.passing;r.action=plan.passing?'PASS':'CRUISE';if(guia)planGuia(r,trafficLocalCars(s,r),cfg);if(duel?.rival===r)applyRoadPlan(r);return}
  if(!free&&r.finishAt!==null){r.targetLane=r.lane;const stop=FINISH+82+r.id*9;r.planSpeed=Math.min(11,Math.sqrt(6*Math.max(0,stop-r.s)));r.action='PARK';return}
  const ideal=rivalLineAt(s+clamp(speed*.38,3,12)),base=clamp(ideal.d+r.lane*.18,-2.8,2.8),cars=trafficCars(r);
- const goal=rivalSpeedPlan(r,base,cfg);
+ let goal=rivalSpeedPlan(r,base,cfg);
  let traffic=chooseRivalLine(r,base,cfg,cars,goal);
  if(!free&&s<START+26){
   const front=cars.filter(c=>!c.finished&&c.s>s&&c.s-s<22&&Math.abs(c.d-r.lane)<1.9).sort((a,b)=>a.s-b.s)[0];
   traffic={d:r.lane,speed:front?Math.max(0,front.v+(front.s-s-5.2)*.9):Infinity,action:'GRID'}
  }
  r.targetLane=traffic.d;r.action=traffic.action;
- r.planSpeed=Math.min(goal,rivalSpeedPlan(r,r.targetLane,cfg),traffic.speed)
+ if(free&&false)goal=Math.min(goal,city?17:11);
+
+
+ r.planSpeed=Math.min(goal,rivalSpeedPlan(r,r.targetLane,cfg),traffic.speed);
+ if(guia)planGuia(r,cars,cfg);
 }
 function raceStamp(previous,current,gate,dt){
  return raceElapsed-dt+dt*clamp((gate-previous)/Math.max(.001,current-previous),0,1)
@@ -2334,16 +4066,17 @@ function raceStamp(previous,current,gate,dt){
 function advanceRaceRivals(dt){
  const free=freeDriving(),cfg=activeDifficulty();if(!free)raceElapsed+=dt;
  for(const r of raceRivals){
-  const old=r.s,p=roadAt(old);
+  const old=r.s,p=free?flowPoint(r):roadAt(old);
   r.planTimer-=dt;if(r.planTimer<=0){updateRivalPlan(r);r.planTimer=cfg.refresh+r.id*.012}
-  const desire=clamp((r.planSpeed-r.v)*1.32,-cfg.brake-1.6,r.launch*cfg.launch*(1-.55*clamp(r.v/49,0,1)));
+  const desire=clamp((r.planSpeed-r.v)*1.32,-cfg.brake-(guia&&restricted(old)?3.4:1.6),r.launch*cfg.launch*(1-.55*clamp(r.v/49,0,1)));
   r.acc=damp(r.acc,desire,4.4,dt);r.v=Math.max(0,r.v+r.acc*dt);
-  const targetDV=clamp((r.targetLane-r.d)*1.18,-3.0-cfg.aggression*.3,3.0+cfg.aggression*.3);
+  const targetDV=clamp((r.targetLane-r.d)*(guia&&restricted(old)?1.76:1.18),-3.0-cfg.aggression*.3,3.0+cfg.aggression*.3);
   r.dv=damp(r.dv,targetDV,3.8,dt);r.d=clamp(r.d+r.dv*dt,-3.45,3.45);
-  const preview=roadAt(old+clamp(r.v*.40,3,13)),k=lerp(p.k,preview.k,.42),effective=k/Math.max(.52,1-k*r.d);
+  if(guia&&(!free||r.region===track.id&&!r.fork&&!r.merging))guardBody(r,old);
+  const preview=free?flowLook(r,old+clamp(r.v*.40,3,13)):roadAt(old+clamp(r.v*.40,3,13)),k=lerp(p.k,preview.k,.42),effective=k/Math.max(.52,1-k*r.d);
   const load=Math.abs(effective)*r.v*r.v/cfg.grip,corner=THREE.MathUtils.smoothstep(Math.abs(k),.009,.029);
   const initiate=corner*THREE.MathUtils.smoothstep(r.v,6.5,13)*THREE.MathUtils.smoothstep(load,.40,.86);
-  const driftTarget=(r.finishAt!==null&&!free)?0:clamp(initiate*(.88+cfg.aggression*.16)+(r.acc< -2?corner*.10:0),0,1);
+  const driftTarget=(r.finishAt!==null&&!free)?0:guia&&restricted(old)?0:clamp(initiate*(.88+cfg.aggression*.16)+(r.acc< -2?corner*.10:0),0,1);
   r.driftIntent=damp(r.driftIntent,driftTarget,driftTarget>r.driftIntent?4.8:3.1,dt);
   const slipTarget=-Math.sign(k)*r.driftIntent*(cfg.drift+.012*r.id);
   r.slip=damp(r.slip,slipTarget,5.0,dt);r.rearGrip=damp(r.rearGrip,1-r.driftIntent*.34,5,dt);
@@ -2353,7 +4086,7 @@ function advanceRaceRivals(dt){
   r.turn=damp(r.turn,p.k*sd+wrap(r.heading-previousHeading)/dt,5.5,dt);
   // Opposite steering follows rear slip as the front wheels track the exit.
   r.steering=damp(r.steering,clamp(Math.atan(wheelBase*effective)+r.slip*1.45+travelAngle*.32,-.55,.55),6.4,dt);
-  r.s=free?wrapCourse(old+sd*dt):clamp(old+sd*dt,0,raceMapLength-1);
+  if(free)stepRoute(r,sd*dt);else r.s=clamp(old+sd*dt,0,raceMapLength-1);
   const u=r.v*Math.cos(r.slip),sideSpeed=r.v*Math.sin(r.slip);
   for(let i=0;i<4;i++){
    const x=(i%2===0?-1:1)*TRACK_HALF,z=i<2?1.21:-1.21,angle=i<2?r.steering:0;
@@ -2369,25 +4102,27 @@ function advanceRaceRivals(dt){
  }
  // Prevent the opponents occupying the same road footprint.
  for(let i=0;i<raceRivals.length;i++)for(let j=i+1;j<raceRivals.length;j++){
-  const a=raceRivals[i],b=raceRivals[j],delta=free?relativeCourse(a.s,b.s):a.s-b.s,leader=delta>0?a:b,follower=leader===a?b:a;
+  const a=raceRivals[i],b=raceRivals[j],delta=free?carGap(a,b):a.s-b.s,leader=delta>0?a:b,follower=leader===a?b:a;
   const gap=Math.abs(delta),sep=Math.abs(leader.d-follower.d);
   if(gap<4.3&&sep<1.83){
    const side=Math.sign(follower.d-leader.d)||Math.sign(follower.lane)||1;
    if((1.83-sep)/1.83<(4.3-gap)/4.3){
     const shift=Math.min(.12,(1.83-sep)*.52);follower.d=clamp(follower.d+side*shift,-3.45,3.45);leader.d=clamp(leader.d-side*shift*.85,-3.45,3.45)
    }else{
-    const shift=Math.min(.16,(4.3-gap)*.60);follower.s=free?wrapCourse(follower.s-shift):Math.max(0,follower.s-shift);
+    const shift=Math.min(.16,(4.3-gap)*.60);follower.s=free?districts.get(follower.region).wrapCourse(follower.s-shift):Math.max(0,follower.s-shift);
     follower.v=Math.min(follower.v,Math.max(0,leader.v-.35))
    }
    follower.planTimer=0;leader.planTimer=0
   }
  }
+ if(guia)for(const r of raceRivals)if(!free||r.region===track.id&&!r.fork&&!r.merging)guardBody(r,r.s)
 }
 function resolveRaceContact(dt){
+
  playerHitTimer=Math.max(0,playerHitTimer-dt);
  for(const r of raceRivals){
   if(r.finishAt!==null&&!freeDriving())continue;
-  const ds=freeDriving()?relativeCourse(course,r.s):course-r.s,dd=lateral-r.d;
+  const ds=freeDriving()?-carGap(r):course-r.s,dd=lateral-r.d;
   const halfLength=4.15+.40*Math.abs(Math.sin(heading-r.heading)),halfWidth=1.78+.34*Math.abs(Math.sin(heading-r.heading));
   if(Math.abs(ds)>=halfLength||Math.abs(dd)>=halfWidth)continue;
   const side=Math.sign(dd)||-Math.sign(r.lane)||-1,along=Math.sign(ds)||-1;
@@ -2395,7 +4130,7 @@ function resolveRaceContact(dt){
   if(sideHit){
    const correction=(halfWidth-Math.abs(dd))*.62;lateral=clamp(lateral+side*correction,-4.9,4.9);r.d=clamp(r.d-side*correction*.6,-3.45,3.45);sideSpeed+=side*.22;yawRate+=side*.035
   }else{
-   const correction=(halfLength-Math.abs(ds))*.58;course=freeDriving()?wrapCourse(course+along*correction):clamp(course+along*correction,0,raceMapLength);r.s=freeDriving()?wrapCourse(r.s-along*correction*.45):clamp(r.s-along*correction*.45,0,raceMapLength-1);
+   const correction=(halfLength-Math.abs(ds))*.58;course=freeDriving()?wrapCourse(course+along*correction):clamp(course+along*correction,0,raceMapLength);r.s=freeDriving()?districts.get(r.region).wrapCourse(r.s-along*correction*.45):clamp(r.s-along*correction*.45,0,raceMapLength-1);
    if(along<0)forwardSpeed=Math.min(forwardSpeed,r.v*.95);else r.v=Math.min(r.v,Math.max(0,velocity*.95))
   }
   r.planTimer=0;updateVehicleSpeed();
@@ -2421,9 +4156,11 @@ function checkRacePasses(){
 }
 
 function reset(auto=modeAuto,start=false){
- audio.resetRace();raceDifficulty=selectedDifficulty;freeDistance=freeTime=freeLaps=photoElapsed=photoSpeed=0;photoCaptured=false;photoData='';$('finishPhoto').removeAttribute('src');$('savePhoto').classList.add('hidden');$('savePhoto').removeAttribute('href');$('photoOverlay').classList.add('hidden');$('photoOverlay').setAttribute('aria-hidden','true');gearShiftRemaining=gearShiftDuration=shiftCooldown=0;gearShiftFromRPM=950;gearShiftDirection=0;liftArmed=exhaustDriftArmed=false;modeAuto=auto;setAuto(auto);camReady=false;camRoll=0;driftShot=0;shotSide=-1;gameState=start?'countdown':'intro';beforePause='run';setAuto(auto);resetFreeWorld(false);raceTime=finishTime=finishDelay=course=lateral=velocity=heading=beta=steer=accel=pitch=roll=bump=bumpVel=driftDistance=travel=waterTilt=fireTime=fireCooldown=impactCooldown=eventTimer=smokeTimer=sparkTimer=prevThrottle=yawRate=topSpeed=0;waterLevel=100;lampsOpen=true;rpm=950;gear=0;drift=0;course=START_POSITION;resetRaceRivals();raceStarted=false;checkpointIndex=0;checkpointTimes.length=0;resetDynamics();gutter=false;throttle=braking=0;countdown=3.2;countLast=4;lastSector=0;gutterAnnounced=finishShown=prevGutter=false;birdIndex=0;for(const w of wheelMounts){w.rotation=0;w.spin.rotation.x=0}marks.geometry.setDrawRange(0,0);markCursor=markCount=0;lastMark=[null,null];smoke.clear();dust.clear();sparks.clear();resetImpacts();clearVehicleDamage();for(const a of birds){a.life=0;a.g.visible=false}input.clear();showOverlay('startOverlay',!start);showOverlay('pauseOverlay',false);showOverlay('finishOverlay',false);$('count').style.display='none';$('pauseBtn').textContent='暂停';$('eventText').classList.remove('show');$('eventSub').textContent='';setStage(0);spokenPaceNotes.clear();updateCar(0);updateRivalsVisual(0);updateHUD();
+ stopDuel('');
+ initJourney();resetNetwork();audio.resetRace();raceDifficulty=selectedDifficulty;freeDistance=freeTime=freeLaps=photoElapsed=photoSpeed=0;photoCaptured=false;photoData='';$('finishPhoto').removeAttribute('src');$('savePhoto').classList.add('hidden');$('savePhoto').removeAttribute('href');$('photoOverlay').classList.add('hidden');$('photoOverlay').setAttribute('aria-hidden','true');gearShiftRemaining=gearShiftDuration=shiftCooldown=0;gearShiftFromRPM=950;gearShiftDirection=0;liftArmed=exhaustDriftArmed=false;modeAuto=auto;setAuto(auto);camReady=false;camRoll=0;driftShot=0;shotSide=-1;gameState=start?'countdown':'intro';beforePause='run';setAuto(auto);resetFreeWorld(false);raceTime=finishTime=finishDelay=course=lateral=velocity=heading=beta=steer=accel=pitch=roll=bump=bumpVel=driftDistance=travel=waterTilt=fireTime=fireCooldown=impactCooldown=eventTimer=smokeTimer=sparkTimer=prevThrottle=yawRate=topSpeed=0;waterLevel=100;lampsOpen=true;rpm=950;gear=0;drift=0;course=START_POSITION;resetRaceRivals();raceStarted=false;checkpointIndex=0;checkpointTimes.length=0;resetDynamics();gutter=false;throttle=braking=0;countdown=3.2;countLast=4;lastSector=0;gutterAnnounced=finishShown=prevGutter=false;birdIndex=0;for(const w of wheelMounts){w.rotation=0;w.spin.rotation.x=0}marks.geometry.setDrawRange(0,0);markCursor=markCount=0;lastMark=[null,null];smoke.clear();dust.clear();sparks.clear();resetImpacts();clearVehicleDamage();for(const a of birds){a.life=0;a.g.visible=false}input.clear();showOverlay('startOverlay',!start);showOverlay('pauseOverlay',false);showOverlay('finishOverlay',false);$('count').style.display='none';$('pauseBtn').textContent='暂停';$('eventText').classList.remove('show');$('eventSub').textContent='';setStage(0);spokenPaceNotes.clear();updateCar(0);updateRivalsVisual(0);updateHUD();
 }
 function start(auto){audio.init();if(document.activeElement instanceof HTMLElement)document.activeElement.blur();reset(auto,true)}
+
 function setStage(i){$('stageNo').textContent=String(i+1).padStart(2,'0')+' / 06';$('stageName').textContent=names[i];$('stageHint').textContent=enNames[i]}
 // Steering preferences are per browser and persist across race resets.
 const tune={response:1,counter:1,center:1};
@@ -2474,7 +4211,7 @@ function finish(){
  gameState='photo';gearShiftRemaining=0;finishTime=raceTime;playerFinishAt=playerFinishAt??raceElapsed;
  checkpointTimes.push(Math.max(0,finishTime-checkpointTimes.reduce((sum,t)=>sum+t,0)));
  photoElapsed=0;photoCaptured=false;photoSpeed=Math.round(Math.abs(velocity)*3.6);finishDelay=0;
- $('count').style.display='none';announce('FINISH!','秋名山下山计时完成',3.4,'#ffc69c');
+ $('count').style.display='none';announce('FINISH!',city?track.name+' · 单圈计时完成':'秋名山下山计时完成',3.4,'#ffc69c');
  if(audio.ctx&&audio.effects)audio.noiseHit(audio.ctx.currentTime,.095,.13,2400,'bandpass',audio.sfx);
  audio.speak('终点，计时完成。','Finish. Time recorded.',3,'finish')
 }
@@ -2497,7 +4234,7 @@ function captureFinishPhoto(){
   const shot=document.createElement('canvas'),w=renderer.domElement.width,h=renderer.domElement.height,border=Math.max(18,Math.round(w*.018)),top=Math.round(w*.042),bottom=Math.round(w*.078);
   shot.width=w+border*2;shot.height=h+top+bottom;const c=shot.getContext('2d');c.fillStyle='#e9e5d9';c.fillRect(0,0,shot.width,shot.height);
   c.filter='saturate(0.28) contrast(1.16) sepia(0.14) brightness(1.05)';c.drawImage(renderer.domElement,border,top,w,h);c.filter='none';
-  c.fillStyle='#222628';c.font='bold '+Math.max(12,Math.round(w*.013))+'px monospace';c.fillText('AKINA / FINISH PHOTO',border,top*.66);c.textAlign='right';c.fillStyle='#a73a34';c.fillText('● REC',shot.width-border,top*.66);
+  c.fillStyle='#222628';c.font='bold '+Math.max(12,Math.round(w*.013))+'px monospace';c.fillText((city?'MACAU / FINISH PHOTO':'AKINA / FINISH PHOTO'),border,top*.66);c.textAlign='right';c.fillStyle='#a73a34';c.fillText('● REC',shot.width-border,top*.66);
   c.fillStyle='#202326';c.textAlign='left';c.font='italic bold '+Math.round(w*.040)+'px serif';c.fillText('FINISH',border,top+h+bottom*.62);
   c.textAlign='center';c.font='bold '+Math.round(w*.029)+'px monospace';c.fillText(formatTime(finishTime),shot.width*.5,top+h+bottom*.60);
   c.textAlign='right';c.font='bold '+Math.round(w*.014)+'px monospace';c.fillText('P'+rank+' / 4   ·   '+photoSpeed+' KM/H',shot.width-border,top+h+bottom*.60);
@@ -2519,9 +4256,9 @@ function continueFree(){
 }
 function startFree(auto=true){
  audio.init();reset(auto,false);gameState='free';showOverlay('startOverlay',false);showOverlay('finishOverlay',false);
- course=START_POSITION;lateral=2.12;for(const r of raceRivals){r.s=wrapCourse(course+100+r.id*95);r.d=2.12;r.v=14+r.id*2;r.planTimer=0}
+ course=city?START+15:START_POSITION;lateral=2.12;for(const r of raceRivals){r.s=wrapCourse(course+116+r.id*95);r.d=2.12;r.v=14+r.id*2;r.planTimer=0}
  freeDistance=freeTime=freeLaps=0;resetFreeWorld(true);setAuto(auto);camReady=false;updateCar(0);updateRivalsVisual(0);updateHUD();
- announce('FREE RUN','秋名山环线 · 自由探索',2.4,'#a6dcea')
+ if(city)announce(guia?'GUIA CIRCUIT':'CIRCUIT',track.name+' · 闭环自由驾驶 · 1 返秋名山',2,'#baffe4');else announce('FREE RUN','秋名山环线 · 自由探索',2.4,'#a6dcea')
 }
 const VEHICLE={
  mass:950, inertia:1390, front:1.14, rear:1.28, cgHeight:.48,
@@ -2588,7 +4325,7 @@ function steeringInput(){
 }
 function racingLineOffset(s,speed){
  const p=roadAt(s),stage=stageAt(s),ahead=roadAt(s+clamp(speed*.88,10,25));
- if(stage===3){
+ if(!city&&stage===3){
   const rise=THREE.MathUtils.smoothstep(s,gutterPeak-97,gutterPeak-30),fall=1-THREE.MathUtils.smoothstep(s,gutterPeak+19,gutterPeak+73);
   return -4.37*rise*fall
  }
@@ -2603,7 +4340,7 @@ function cornerSpeedPlan(s,cap=49,lookahead=155){
  }
  if(!freeDriving()&&s>FINISH-50)goal=Math.min(goal,27);return goal
 }
-function getTarget(s){let cap=freeDriving()&&s>=raceMapLength?34:[24,30,29,24,48,34][stageAt(s)];if(freeDriving()){cap*=Math.min(weatherVisibility(),lerp(1,.78,roadWetness));if(freeFuel<=.1)cap=Math.min(cap,11)}return cornerSpeedPlan(s,cap,freeDriving()?112:97)}
+function getTarget(s){let cap=freeDriving()&&s>=raceMapLength?34:[24,30,29,24,48,34][stageAt(s)];if(guia)cap=Math.min(cap,guiaLimit(s));if(onRamp)cap=Math.min(cap,12);if(freeDriving()){cap*=Math.min(weatherVisibility(),lerp(1,.78,roadWetness));if(freeFuel<=.1)cap=Math.min(cap,11)}if(inCircle(s)||linkRoad)cap=Math.min(cap,linkRoad?(city?17:14):12);return cornerSpeedPlan(s,cap,freeDriving()?112:97)}
 function ackermannAngle(side){
  const s=Math.sign(steer),angle=Math.abs(steer);
  if(angle<.0001)return 0;
@@ -2642,6 +4379,8 @@ function stepTires(dt,p,stage){
   gas=clamp((targetSpeed-speed)*.37+.22,0,1);
   brake=clamp((speed-targetSpeed)*.29,0,1);
   if(hand)brake=Math.max(brake,.12);
+  if(city&&inMelco(course))targetD*=.17;if(!city&&inCircle(course))targetD=0;
+  if(linkRoad||onRamp)targetD=0;else if(guia&&restricted(course))targetD=clamp(targetD,-clearLane(course),clearLane(course));
   const travelAngle=clamp(Math.atan2((targetD-lateral)*.96,Math.max(6,speed)),-.44,.44);
   travelRate=p.k*trackSpeed+1.75*wrap(travelAngle-heading-beta);
   targetHeading=travelAngle-targetBeta;
@@ -2898,18 +4637,21 @@ function integrate(dt){
  const dDot=forwardSpeed*Math.sin(heading)+sideSpeed*Math.cos(heading);
  const oldCourse=course;
  const nextCourse=course+sDot*dt;
- course=free?wrapCourse(nextCourse):clamp(nextCourse,0,raceMapLength);lateral+=dDot*dt;heading=wrap(heading+(yawRate-p.k*sDot)*dt);
- if(free&&nextCourse>=length){freeLaps++;spokenPaceNotes.clear();birdIndex=0;lastMark=[null,null];announce('FREE RUN','山顶环线 · 已返回秋名山起点路段',2.4,'#9fdef8')}
+ course=free?wrapCourse(nextCourse):clamp(nextCourse,0,raceMapLength);
+ const currentRoad=track.id;
+ if(free){advanceNetwork(oldCourse,dt,dDot);tickPursuit(dt,sDot*dt)}
+ lateral+=dDot*dt;heading=wrap(heading+(yawRate-p.k*sDot)*dt);
+ if(free&&currentRoad===track.id&&nextCourse>=length){freeLaps++;spokenPaceNotes.clear();birdIndex=0;lastMark=[null,null];if(city)announce(guia?'GUIA CIRCUIT':'CIRCUIT','完成一圈 · '+track.name,2.4,'#efbf68');else announce('FREE RUN','山顶环线 · 已返回秋名山起点路段',2.4,'#9fdef8')}
  if(free&&nextCourse<0)spokenPaceNotes.clear();
  resolveRaceContact(dt);if(free){resolveAmbientContact(dt);checkFreeOvertakes()}else checkRacePasses();
  // With a +Z nose, the driver's right-hand tires are at negative local X.
  const rightFront=lateral-TRACK_HALF*Math.cos(heading)+VEHICLE.front*Math.sin(heading);
  const rightRear=lateral-TRACK_HALF*Math.cos(heading)-VEHICLE.rear*Math.sin(heading);
  const rightWheel=Math.min(rightFront,rightRear);
- gutter=rightWheel< -4.77&&rightWheel> -5.58&&p.k<-.009&&velocity>10.0;
+ gutter=!city&&rightWheel< -4.77&&rightWheel> -5.58&&p.k<-.009&&velocity>10.0;
  if(gutter&&!prevGutter){if(!gutterAnnounced)announce('GUTTER RUN!','右侧车轮入沟 · 抓地力提升',3,'#ffb273');gutterAnnounced=true;bumpVel-=.17;if(audio.ctx)audio.noiseHit(audio.ctx.currentTime,.11,.10,770,'bandpass',audio.sfx)}
  if(!gutter&&prevGutter)bumpVel+=.10;prevGutter=gutter;
- const lateralLimit=free&&lateral>0?restBayWidth(course):5.06;
+ const lateralLimit=city&&!(free&&lateral>0&&restZoneAt(course))?(linkRoad||onRamp?4.34:roadHalf(course)-.98):inCircle(course)?6.04:free&&lateral>0?restBayWidth(course):5.06;
  if(Math.abs(lateral)>lateralLimit){
   const side=Math.sign(lateral);lateral=side*lateralLimit;
   const along=(forwardSpeed*Math.cos(heading)-sideSpeed*Math.sin(heading))*Math.exp(-dt*2.1);
@@ -3205,7 +4947,8 @@ function updateAmbientVisual(dt){
  for(const a of ambientCars){
   if(!a.root)continue;
   if(!a.active||!freeDriving()){a.root.visible=false;continue}
-  const p=roadAt(a.s),pre=roadAt(a.s-1.6),next=roadAt(a.s+1.6),slope=-Math.atan2(next.y-pre.y,3.2)*a.direction;
+  const p=visibleRoad(a);if(!p){a.root.visible=false;continue}
+  const pre=visibleRoad(a,-1.6),next=visibleRoad(a,1.6),slope=-Math.atan2(next.y-pre.y,3.2)*a.direction;
   const yaw=p.yaw+(a.direction<0?Math.PI:0)+a.heading,at=offset(p,a.d,.017);a.root.position.copy(at);a.root.rotation.set(slope,yaw,0,'YXZ');
   a.root.visible=at.distanceToSquared(carP)<(420+daylight*160)**2;if(!a.root.visible)continue;
   a.body.rotation.x=damp(a.body.rotation.x,clamp(-a.acc*.0067,-.044,.045),5.6,dt);
@@ -3260,10 +5003,12 @@ function buildRivalCars(){
  }
  for(let i=0;i<2;i++){const light=new THREE.SpotLight(0xffecd6,0,43,.39,.68,1.7);light.castShadow=false;scene.add(light,light.target);rivalLights.push(light)}
 }
+function rivalMarkPoint(a,s){return freeDriving()?flowPoint(a,s):roadAt(s)}
 function updateRivalsVisual(dt){
  for(const r of raceRivals){
   if(!r.root)continue;
-  const p=roadAt(r.s),pre=roadAt(r.s-1.8),next=roadAt(r.s+1.8),slope=-Math.atan2(next.y-pre.y,Math.max(.1,next.s-pre.s));
+  const p=visibleRoad(r);if(!p){if(r.lastTireMark[0]||r.lastTireMark[1])r.lastTireMark=[null,null];r.root.visible=false;continue}
+  const pre=visibleRoad(r,-1.8),next=visibleRoad(r,1.8),slope=-Math.atan2(next.y-pre.y,Math.max(.1,next.s-pre.s));
   const yaw=p.yaw+r.heading,position=offset(p,r.d,.045);
   r.root.position.copy(position);r.root.rotation.set(slope,yaw,0,'YXZ');
   const nearby=position.distanceToSquared(carP);r.root.visible=nearby<420*420;
@@ -3285,7 +5030,8 @@ function updateRivalsVisual(dt){
    while(r.smokeTimer>=1){r.smokeTimer--;const side=r.smokeTimer>.5?1:-1;const origin=position.clone().add(V(Math.cos(yaw)*side*.72-Math.sin(yaw)*1.23,.21,-Math.sin(yaw)*side*.72-Math.cos(yaw)*1.23));smoke.emit(origin,V(rand(-.42,.42),rand(.22,.50),rand(-.42,.42)),rand(.25,.48),rand(2.0,3.2),.38)}
   }else r.smokeTimer=0;
   if((gameState==='run'||gameState==='free')&&nearby<80*80&&Math.abs(r.slip)>.13&&r.v>8){
-   for(let i=0;i<2;i++){const side=i===0?-1:1,q=roadAt(r.s-1.21*Math.cos(r.heading)-side*TRACK_HALF*Math.sin(r.heading)),d=r.d-1.21*Math.sin(r.heading)+side*TRACK_HALF*Math.cos(r.heading),pos=offset(q,d,.042);if(r.lastTireMark[i])addMark(r.lastTireMark[i],pos,.15);r.lastTireMark[i]=pos}
+
+   for(let i=0;i<2;i++){const side=i===0?-1:1,q=rivalMarkPoint(r,r.s-1.21*Math.cos(r.heading)-side*TRACK_HALF*Math.sin(r.heading)),d=r.d-1.21*Math.sin(r.heading)+side*TRACK_HALF*Math.cos(r.heading),pos=offset(q,d,.042);if(r.lastTireMark[i])addMark(r.lastTireMark[i],pos,.15);r.lastTireMark[i]=pos}
   }else r.lastTireMark=[null,null];
  }
  updateAmbientVisual(dt);
@@ -3293,7 +5039,7 @@ function updateRivalsVisual(dt){
  for(let i=0;i<rivalLights.length;i++){
   const light=rivalLights[i],entry=nearby[i];
   if(!entry||entry.d>90*90){light.intensity=0;continue}
-  const r=entry.r,yaw=roadAt(r.s).yaw+r.heading+(r.direction===-1?Math.PI:0);
+  const r=entry.r,yaw=(visibleRoad(r)||roadAt(r.s)).yaw+r.heading+(r.direction===-1?Math.PI:0);
   const lampZ=r.shape?r.shape.length*.5-.13:1.80,lampY=r.shape?r.shape.nose-.08:.69;
   light.position.copy(r.root.position).add(V(Math.sin(yaw)*lampZ,lampY,Math.cos(yaw)*lampZ));
   light.target.position.copy(light.position).add(V(Math.sin(yaw)*29,-2.05,Math.cos(yaw)*29));
@@ -3429,13 +5175,26 @@ function updateCamera(dt){
  const newFov=damp(camera.fov,fov,3.7,dt);if(Math.abs(newFov-camera.fov)>.02){camera.fov=newFov;camera.updateProjectionMatrix()}
  for(const beam of headBeams)beam.worldToLocal(beam.material.uniforms.localCamera.value.copy(camera.position));
 }
-const map=$('map'),mapCtx=map.getContext('2d'),bounds={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity};
+const map=$('map'),mapCtx=map.getContext('2d');let bounds={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity};
 for(const p of samples){bounds.minX=Math.min(bounds.minX,p.x);bounds.maxX=Math.max(bounds.maxX,p.x);bounds.minZ=Math.min(bounds.minZ,p.z);bounds.maxZ=Math.max(bounds.maxZ,p.z)}
-const mapScale=Math.min((map.width-46)/(bounds.maxX-bounds.minX),(map.height-36)/(bounds.maxZ-bounds.minZ)),mapX=map.width/2-(bounds.minX+bounds.maxX)*mapScale/2,mapY=map.height/2-(bounds.minZ+bounds.maxZ)*mapScale/2;
+let mapScale=Math.min((map.width-46)/(bounds.maxX-bounds.minX),(map.height-36)/(bounds.maxZ-bounds.minZ)),mapX=map.width/2-(bounds.minX+bounds.maxX)*mapScale/2,mapY=map.height/2-(bounds.minZ+bounds.maxZ)*mapScale/2;
 function mapPoint(p){return [mapX+p.x*mapScale,mapY+p.z*mapScale]}
-function drawMap(){const c=mapCtx,w=map.width,h=map.height;c.clearRect(0,0,w,h);c.strokeStyle='#6e8ca318';c.lineWidth=1;for(let x=0;x<w;x+=27){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=27){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.lineJoin='round';c.lineCap='round';const path=(end,start=0)=>{c.beginPath();c.moveTo(...mapPoint(samples[start]));for(let i=start+1;i<=end;i+=2)c.lineTo(...mapPoint(samples[i]));c.lineTo(...mapPoint(samples[end]))};const mainEnd=Math.round(raceMapLength/STEP);path(N,mainEnd);c.strokeStyle='#274c64';c.lineWidth=7;c.stroke();c.setLineDash(freeDriving()?[]:[5,8]);c.strokeStyle=freeDriving()?'#78aecd':'#46677a';c.lineWidth=2.8;c.stroke();c.setLineDash([]);path(mainEnd);c.strokeStyle='#314354';c.lineWidth=9;c.stroke();c.strokeStyle='#c2ccd3';c.lineWidth=3.2;c.stroke();const startIndex=Math.round(START/STEP),currentIndex=Math.min(N,Math.round(clamp(course,START,FINISH)/STEP));if(!freeDriving()&&currentIndex>startIndex){path(currentIndex,startIndex);c.strokeStyle='#ee6258';c.lineWidth=4;c.stroke()}
+function drawMap(){const c=mapCtx,w=map.width,h=map.height;c.clearRect(0,0,w,h);c.strokeStyle='#6e8ca318';c.lineWidth=1;for(let x=0;x<w;x+=27){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=27){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.lineJoin='round';c.lineCap='round';const path=(end,start=0)=>{c.beginPath();c.moveTo(...mapPoint(samples[start]));for(let i=start+1;i<=end;i+=2)c.lineTo(...mapPoint(samples[i]));c.lineTo(...mapPoint(samples[end]))};const mainEnd=Math.min(N,Math.round(raceMapLength/STEP));path(N,mainEnd);c.strokeStyle='#274c64';c.lineWidth=7;c.stroke();c.setLineDash(freeDriving()?[]:[5,8]);c.strokeStyle=freeDriving()?'#78aecd':'#46677a';c.lineWidth=2.8;c.stroke();c.setLineDash([]);path(mainEnd);c.strokeStyle='#314354';c.lineWidth=9;c.stroke();c.strokeStyle='#c2ccd3';c.lineWidth=3.2;c.stroke();const startIndex=Math.round(START/STEP),currentIndex=Math.min(N,Math.min(N,Math.round(clamp(course,START,FINISH)/STEP)));if(!freeDriving()&&currentIndex>startIndex){path(currentIndex,startIndex);c.strokeStyle='#ee6258';c.lineWidth=4;c.stroke()}
  for(let i=0;i<CHECKPOINTS.length;i++){const p=mapPoint(roadAt(CHECKPOINTS[i]));c.fillStyle=i<checkpointIndex?'#f06859':'#122337';c.beginPath();c.arc(...p,8,0,TAU);c.fill();c.strokeStyle=i<checkpointIndex?'#ffb5a0':'#d4dce1';c.lineWidth=1.7;c.stroke();c.font='bold 10px monospace';c.textAlign='center';c.fillStyle='#fff';c.fillText(String(i+1),p[0],p[1]+3.5);c.textAlign='left'}
- const start=mapPoint(roadAt(START)),end=mapPoint(roadAt(FINISH));c.fillStyle='#dce7ef';c.fillRect(start[0]-3,start[1]-3,6,6);c.fillStyle='#dce7ef';c.fillRect(end[0]-4,end[1]-4,8,8);for(const r of raceRivals){const point=mapPoint(roadAt(r.s));c.beginPath();c.arc(...point,4.2,0,TAU);c.fillStyle=r.color;c.fill();c.strokeStyle='#111b24';c.lineWidth=1.5;c.stroke()}if(freeDriving()){for(const a of ambientCars){if(!a.active||Math.abs(relativeCourse(a.s,course))>650)continue;const v=mapPoint(roadAt(a.s));c.fillStyle=a.direction<0?'#ffbb74':'#91d6c6';c.beginPath();c.arc(...v,3.2,0,TAU);c.fill()}for(const z of restZones){const v=mapPoint(roadAt(z.s));c.fillStyle='#b9e9c2';c.fillRect(v[0]-5,v[1]-5,10,10);c.fillStyle='#15332d';c.font='bold 9px monospace';c.textAlign='center';c.fillText('F',v[0],v[1]+3);c.textAlign='left'}}const now=mapPoint(roadAt(course));c.shadowColor='#ff685b';c.shadowBlur=14;c.fillStyle='#ff6e62';c.beginPath();c.arc(...now,6.5,0,TAU);c.fill();c.shadowBlur=0;c.strokeStyle='#ffe6df';c.lineWidth=2;c.stroke();c.font='bold 14px monospace';c.fillStyle='#b5c5d4';c.fillText('START',start[0]+8,start[1]-5);c.fillText('GOAL',end[0]+8,end[1]+5)}
+ if(freeDriving()){
+  c.save();c.textAlign='center';c.font='bold 11px monospace';
+  for(const p of city?[cityExit]:ports){
+   const key=city?'1':p.key,active=key===hubChoice||linkRoad?.to===p.to&&!!linkRoad;
+   const color=active?'#ffcc76':p.to?'#77f5df':'#808c98';
+   const point=mapPoint(p),outside=mapPoint(city?linkPoint(p,65):offset(p,104));
+   c.beginPath();c.moveTo(...point);c.lineTo(...outside);c.lineWidth=active?2.6:1.2;c.strokeStyle=color;c.stroke();
+   c.beginPath();c.arc(...outside,7,0,TAU);c.fillStyle='#0b1725';c.fill();c.stroke();
+   c.fillStyle=color;c.fillText(key,outside[0],outside[1]+3.5)
+  }
+  c.restore()
+ }
+ const start=mapPoint(roadAt(START)),end=mapPoint(roadAt(FINISH));c.fillStyle='#dce7ef';c.fillRect(start[0]-3,start[1]-3,6,6);c.fillStyle='#dce7ef';c.fillRect(end[0]-4,end[1]-4,8,8);for(const r of raceRivals){const pt=visibleRoad(r);if(!pt)continue;const point=mapPoint(pt);c.beginPath();c.arc(...point,4.2,0,TAU);c.fillStyle=duel?.rival===r?'#ffda64':r.color;c.fill();c.strokeStyle='#111b24';c.lineWidth=1.5;c.stroke()}if(freeDriving()){for(const a of ambientCars){if(!a.active||Math.abs(carGap(a))>650)continue;const pt=visibleRoad(a);if(!pt)continue;const v=mapPoint(pt);c.fillStyle=duel?.rival===a?'#ffda64':a.direction<0?'#ffbb74':'#91d6c6';c.beginPath();c.arc(...v,3.2,0,TAU);c.fill()}for(const z of restZones){const v=mapPoint(roadAt(z.s));c.fillStyle='#b9e9c2';c.fillRect(v[0]-5,v[1]-5,10,10);c.fillStyle='#15332d';c.font='bold 9px monospace';c.textAlign='center';c.fillText('F',v[0],v[1]+3);c.textAlign='left'}}const now=mapPoint(roadAt(course));c.shadowColor='#ff685b';c.shadowBlur=14;c.fillStyle='#ff6e62';c.beginPath();c.arc(...now,6.5,0,TAU);c.fill();c.shadowBlur=0;c.strokeStyle='#ffe6df';c.lineWidth=2;c.stroke();c.font='bold 14px monospace';c.fillStyle='#b5c5d4';c.fillText('START',start[0]+8,start[1]-5);c.fillText('GOAL',end[0]+8,end[1]+5)}
+
 const fx=$('speedfx'),fxCtx=fx.getContext('2d'),lines=Array.from({length:32},()=>({a:rand(0,TAU),r:rand(.56,1.2),l:rand(.08,.23)}));
 function drawSpeedFX(dt){const k=clamp((Math.abs(velocity)*3.6-115)/60,0,.68);fx.style.opacity=String(k*.16);if(k<.012)return;const c=fxCtx,w=fx.width,h=fx.height;c.clearRect(0,0,w,h);const cx=w*.5,cy=h*.52,base=Math.hypot(w,h)*.50;for(const l of lines){l.r+=dt*(.38+k);if(l.r>1.24){l.r=rand(.48,.66);l.a=rand(0,TAU)}const x=Math.cos(l.a),y=Math.sin(l.a),a=l.r*base,b=a+base*l.l*k;c.strokeStyle='rgba(192,222,255,'+clamp((l.r-.56)*.24,0,.13)+')';c.lineWidth=1.1;c.beginPath();c.moveTo(cx+x*a,cy+y*a);c.lineTo(cx+x*b,cy+y*b);c.stroke()}}
 // Co-driver pace notes are derived from curvature, rather than manually keyed
@@ -3454,11 +5213,11 @@ function buildPaceNotes(){
  return raw.filter(n=>n.start<length-12).map((n,id)=>{
   const severity=n.peak>=.033?1:n.peak>=.023?2:n.peak>=.017?3:n.peak>=.013?4:n.peak>=.010?5:6;
   const hairpin=n.angle>2.12||(n.angle>1.95&&n.peak>.031);
-  const targetSpeed=clamp(Math.sqrt((stageAt(n.apex)===2?7.65:8.15)/n.peak),11.5,37.5);
+  const targetSpeed=city&&inMelco(n.apex)?6.7:clamp(Math.sqrt((stageAt(n.apex)===2?7.65:8.15)/n.peak),11.5,37.5);
   return {...n,id,severity,hairpin,targetSpeed}
  })
 }
-const paceNotes=buildPaceNotes(),racePaceNotes=paceNotes.filter(n=>n.start<FINISH-12),paceCanvas=$('paceIcon'),paceCtx=paceCanvas.getContext('2d');
+let paceNotes=buildPaceNotes(),racePaceNotes=paceNotes.filter(n=>n.start<FINISH-12);const paceCanvas=$('paceIcon'),paceCtx=paceCanvas.getContext('2d');
 let lastPaceIcon='';const spokenPaceNotes=new Set();
 const guideCapacity=2100,guidePositions=new Float32Array(guideCapacity*3),guideColors=new Float32Array(guideCapacity*3);
 const guideGeo=new THREE.BufferGeometry();guideGeo.setAttribute('position',new THREE.BufferAttribute(guidePositions,3).setUsage(THREE.DynamicDrawUsage));guideGeo.setAttribute('color',new THREE.BufferAttribute(guideColors,3).setUsage(THREE.DynamicDrawUsage));guideGeo.setDrawRange(0,0);
@@ -3522,6 +5281,9 @@ function drawDrivingGuide(note,urgency){
  }
 }
 function updatePaceNotes(){
+ if(freeDriving()&&(!city&&inCircle(course)||linkRoad)){
+  $('paceNote').classList.add('hidden');return
+ }
  const active=(gameState==='run'||gameState==='countdown'||gameState==='free')&&!stationParked;
  const panel=$('paceNote');panel.classList.toggle('hidden',!active);
  const notes=freeDriving()?paceNotes:racePaceNotes;
@@ -3578,7 +5340,7 @@ function splitComparison(i){
 function deltaLabel(delta){return (delta>=0?'+':'−')+Math.abs(delta).toFixed(2)+'s'}
 function updateFreeHUD(){
  const free=freeDriving(),panel=$('freeWorldPanel'),stationPanel=$('stationPanel');panel.classList.toggle('hidden',!free);$('weatherPanel').classList.toggle('hidden',!free);
- if(!free){stationPanel.classList.add('hidden');return}
+ if(!free){battleBox.hidden=true;stationPanel.classList.add('hidden');return}
  $('weatherState').textContent=weatherRain>.25?'降雨':weatherFog>.23?'山雾':weatherCloud>.20?'转晴':'晴天';$('wetRoad').textContent=roadWetness>.13?'湿路 '+Math.round(roadWetness*100)+'%':'干燥路面';$('weatherCamBtn').classList.toggle('active',viewMode===4);$('weatherCamBtn').textContent=viewMode===4?'追尾':'车内';
  $('worldClock').textContent=worldTimeText();$('worldPeriod').textContent=worldPeriod();$('fuelPercent').textContent=Math.round(freeFuel)+'%';$('fuelBar').style.width=freeFuel+'%';$('fuelBar').style.background=freeFuel<22?'#ff8c71':freeFuel<45?'#f5c585':'#b4d597';
  const next=nextStation(),z=stationParked||stationRequest||next.zone,visible=Boolean(stationParked||stationRequest||(next.distance>=-45&&next.distance<165));
@@ -3593,10 +5355,16 @@ function updateFreeHUD(){
 }
 function updateRaceHUD(){
  const free=freeDriving(),active=gameState!=='intro';$('raceBoard').classList.toggle('hidden',!active);updateFreeHUD();
+ $('raceRows').classList.remove('hidden');$('raceSplit').classList.remove('hidden');
  $('difficultyBtn').classList.toggle('hidden',!free);$('restartBtn').textContent=free?'开始竞赛':'重跑';
  if(free){
   $('raceBoard').querySelector('.race-head span').textContent='自由驾驶 / LOOP';$('raceRank').innerHTML='<small>FREE RUN</small>';$('raceRows').innerHTML='<div class="race-row you"><span>●</span><i class="race-dot" style="background:#84c8e4"></i><span>自由驾驶</span><span class="race-gap">'+freeLaps+' 圈</span></div><div class="race-row"><span>↗</span><i class="race-dot" style="background:#84c8e4"></i><span>起点剩余</span><span class="race-gap">'+(wrapCourse(START-course)/1000).toFixed(2)+'km</span></div>';
   $('raceSplit').innerHTML='自由超车 <strong>'+freePasses+'</strong> 次 · 会车 '+freeMeetings+' 次<br>环线 '+(length/1000).toFixed(2)+' km';$('startLights').classList.add('hidden');
+  if(!battleBox.hidden){
+   $('raceRows').classList.add('hidden');$('raceSplit').classList.add('hidden');
+   $('raceBoard').querySelector('.race-head span').textContent=duel?'追走挑战 / BATTLE':'路上相遇 / FREE';
+   $('raceRank').innerHTML=duel?'<small>1 KM</small>':'<small>FREE</small>'
+  }
   $('raceNotice').classList.toggle('hidden',noticeTimer<=0);return
  }
  $('raceBoard').querySelector('.race-head span').textContent='竞赛排名 / POS';$('raceRank').title='AI '+difficultyProfiles[raceDifficulty].name;
@@ -3633,12 +5401,26 @@ function updateHUD(){
  $('rearGripBar').style.width=(rearGrip*100).toFixed(0)+'%';$('rearGripBar').style.background=gripColor(rearGrip);
  const angle=Math.round(Math.abs(steer)/RAD);$('steerLabel').textContent=(countersteer?'反打 ':angle<2?'直行 ':steer>0?'左 ':'右 ')+angle+'°';$('steerLabel').classList.toggle('counter',countersteer);
  const kmh=Math.round(Math.abs(velocity)*3.6);$('speed').textContent=String(kmh).padStart(3,'0');$('gear').firstChild.nodeValue=gear===-1?'R':gear===0?'N':String(gear);$('rpm').textContent=Math.round(rpm)+' RPM';const rev=rpm/8500*30;rpmEls.forEach((e,i)=>e.classList.toggle('lit',i<rev));$('raceTime').textContent=formatTime(freeDriving()?freeTime:(gameState==='finish'||gameState==='photo')?finishTime:raceTime);$('distance').textContent=((freeDriving()?freeDistance:travel)/1000).toFixed(2)+' km';$('remaining').textContent=(Math.max(0,FINISH-Math.max(START,course))/1000).toFixed(2)+' km';
- const percent=clamp((course-START)/(FINISH-START),0,1)*100;const section=mapSectionAt(course);$('mapSection').textContent='秋名 · '+String(section+1).padStart(2,'0')+' / 04';$('mapSplitLength').textContent='S'+(section+1)+' '+(mapSectionLengths[section+1]/1000).toFixed(3)+'km';$('mapNextCP').textContent=section===3?'GOAL':'CP '+(section+1);$('trackProgress').style.width=percent+'%';$('mapPercent').textContent=Math.floor(percent)+'%';const i=stageAt(course);$('stageProgress').style.width=clamp((course-sectorStarts[i])/((i===5?FINISH:sectorStarts[i+1])-sectorStarts[i])*100,0,100)+'%';$('integrity').textContent=Math.round(waterLevel)+'%';$('water').style.height=(waterLevel*.78)+'%';$('water').style.transform='rotate('+waterTilt/RAD+'deg)';$('cupShape').style.transform='rotate('+(-roll/RAD*.6)+'deg)';$('integrity').style.color=waterLevel<70?'#ff997b':'#d9e8f5';
+ const percent=clamp((course-START)/(FINISH-START),0,1)*100;const section=mapSectionAt(course);$('mapSection').textContent=(city?guia?'澳门 · ':track.name+' · ':'秋名 · ')+String(section+1).padStart(2,'0')+' / 04';$('mapSplitLength').textContent='S'+(section+1)+' '+(mapSectionLengths[section+1]/1000).toFixed(3)+'km';$('mapNextCP').textContent=section===3?'GOAL':'CP '+(section+1);$('trackProgress').style.width=percent+'%';$('mapPercent').textContent=Math.floor(percent)+'%';const i=stageAt(course);$('stageProgress').style.width=clamp((course-sectorStarts[i])/((i===5?FINISH:sectorStarts[i+1])-sectorStarts[i])*100,0,100)+'%';$('integrity').textContent=Math.round(waterLevel)+'%';$('water').style.height=(waterLevel*.78)+'%';$('water').style.transform='rotate('+waterTilt/RAD+'deg)';$('cupShape').style.transform='rotate('+(-roll/RAD*.6)+'deg)';$('integrity').style.color=waterLevel<70?'#ff997b':'#d9e8f5';
  if(freeDriving()){
-  const progress=course/length*100;$('mapSection').textContent='自由驾驶 / FREE RUN';$('mapSplitLength').textContent=course>=raceMapLength?'返程山路':'秋名山道';$('mapNextCP').textContent='START';$('remaining').textContent=(wrapCourse(START-course)/1000).toFixed(2)+' km';$('trackProgress').style.width=progress+'%';$('mapPercent').textContent=freeLaps+'圈';
-  $('stageNo').textContent='FREE';$('stageName').textContent=stationParked?stationParked.name:course>=FINISH?'山脚 · 返回山顶':'秋名山 · 自由驾驶';$('stageHint').textContent=course>=FINISH?'UPHILL RETURN ROAD':'AKINA FREE RUN';$('stageProgress').style.width=progress+'%'
+  const progress=course/length*100;$('mapSection').textContent='自由驾驶 / FREE RUN';$('mapSplitLength').textContent=!city&&course>=raceMapLength?'返程山路':(city?track.name:'秋名山道');$('mapNextCP').textContent='START';$('remaining').textContent=(wrapCourse(START-course)/1000).toFixed(2)+' km';$('trackProgress').style.width=progress+'%';$('mapPercent').textContent=freeLaps+'圈';
+  $('stageNo').textContent='FREE';$('stageName').textContent=stationParked?stationParked.name:!city&&course>=FINISH?(city?'外港直路 · 返回起跑线':'山脚 · 返回山顶'):(city?track.name+' · 自由驾驶':'秋名山 · 自由驾驶');$('stageHint').textContent=!city&&course>=FINISH?'UPHILL RETURN ROAD':(city?'GUIA FREE RUN':'AKINA FREE RUN');$('stageProgress').style.width=progress+'%'
  }
  if(eventTimer<=0&&(gameState==='run'||gameState==='free')){if(gutter||drift>.39){$('eventText').textContent=gutter?'GUTTER RUN!':'DRIFT';$('eventText').style.color=gutter?'#ffb875':'#fff';$('eventSub').textContent=gutter?'排水渠 · 内侧抓地':'侧滑 '+Math.round(Math.abs(beta)/RAD)+'° · 后轮抓地 '+Math.round(rearGrip*100)+'%'+(countersteer?' · 反打 '+Math.round(Math.abs(steer)/RAD)+'°':'');$('eventText').classList.add('show')}else{$('eventText').classList.remove('show');$('eventSub').textContent=''}}
+ if(city){
+  const ahead=track.landmarks.find(a=>mac.at[a.at]>course+6)||track.landmarks[0];
+  const distAhead=wrapCourse(mac.at[ahead.at]-course);
+  if(freeDriving()){
+   $('stageName').textContent=stationParked?stationParked.name:names[stageAt(course)];
+   $('stageHint').textContent=(guia?'GUIA':'CIRCUIT')+'   /   '+ahead.en+'   ·   '+Math.round(distAhead)+' m';
+   $('mapSplitLength').textContent='澳門・東望洋';$('mapNextCP').textContent='6.120 KM';
+  }
+  if(gameState==='run'||gameState==='free'){
+   if(!linkRoad&&distAhead<185&&distAhead>0){$('stageHint').textContent='◆ '+ahead.name+'   ·   '+Math.round(distAhead)+' m'}
+  }
+ }
+ updateDuelHUD();
+ updateNetworkUI();
  drawMap();updatePaceNotes();updateRaceHUD()
 }
 function finishResults(){if(finishShown)return;finishShown=true;$('finalTime').textContent=formatTime(finishTime);$('topSpeed').textContent=Math.round(topSpeed)+' km/h';$('finalIntegrity').textContent=Math.round(waterLevel)+'%';$('driftDistance').textContent=Math.round(driftDistance)+' m';$('splitResults').textContent=checkpointTimes.map((t,i)=>'S'+(i+1)+' '+formatTime(t)).join('  ·  ');$('finishBadge').textContent=waterLevel>=96?'S · 豆腐完璧 / PERFECT DELIVERY':waterLevel>=82?'A · 豆腐安全送达':'B · 挑战完成';showOverlay('finishOverlay',true);updateRaceHUD()}
@@ -3656,6 +5438,65 @@ function controlDown(code){
  if(!input.has(code)&&(code==='KeyA'||code==='KeyD'))latestTurn=code==='KeyA'?1:-1;
  input.add(code)
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function wireTravel(){
+ const fast=document.createElement('button');
+ fast.id='startJunction';fast.className='secondary';fast.type='button';fast.textContent='从山脚交通圈出发　↻';
+ fast.onclick=()=>travelTo('akina','roundabout');$('worldCards').after(fast);
+
+}
+wireTravel();
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ const modal=document.querySelector('dialog[open]');
+ const key=e.code;
+ if(modal){
+  if((modal===travelModal&&key==='KeyN')||(modal===musicDialog&&key==='KeyB'))modal.close();
+  if(modal===travelModal||modal===musicDialog)e.stopImmediatePropagation();
+  return
+ }
+ if(key==='KeyF'&&gameState==='free'&&!stationParked){e.preventDefault();e.stopImmediatePropagation();togglePursuit();return}
+ if(key==='KeyN'||key==='KeyB'){
+  e.preventDefault();e.stopImmediatePropagation();
+  if(key==='KeyN')showNetwork();else $('openSound').click();
+ }else if(gameState==='free'&&!linkRoad&&/^(Digit|Numpad)[0-9]$/.test(key)){
+  const pick=key.at(-1);
+  if(exitList.some(e=>e[0]===pick)){setRoute(pick);announce('已选出口 '+pick,exitList.find(e=>e[0]===pick)[1],1.65,'#89efc2')}
+ }
+},true);
 addEventListener('keydown',e=>{
  if(tuningPanel.open){
   if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)tuningPanel.close();
@@ -3690,10 +5531,42 @@ function frame(now){
  const audioPan=clamp(carP.clone().add(V(0,.65,0)).project(camera).x,-1,1);
  const clutch=gearShiftRemaining>0&&gearShiftDuration>0?lerp(.14,1,THREE.MathUtils.smoothstep(1-gearShiftRemaining/gearShiftDuration,.18,.91)):1;
  audio.tick({active:gameState==='run'||gameState==='countdown'||gameState==='finish'||gameState==='photo'||gameState==='free',finishing:gameState==='finish'||gameState==='photo',stage:stageAt(course),rpm:gameState==='photo'?1250:rpm,throttle:gameState==='photo'?0:throttle,braking,gear,clutch,drift,slide:rearSlide,rearSlipAngle:Math.abs(rearSlip),slipRatio:rearSlipRatio,frontScrub:clamp(Math.abs(frontSlip)/.24,0,1),frontLock:Math.abs(frontSlipRatio),gutter,speed:gameState==='photo'?0:Math.abs(velocity)*3.6,paused:gameState==='paused',rearView:clamp((1-bearing)*.5,0,1),distance,pan:audioPan});
+
  hudTimer+=dt;if(hudTimer>.083){updateHUD();hudTimer=0}if(gameState!=='photo')film.render(scene,camera,carP,Math.abs(velocity),globalTime);
 }
-updateCar(0);updateCamera(.016);film.render(scene,camera,carP,Math.abs(velocity),globalTime);$('loading').classList.add('hidden');requestAnimationFrame(frame);
-</script>
+function primeRoadNetwork(){
+ const initial=track.id;
+ for(const id of [initial,...validTargets.map(t=>t.to)]){
+  if(districts.get(id)?.racing)continue;
+  if(track.id!==id)bindDistrict(id);
+  if(guia)activeWorld.limit=guideEnvelope();
+  activeWorld.racing=id===initial?rivalLine:buildRivalLine();
+  activeWorld.notes=id===initial?paceNotes:buildPaceNotes();
+  activeWorld.raceNotes=activeWorld.notes.filter(n=>n.start<FINISH-12);
+ }
+ if(track.id!==initial)bindDistrict(initial);
+ updateWorldLighting()
+}
+
+// Render both ends during initial loading so the first arrival never waits for shader setup.
+function warmLinks(){
+ const prior=renderer.getRenderTarget(),tile=new THREE.WebGLRenderTarget(96,54);
+ try{
+  renderer.setRenderTarget(tile);
+  for(const area of districts.values()){
+   if(area===activeWorld)continue;
+   const anchor=area.arriveAt(-74),view=camera.clone();
+   view.position.copy(area.offset(anchor,0,1.32));
+   view.rotation.set(0,anchor.yaw+Math.PI,0);
+   scene.remove(activeWorld.world);scene.add(area.world);
+   try{renderer.render(scene,view)}finally{scene.remove(area.world);scene.add(activeWorld.world)}
+  }
+ }finally{renderer.setRenderTarget(prior);tile.dispose()}
+}
+
+primeRoadNetwork();warmLinks();
+if(launchAt)travelTo(track.id,launchAt);
+updateCar(0);updateCamera(.016);film.render(scene,camera,carP,Math.abs(velocity),globalTime);$('loading').classList.add('hidden');requestAnimationFrame(frame);</script>
 <script>
 window.addEventListener('error',function(e){const l=document.getElementById('loading');if(!l.classList.contains('hidden'))document.getElementById('loadText').textContent='加载遇到问题：'+(e.message||'请确认浏览器支持 WebGL 和网络 CDN')});
 setTimeout(function(){const l=document.getElementById('loading');if(!l.classList.contains('hidden'))document.getElementById('loadText').textContent='正在加载 Three.js CDN，请检查网络连接…'},15000);
