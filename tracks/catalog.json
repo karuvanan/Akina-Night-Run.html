@@ -13,6 +13,18 @@
       "file": "macau-guia.json",
       "name": "澳門・東望洋跑道",
       "venue": "MACAU"
+    },
+    {
+      "id": "singapore-marina",
+      "file": "singapore-marina.json",
+      "name": "新加坡・滨海湾市街赛道",
+      "venue": "MARINA BAY"
+    },
+    {
+      "id": "las-vegas-strip",
+      "file": "las-vegas-strip.json",
+      "name": "拉斯维加斯・大道市街赛道",
+      "venue": "LAS VEGAS"
     }
   ]
 }
