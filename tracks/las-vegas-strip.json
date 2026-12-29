@@ -834,7 +834,7 @@
   ],
   "exits": {
     "return": "akina",
-    "pitAfterLineM": 102
+    "pitAfterLineM": 42
   },
   "openCity": {
     "nodes": [
@@ -1359,7 +1359,7 @@
     "portals": [
       {
         "to": "akina",
-        "pitAfterLineM": 102
+        "pitAfterLineM": 42
       }
     ],
     "landmarks": [
