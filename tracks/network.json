@@ -35,6 +35,14 @@
       "label": "拉斯维加斯 · 大道",
       "to": "las-vegas-strip",
       "action": "portal"
+    },
+    {
+      "key": "5",
+      "id": "genting",
+      "label": "马来西亚 · 云顶高原",
+      "action": "portal",
+      "angle": 244,
+      "to": "genting-highlands"
     }
   ],
   "connections": [
@@ -126,6 +134,36 @@
       "targetEdge": "arrival",
       "targetS": -74,
       "reverse": "akina--las-vegas-strip",
+      "seam": 84
+    },
+    {
+      "id": "akina--genting-highlands",
+      "fromRegion": "akina",
+      "fromEdge": "hub",
+      "angle": 244,
+      "afterLine": null,
+      "direction": 1,
+      "key": "5",
+      "port": "genting",
+      "to": "genting-highlands",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "genting-highlands--akina",
+      "seam": 64
+    },
+    {
+      "id": "genting-highlands--akina",
+      "fromRegion": "genting-highlands",
+      "fromEdge": "main",
+      "angle": null,
+      "afterLine": 16856,
+      "direction": 1,
+      "key": "1",
+      "port": "genting",
+      "to": "akina",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "akina--genting-highlands",
       "seam": 84
     }
   ]

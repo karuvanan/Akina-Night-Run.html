@@ -25,6 +25,12 @@
       "file": "las-vegas-strip.json",
       "name": "拉斯维加斯・大道市街赛道",
       "venue": "LAS VEGAS"
+    },
+    {
+      "id": "genting-highlands",
+      "file": "genting-highlands.json",
+      "name": "马来西亚 · 云顶高原",
+      "venue": "GENTING"
     }
   ]
 }
