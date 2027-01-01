@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="local" content="__LOCAL_KEY__">
+<title>自由城 • 路网编辑器</title>
+<link rel="stylesheet" href="/editor.css">
+<script defer src="/core.js"></script><script defer src="/editor.js"></script>
+<link rel="stylesheet" href="/workshop.css">
+<script defer src="/transfer.js"></script><script defer src="/workshop.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><i></i><div>自由城<span> ROAD STUDIO · 0.13</span></div></div>
+ <input id="name" maxlength="48" aria-label="工程名">
+ <small id="state">正在读取…</small>
+ <div class="grow"></div>
+ <button id="receive">接入赛道<span id="newCount"></span></button>
+ <button id="brief">✦　生成提示词</button>
+ <button id="undo" title="撤销 Ctrl Z">↶</button><button id="redo" title="重做 Ctrl Y">↷</button>
+ <button id="save">保存草稿</button><button id="physics" title="在新标签打开完整版，直接从草稿出生点驾驶">3D 试车</button><button id="test">▷　预览</button>
+ <button id="publish" class="hot">发布到 HTML ↗</button>
+</header>
+<main>
+ <aside class="left">
+  <nav><button id="listMode" class="active">工程</button><button id="assetMode">场景</button><button id="historyMode">发布记录</button></nav>
+  <div id="leftBody"></div>
+ </aside>
+ <section id="stage">
+  <canvas id="map" tabindex="0" aria-label="可编辑的城市路网，滚轮缩放，右键平移"></canvas>
+  <div id="tools">
+   <button data-tool="pick" title="选择、移动和调整弯道 (V)">↖　选择</button>
+   <button data-tool="road" title="点道路或路口开始，再次点道路或路口接通 (R)">╱　铺路</button>
+   <button data-tool="node" title="在道路中插入路口或新建口 (J)">⊕　路口</button>
+   <button data-tool="spawn">⚑　出生点</button>
+   <button id="fit" title="显示全部地区">全图</button>
+  </div>
+  <div id="zoomBox"><button id="zin">＋</button><button id="zout">−</button><button id="home" title="回到工程">◎</button></div>
+  <div id="coords"><span id="ruler"></span><span id="pos">X 0　Z 0</span></div>
+  <div id="hint"></div>
+  <section id="simulation" hidden><canvas id="preview"></canvas><div><strong>驾驶预览</strong><span id="simInfo"></span><button id="restart">重置</button><button id="endTest">退出 Esc</button></div></section>
+ </section>
+ <aside class="right">
+  <div id="inspect"></div>
+  <div id="audit"><div class="cap">路网检查<button id="check">重新检查</button></div><div id="issues"></div></div>
+ </aside>
+</main>
+<footer><div><b id="rev">●</b> <span id="version"></span></div><label for="host">玩家地址</label><select id="host"></select><button id="copy">复制</button><a href="/play/" target="_blank" rel="noopener">打开游戏 ↗</a><div class="grow"></div><span id="stats"></span></footer>
+<dialog id="promptBox"><form id="question"><h2 id="heading"></h2><div id="fields"></div><p id="error"></p><div class="actions"><button type="button" id="cancel">取消</button><button class="hot" id="confirm">确定</button></div></form></dialog>
+<dialog id="workshop" aria-labelledby="workTitle">
+ <div class="wkTop"><div><span>FREE CITY　 /　 ROAD STUDIO</span><h2 id="workTitle">赛道工坊</h2></div>
+ <button type="button" id="workClose" aria-label="关闭">✕</button></div>
+ <div id="workArea"></div>
+ <div class="wkBottom"><div id="workNote" role="status"></div><button type="button" class="hot" id="workGo">确认</button></div>
+</dialog>
+<input type="file" id="pickFile" accept=".json,.geojson,application/json"  hidden>
+<div id="snack" hidden role="status"></div>
+<noscript>请启用 JavaScript 使用编辑器。</noscript>
+</body></html>

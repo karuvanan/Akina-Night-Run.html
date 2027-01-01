@@ -1,0 +1,63 @@
+/* Road studio import and prompt sheets */
+#receive,#brief{white-space:nowrap;color:#bdeffa;border-color:#345962}
+#brief{color:#c7f68e;background:#213126;border-color:#476348}
+#newCount{color:#c0fe84;font-weight:800}
+#workshop{padding:0;width:min(920px,95vw);max-height:94dvh;overflow:auto;border-radius:14px;border:1px solid #3a535e;background:#101a20;color:#eaf5f6;box-shadow:0 22px 80px #000b}
+#workshop::backdrop{background:#030c11bf;backdrop-filter:blur(4px)}
+#workshop .wkTop,#workshop .wkBottom,.wkBar,.wkLegend{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#workshop .wkTop{padding:19px 24px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,#172a32,#101a20);position:sticky;top:0;z-index:3}
+.wkTop div>span,.wkSmall,.wkBar small{font:700 11px/1.3 'Consolas',monospace;letter-spacing:1.5px;color:#b0f473}
+#workshop h2{font:800 22px/1.3 system-ui;letter-spacing:.6px;margin:6px 0 0}
+#workshop h3{font:750 19px/1.5 system-ui;color:#eff9ff;margin:4px 0;overflow-wrap:anywhere}
+#workClose{background:transparent;font-size:15px;border-radius:50%;height:33px;width:33px;padding:0}
+.wkGrid{display:grid;grid-template-columns:minmax(250px, .86fr) minmax(310px, 1.14fr);gap:24px;padding:21px 24px}
+#workshop .wkGrid>*{min-width:0;overflow-wrap:anywhere}
+.wkGrid p,.wkMuted{font-size:13px;color:#94b2be;margin:4px 0 13px}
+#workshop .wkBottom{padding:16px 24px;background:#14242b;border-top:1px solid #243f49;position:sticky;bottom:0;z-index:3}
+#workNote{max-width:650px;font-size:13px;color:#b1d0da;white-space:pre-wrap;overflow-wrap:anywhere}
+#workNote.bad{color:#ff988b}
+#workshop #workGo{white-space:nowrap;background:#b7f36b;border:0;color:#112114;padding:12px 18px;font-weight:800}
+#workshop #workGo:disabled{opacity:.52}
+#workshop .wkInput{display:grid;gap:5px;flex:1;margin:0 0 12px;min-width:0}
+#workshop .wkInput span{color:#abc3cf;font-size:12px}
+#workshop .wkInput :is(input,select),#workshop textarea{display:block;box-sizing:border-box;width:100%;min-width:0;background:#091418;color:#e4f0f0;outline:none;border-radius:6px;border:1px solid #304650;padding:9px 10px;font-size:13px}
+#workshop .wkInput :is(input,select):focus,#workshop textarea:focus{border-color:#b0f473}
+#workshop .row a{color:#86dadf;text-underline-offset:3px;font-size:12px;margin:0 0 16px}
+#workshop .wkPaste{min-height:120px;max-height:340px;resize:vertical;margin:8px 0}
+#workshop .wkBrief{height:clamp(254px,52vh,538px);font:13px/1.68 Consolas,'Microsoft YaHei',monospace;margin:9px 0;resize:vertical;overflow:auto}
+#workshop .wkDrop{background:#101f22;border:1px dashed #51858d;border-radius:9px;display:grid;justify-items:center;gap:8px;width:100%;padding:21px 0;margin-bottom:19px}
+#workshop .wkDrop span{font-size:25px;color:#b0f473}
+#workshop .wkDrop strong{font-size:15px}#workshop .wkDrop small{color:#93b2be}
+#workshop .wkDrop.on,#workshop .wkDrop:hover{border-color:#b0f473;background:#182e2d}
+.wkChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#workshop .wkChips label{display:block;cursor:pointer;margin:0}
+#workshop .wkChips input{position:absolute;opacity:0;width:1px}
+#workshop .wkChips span{font-size:12px;color:#889ca4;border:1px solid #2f474e;border-radius:6px;padding:5px 9px;display:block}
+#workshop .wkChips input:checked+span{background:#1b3733;border-color:#427269;color:#9de6c4}
+#workshop .wkChips input:checked+span:before{content:'✓  '}
+#workshop .wkChips input:focus-visible+span{outline:2px solid #c4fa74}
+#workshop .wkMap{width:100%;height:auto;background:#0c1c22;border:1px solid #294351;border-radius:8px;display:block}
+#workshop .wkLegend{padding:12px 0;font-size:12px}
+.wkDetail{border-top:1px solid #2d454c;padding:12px 0;color:#aacae1}
+.wkSource{font-size:11px!important;overflow-wrap:anywhere}
+#workshop .wkItem{display:grid;text-align:left;gap:7px;padding:13px;width:100%;margin:6px 0}
+#workshop .wkItem small{color:#83b2bc;white-space:normal;overflow-wrap:anywhere}
+#workshop .wkItem strong{white-space:normal;overflow-wrap:anywhere}
+#workshop .wkWide{width:100%;padding:10px;color:#abebfd}
+.wkDone{padding:25px}.wkDone h3{margin:8px 0!important}
+#inboxList{max-height:315px;overflow:auto}
+@media(max-width:1280px){header{gap:5px;padding:0 11px}.brand{min-width:151px}header button{padding:8px 9px}#name{width:159px}#state{max-width:96px}}
+@media(max-width:1060px){header .brand{min-width:131px}header button{padding:7px}#name{width:114px}}
+
+@media(max-height:835px){
+ #workshop .wkTop{padding:10px 19px}#workshop .wkBottom{padding:9px 18px}
+ #workshop .wkGrid{padding:15px 19px;gap:20px}
+ #workshop .wkInput{gap:3px;margin-bottom:8px}
+ #workshop .wkInput :is(input,select){padding:7px 9px}
+ #workshop .row a{margin-bottom:8px}
+ #workshop .wkChips{margin-top:7px;gap:5px}
+ #workshop .wkBrief{height:clamp(244px,50vh,415px)}
+}
+#workshop .wkView>button+button{margin-left:6px}
+#workshop #workNote{min-width:0}
+.wkCitation{font-size:12px;line-height:1.65;overflow-wrap:anywhere;color:#a5bec8}#workshop .wkGrid .wkInput select{height:37px}
