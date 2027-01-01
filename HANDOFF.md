@@ -1,4 +1,50 @@
-# HANDOFF · 秋名山夜跑完整版 · V0.10-alpha
+# HANDOFF · 秋名山夜跑完整版 · V0.13-alpha
+
+## V0.13-alpha · P3.1 赛道接入和单文件发布
+
+- 入口见 [双机指南](city/guide.md)。本机编辑器用 `city/workshop.js` 生成提示词并扫描 /api/inbox。仅本机管理端有收件箱权限。外部 AI 输出样例见 [单路线](city/examples/mist-loop.json)。`city/transfer.js` 负责解析、坐标换算、连接预览、场景布置和单路导出。整图 schema 1 沿用替换确认。
+- `city/server.cjs` 在发布和回滚时调用 `city/bake.cjs`，先校验并暂存 HTML，再更新地图版本。新安装从内嵌工程建库。保留本机 city/releases 里的版本和草稿，打包时排除该目录及私人收件箱内容。上传静态游戏前检查 HTML 与包内副本一致。
+- 在项目根目录运行 `node --test city/check.cjs city/routes.test.cjs city/import.test.cjs` 和 `node city/bake.cjs --check`。如修改自由城运行时代码，运行 `node city/bake.cjs` 后再检查。静态单文件用 `?spawn=city` 验证。
+
+## V0.12-alpha · P3 自由城
+
+### 入口与范围
+
+按 N 开路网，使用「从地图出生点出发」。编辑电脑的脚本和 Node 版本要求沿用上一版。[驾驶操作](city/guide.md) · [实测与待处理的长帧](city/performance.md)。本包更新了完整 HTML 和双机版，原轻量版单独保留。
+
+### 运行时
+
+- city/core.js 和 city/routes.js 负责几何、投影、道路切分和寻路。只在显式端口、命名节点、支路首尾相连，在同一条路上的出发点和终点也参与方向校验。规划权重可含朝向及绕行代价，HUD 长度按实际弧长。编辑器发布后，驾驶端载入新页面时重新建立有向图。
+- city/streets.js 把玩家、对手、终点和服务点存为道路与沿线里程。导航约每 240 ms 刷新，进新道路则立即重算。追走对手计算玩家位置和短时前方目标的路径。街头赛对手起步后以终点为目标，自行评估备用分支。车辆受加速、湿地制动、角速度与路宽约束。显示距离来自道路图。
+- city/drive.js 中自建道路使用共用坐标系。跨区调用 joinDistrict 和 cityMerge 时保留街头赛、导航、cityFollow 和原追走对象，重置主菜单或重开才调用 streetReset。切区后追走的车辆可在目标原生支路上重新交回本区交通系统。P3 街头赛复用 Free Run 的物理与车流。独立计时、AI 终点判定、个人最佳、导航目的地和地图更新锁都要随赛事生命周期处理。
+- 编辑器支持 garage 和 station。基础工程见 city/harbour.json，沿用 schema 1。原有版库优先于内置样例。外部工程添加服务点后在 A 试开，确认 B 重新加载和停车菜单可用。车库可在车内停车维修，角色下车仍在 P4。
+- 路网外层用五区已有交通圈做分段指引，连通街区内用道路图。只有真实的连通出口才进入 AI 图。若想把单独赛道接入点对点赛，先在编辑器里做完整的物理接口，复测返程和桥下交叠。寻找最近道路时检查道路 ID 和高度，不靠平面相交判定换路。
+- 渲染侧把入口首段与真实匝道分两次裁剪预绘。云顶补齐场景点光槽位，避免车辆灯光程序首绘时重新编译。外区预览按入口包围球调度并复用 GPU 缓冲。素材仍随五区开场初始化，首次运行计入预热时间。优先关注雨夜多车、首次澳门切换和云顶路面材质开销。
+
+### 维护验证
+
+1. 修改 city/core.js、routes.js、client.js、drive.js、streets.js 或内置 JSON 后运行 `node city/bake.cjs`。运行 `node city/bake.cjs --check` 和 `node --test city/check.cjs city/routes.test.cjs`。
+2. 用同一位对手从新加坡进入港湾，在分叉突然换线，再从原侧倒回或进入拉斯维加斯。核对两个车辆实体、支路里程、追走计时和摄像机。街头赛分别验证先到、败北、取消以及改道后到达同一终点。
+3. 编辑端发布新服务区，驾驶端在追走和街头赛途中检查更新，应保留当前地图。结束并停车后应用。分别验证补油、维修、离站和再度挑战。
+4. 五区雨夜的测试边界及下一轮优先级见性能记录。P4 是角色下车和车库内部互动。
+
+## V0.11-alpha · 自由城 P0、P1、P2
+
+当前入口为根目录的 Start-FreeCity.cmd 或 `node city/server.cjs --open`。使用 Node.js 20+，无需 npm 安装。参阅 [双机操作](city/guide.md) 和 [原策划](自由城与双机赛道编辑器.md)。以下章节中涉及旧版自由驾驶、五区和竞赛的逻辑仍用于原生赛道。
+
+### 模块与数据
+
+- **P0**　city/server.cjs 在 /edit/ 提供本机编辑，在 /play/ 提供同源只读试玩。默认端口 8080。CITY_LOCAL=1 可限制为回环，CITY_PORT 改端口，CITY_HOME 指向独立版本库。草稿、发布历史、版本目录保存在 city/releases/。发布校验工程后将五条赛道、目录、网络和 world.json 固定到同一清单，完成写入后切换当前指针。回滚前重验文件。编辑请求要求本机、同源、编辑令牌和匹配的发布版本。多开编辑窗口时注意草稿共用一份。
+- **客户端**　city/client.js 先锁定发布版本，检查清单、引擎、文件和内置赛道兼容性。路网菜单每 6 秒检查一次，驾驶、竞赛与追走期间保护当前驾驶状态。确认更新时重载页面。B 可用 /play/?spawn=city 直接试车。草稿预览走 A 同源浏览器的临时存储。正式版用 city/vendor/ 下的 Three.js、GLTFLoader、BufferGeometryUtils，随附许可证。
+- **P1**　city/basemap.json 是原赛道的路网采样底图，city/harbour.json 是初始工程。city/core.js 的 compile() 供服务、编辑器和游戏共用。世界坐标按 [x,y,z] 米存储，y 向上。局部点跟随地区变换，原路入口以道路和里程定位。city/drive.js 处理道路、分层投影、路口通行、碰撞、驾驶交接、追走轨迹和路网显示。改原赛道时同步核对底图道路编号、采样和障碍物，旧发布包要配套引擎。
+- **P2**　city/editor.html、editor.css、editor.js 提供布局、铺路、拆分、属性、街景、出生点、检查、草稿预览和版本管理。schema 1 工程用 regions、roads、nodes、objects、spawn 组成。导入单条路线的点格式为 [x,z,高度,宽度]，导入时转换。原赛道计时段沿用 tracks/。新增道路现阶段用于手动 Free Run。街区是虚构连接，追走 AI 沿玩家轨迹跟车。下一阶段重点是自主规划和重算路线。
+
+### 维护与回归
+
+1. 修改 core.js、client.js、drive.js、basemap.json、harbour.json 后，运行 `node city/bake.cjs` 将三段模块与默认数据同步进完整版。原 HTML 的 city-core、city-loader、city-drive 标记要成对保留。编辑器发布用户工程时不需要执行此步骤。
+2. 运行 `node city/bake.cjs --check` 和 `node --test city/check.cjs`。临时目录测试覆盖底图和图结构、端口、草稿隔离、发布冲突、内容破损、回滚与重启。改引擎后重启服务，刷新编辑器和试玩页。
+3. 复测新加坡 → 港湾大道 → 大道酒店街 → 南返，原口倒车、跨区追走、路口内切、单向反驶、桥下错层和自由镜头。测试预览草稿时 B 仍读取旧版，发布后 B 停车确认重载。用干净目录复验初次启动，另测双击 HTML 和原生比赛。
+4. 发布时沿用 AE86-Akina-Macau-Full.zip 文件名，放入完整版、tracks/、文档、启动脚本和 city/ 源码及依赖，排除 city/releases/ 和本机草稿。ZIP 内的 HTML 与工作目录保持字节一致。
 
 ## V0.10-alpha · 自由驾驶碰撞与竞赛视野
 
@@ -396,7 +442,7 @@ picker.click();
 | [HANDOFF.md](HANDOFF.md) | 开发入口、物理逻辑、验证方式及发布检查 |
 | [tracks/README.md](tracks/README.md) | JSON 结构、预留出口、发布快照和路线来源 |
 
-开发和静态托管时，把游戏 HTML 与完整的 `tracks/` 目录发布到同一层级。独立 HTML 依赖最近一次同步的内嵌快照。保留原始文件名时，在站点 URL 末尾加上 `Akina-Night-Run.html`。本地启动命令见 [运行游戏](README.md#运行游戏)。
+独立发布可直接上传已写入地图的 HTML。开发时如使用外置原赛道数据，把完整的原版 `tracks/` 与游戏放在同一层级。独立 HTML 依赖最近一次同步的内嵌快照。保留原始文件名时，在站点 URL 末尾加上 `Akina-Night-Run.html`。本地启动命令见 [运行游戏](README.md#运行游戏)。
 
 版本库建议跟踪上表中的游戏入口与文档；后续新增赛道时一并提交对应的清单和路线数据。工作区里的 2 MB 论坛版是独立分支，完整版的更新不会自动同步到它。其他项目、压缩包、调试副本和个人目录都可以留在仓库外。
 
