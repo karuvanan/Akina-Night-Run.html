@@ -1,1 +1,97 @@
-
+{
+  "schema": "city-track-v1",
+  "name": "雾岭 · 清晨环线",
+  "type": "circuit",
+  "closed": true,
+  "width": 12,
+  "flow": "both",
+  "style": "rainforest",
+  "points": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      80,
+      -32,
+      2
+    ],
+    [
+      167,
+      -8,
+      5
+    ],
+    [
+      203,
+      82,
+      8
+    ],
+    [
+      156,
+      168,
+      7
+    ],
+    [
+      69,
+      177,
+      5
+    ],
+    [
+      5,
+      119,
+      2
+    ],
+    [
+      -17,
+      56,
+      1
+    ]
+  ],
+  "objects": [
+    {
+      "kind": "sign",
+      "name": "高原展望台",
+      "at": 0.09,
+      "side": "left",
+      "size": 6
+    },
+    {
+      "kind": "lamp",
+      "name": "路灯 1",
+      "at": 0.22,
+      "side": "right",
+      "size": 7
+    },
+    {
+      "kind": "station",
+      "name": "山腰加油站",
+      "at": 0.35,
+      "side": "left",
+      "size": 15
+    },
+    {
+      "kind": "tree",
+      "name": "雨林树冠",
+      "at": 0.52,
+      "side": "right",
+      "size": 9
+    },
+    {
+      "kind": "garage",
+      "name": "望云车库",
+      "at": 0.72,
+      "side": "right",
+      "size": 16
+    },
+    {
+      "kind": "house",
+      "name": "山顶旅店",
+      "at": 0.86,
+      "side": "left",
+      "size": 19
+    }
+  ],
+  "description": "演示数据，原创路线。",
+  "sources": []
+}

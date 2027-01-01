@@ -1,0 +1,133 @@
+为 Three.js 自由城创建可实际驾驶的赛道「云顶高原 · 清水岩夜行」。地点：马来西亚 · 梧桐再也至云顶高原。所有地名是参考资料，按公开道路走向或实测数据规划。
+
+路线目标：约 8 公里，开放路线，允许原路折返，路宽 12 m。沿途重点：雨林切坡、清水岩九层塔、缆车、山顶酒店与连廊。
+
+我提供的参考线索：无。起点附近需留一段可停车的直道。
+
+• 核对真实 OpenStreetMap 和 Google 街景（Street View），写明可验证路段、调查时间、来源 URL 和估算段。街景仅作视觉观察；不要复制街景照片、描摹谷歌路网或打包受限素材。使用 OSM 数据注明 © OpenStreetMap contributors、ODbL 和提取范围。
+
+• 制作完整的连续街道场景。按路段描述地形、建筑层次、沿街店面、植被、路灯、道路标识、服务区和远处天际线。地标安排到可见侧，出入口留视线，不让物件挡路。
+
+• PBR texture: roughen the road. 为沥青安排粗糙度、颗粒法线、接缝、车辙和雨后积水，保留车道线对比。
+
+• Clear coat: make the paint shine. 区分清漆层、底漆和金属反光，避免白车过曝。
+
+• Emissive bloom: light up the signs. 给标志和店招设计有层次的自发光与光晕，文字在车速下清晰。
+
+• Planar reflection: mirror the traffic. 建议分区平面反射、湿地粗糙度遮罩、反射更新预算和低负载方案。
+
+• Volumetric light: cut through the rain. 设计穿透雨幕的车灯、山雾层次和隧道外的能见度。
+
+• Color grading: balance amber and blue. 平衡暖琥珀色街灯与冷蓝环境，避免抬黑和过饱和。
+
+只交付一个可下载的 UTF-8 JSON 文件，或回复一段完整 JSON。不要输出 HTML、脚本、Markdown、注释和省略符。不要输出整张世界包。不要从视频重建音乐。没有浏览或街景权限时说明哪些地方是推测，sources 留空，禁止编造看过的画面或网址。
+
+格式固定为 city-track-v1，新赛道将接入现有路口。不要提供跨区传送或赛道菜单。不要编辑原有计时地图。格式模板（以下仅演示字段，示例点列和物件须全部换成目标赛道的真实设计）
+
+{
+  "schema": "city-track-v1",
+  "name": "云顶高原 · 清水岩夜行",
+  "type": "street",
+  "closed": false,
+  "width": 12,
+  "flow": "both",
+  "style": "rainforest",
+  "points": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      80,
+      -32,
+      2
+    ],
+    [
+      167,
+      -8,
+      5
+    ],
+    [
+      203,
+      82,
+      8
+    ],
+    [
+      156,
+      168,
+      7
+    ],
+    [
+      69,
+      177,
+      5
+    ],
+    [
+      5,
+      119,
+      2
+    ],
+    [
+      -17,
+      56,
+      1
+    ]
+  ],
+  "objects": [
+    {
+      "kind": "sign",
+      "name": "高原展望台",
+      "at": 0.09,
+      "side": "left",
+      "size": 6
+    },
+    {
+      "kind": "lamp",
+      "name": "路灯 1",
+      "at": 0.22,
+      "side": "right",
+      "size": 7
+    },
+    {
+      "kind": "station",
+      "name": "山腰加油站",
+      "at": 0.35,
+      "side": "left",
+      "size": 15
+    },
+    {
+      "kind": "tree",
+      "name": "雨林树冠",
+      "at": 0.52,
+      "side": "right",
+      "size": 9
+    },
+    {
+      "kind": "garage",
+      "name": "望云车库",
+      "at": 0.72,
+      "side": "right",
+      "size": 16
+    },
+    {
+      "kind": "house",
+      "name": "山顶旅店",
+      "at": 0.86,
+      "side": "left",
+      "size": 19
+    }
+  ],
+  "description": "具体路况、材质与灯光方案，以及无法核实之处，不超过 640 字",
+  "sources": []
+}
+
+坐标 points 每项是 [X, Z, 相对高度] 的米制数字。起点 [0,0,0]，X 向东，Z 向南，第三项向上。先把经纬度投影为局部米制坐标。保留实测曲率、海拔和上下坡；直线适度简化，弯道加密，建议 30 至 950 点，避免连续点距小于 2 m、折返尖刺或坡度超过 15%。
+
+起终点分开，留出回车空间，避免折返车道相互重叠。
+
+每个 objects 物件写 kind、name、at、side、size。kind 只选 sign、lamp、tree、house、station、garage、rail。name 不超过 48 字，不用尖括号。at 是从起点沿道路实际里程占比 0 至 1，side 是 left 或 right，size 为 1 至 65 米。服务点避免扎堆，建议 12 至 90 个重点物件。复杂地标用现有类别、地名牌和 description 描述。
+
+开放街区只用 flow="both"。style 只用 rainforest。同高路面避免自交，立交按 5.2 m 以上净空处理。总长要与目标相符。先校验 JSON 语法、坐标顺序、方向与长度再返回。
+
+程序化场景通过 objects 实现。材质与镜头计划放进 description 作为美术参考，不能把着色器、外部贴图、Google 照片或 base64 塞进地图。
