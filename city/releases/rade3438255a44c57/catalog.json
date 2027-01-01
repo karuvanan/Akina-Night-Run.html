@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "default": "akina",
+  "tracks": [
+    {
+      "id": "akina",
+      "file": "akina.json",
+      "name": "秋名山",
+      "venue": "AKINA"
+    },
+    {
+      "id": "macau-guia",
+      "file": "macau-guia.json",
+      "name": "澳門・東望洋跑道",
+      "venue": "MACAU"
+    },
+    {
+      "id": "singapore-marina",
+      "file": "singapore-marina.json",
+      "name": "新加坡・滨海湾市街赛道",
+      "venue": "MARINA BAY"
+    },
+    {
+      "id": "las-vegas-strip",
+      "file": "las-vegas-strip.json",
+      "name": "拉斯维加斯・大道市街赛道",
+      "venue": "LAS VEGAS"
+    },
+    {
+      "id": "genting-highlands",
+      "file": "genting-highlands.json",
+      "name": "马来西亚 · 云顶高原",
+      "venue": "GENTING"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "foothill",
+  "drive": "clockwise",
+  "radius": 40,
+  "approach": 150,
+  "ports": [
+    {
+      "key": "1",
+      "id": "return",
+      "angle": 74,
+      "label": "秋名山 · 返程山路",
+      "to": "akina",
+      "action": "uphill"
+    },
+    {
+      "key": "2",
+      "id": "guia",
+      "angle": 203,
+      "label": "澳门 · 東望洋跑道",
+      "to": "macau-guia",
+      "action": "portal"
+    },
+    {
+      "key": "3",
+      "id": "marina",
+      "angle": 137,
+      "label": "新加坡 · 滨海湾",
+      "to": "singapore-marina",
+      "action": "portal"
+    },
+    {
+      "key": "4",
+      "id": "strip",
+      "angle": 285,
+      "label": "拉斯维加斯 · 大道",
+      "to": "las-vegas-strip",
+      "action": "portal"
+    },
+    {
+      "key": "5",
+      "id": "genting",
+      "label": "马来西亚 · 云顶高原",
+      "action": "portal",
+      "angle": 244,
+      "to": "genting-highlands"
+    }
+  ],
+  "connections": [
+    {
+      "id": "akina--macau-guia",
+      "fromRegion": "akina",
+      "fromEdge": "hub",
+      "angle": 203,
+      "afterLine": null,
+      "direction": 1,
+      "key": "2",
+      "port": "guia",
+      "to": "macau-guia",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "macau-guia--akina",
+      "seam": 64
+    },
+    {
+      "id": "macau-guia--akina",
+      "fromRegion": "macau-guia",
+      "fromEdge": "main",
+      "angle": null,
+      "afterLine": 126,
+      "direction": 1,
+      "key": "1",
+      "port": "guia",
+      "to": "akina",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "akina--macau-guia",
+      "seam": 84
+    },
+    {
+      "id": "akina--singapore-marina",
+      "fromRegion": "akina",
+      "fromEdge": "hub",
+      "angle": 137,
+      "afterLine": null,
+      "direction": 1,
+      "key": "3",
+      "port": "marina",
+      "to": "singapore-marina",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "singapore-marina--akina",
+      "seam": 64
+    },
+    {
+      "id": "singapore-marina--akina",
+      "fromRegion": "singapore-marina",
+      "fromEdge": "main",
+      "angle": null,
+      "afterLine": 124,
+      "direction": 1,
+      "key": "1",
+      "port": "marina",
+      "to": "akina",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "akina--singapore-marina",
+      "seam": 84
+    },
+    {
+      "id": "akina--las-vegas-strip",
+      "fromRegion": "akina",
+      "fromEdge": "hub",
+      "angle": 285,
+      "afterLine": null,
+      "direction": 1,
+      "key": "4",
+      "port": "strip",
+      "to": "las-vegas-strip",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "las-vegas-strip--akina",
+      "seam": 64
+    },
+    {
+      "id": "las-vegas-strip--akina",
+      "fromRegion": "las-vegas-strip",
+      "fromEdge": "main",
+      "angle": null,
+      "afterLine": 42,
+      "direction": 1,
+      "key": "1",
+      "port": "strip",
+      "to": "akina",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "akina--las-vegas-strip",
+      "seam": 84
+    },
+    {
+      "id": "akina--genting-highlands",
+      "fromRegion": "akina",
+      "fromEdge": "hub",
+      "angle": 244,
+      "afterLine": null,
+      "direction": 1,
+      "key": "5",
+      "port": "genting",
+      "to": "genting-highlands",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "genting-highlands--akina",
+      "seam": 64
+    },
+    {
+      "id": "genting-highlands--akina",
+      "fromRegion": "genting-highlands",
+      "fromEdge": "main",
+      "angle": null,
+      "afterLine": 16856,
+      "direction": 1,
+      "key": "1",
+      "port": "genting",
+      "to": "akina",
+      "targetEdge": "arrival",
+      "targetS": -74,
+      "reverse": "akina--genting-highlands",
+      "seam": 84
+    }
+  ]
+}
