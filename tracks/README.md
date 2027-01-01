@@ -1,5 +1,7 @@
 # 赛道和山脚交通圈
 
+外部生成的街道可复制到 [inbox/](inbox/README.md)，在本机编辑器确认接入后发布。参考[单条赛道 JSON](../city/examples/mist-loop.json)。下文为原生赛道与交通圈的数据配置。
+
 - [catalog.json](catalog.json) 注册赛道 ID、文件名、名称及路牌英文缩写。
 - [network.json](network.json) 定义交通圈半径、进场距离和每个出口。出口角度从进场切点沿车流方向计算。
 - [akina.json](akina.json) 保存原秋名山路线、分段长度、坡度和返程控制点。计时路段 7,552 m。
